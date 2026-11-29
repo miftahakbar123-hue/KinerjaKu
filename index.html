@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,18 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KinerjaKu - Sistem Penilaian Kinerja</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
+<!-- HALAMAN LOGIN -->
 <main id="halamanLogin" class="login-page">
     <section class="login-card">
+
         <div class="brand-logo">KK</div>
         <h1>KinerjaKu</h1>
         <p class="login-subtitle">Sistem Penilaian Kinerja Karyawan</p>
 
-        <!-- BAGIAN LOGIN: ID INI WAJIB ADA -->
+        <!-- LOGIN -->
         <div id="bagianLogin">
             <div class="login-divider"></div>
+
             <h2>Selamat Datang</h2>
             <p class="login-description">Pilih jenis akun untuk melanjutkan.</p>
 
@@ -35,16 +40,17 @@
                 <div class="form-group">
                     <label for="username">Username</label>
                     <input type="text" id="username"
-                           placeholder="Masukkan username" required>
+                        placeholder="Masukkan username" autocomplete="username" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
                     <input type="password" id="password"
-                           placeholder="Masukkan password" required>
+                        placeholder="Masukkan password" autocomplete="current-password" required>
                 </div>
 
-                <p id="pesanLogin" class="message"></p>
+                <p id="pesanLogin" class="message" aria-live="polite"></p>
+
                 <button type="submit" class="btn-primary">Masuk ke Sistem</button>
             </form>
 
@@ -54,34 +60,40 @@
             </p>
         </div>
 
-        <!-- BAGIAN REGISTRASI -->
+        <!-- REGISTRASI -->
         <div id="bagianRegistrasi" class="hidden">
             <div class="login-divider"></div>
+
             <h2>Daftar Akun Karyawan</h2>
-            <p class="login-description">Lengkapi data untuk membuat akun.</p>
+            <p class="login-description">Lengkapi data untuk membuat akun baru.</p>
 
             <form id="formRegistrasi">
                 <div class="form-group">
                     <label for="namaDaftar">Nama Lengkap</label>
-                    <input type="text" id="namaDaftar" required>
+                    <input type="text" id="namaDaftar"
+                        placeholder="Masukkan nama lengkap" required>
                 </div>
 
                 <div class="form-group">
                     <label for="usernameDaftar">Username</label>
-                    <input type="text" id="usernameDaftar" required>
+                    <input type="text" id="usernameDaftar"
+                        placeholder="Buat username" autocomplete="username" required>
                 </div>
 
                 <div class="form-group">
                     <label for="passwordDaftar">Password</label>
-                    <input type="password" id="passwordDaftar" required>
+                    <input type="password" id="passwordDaftar"
+                        placeholder="Minimal 4 karakter" autocomplete="new-password" required>
                 </div>
 
                 <div class="form-group">
                     <label for="konfirmasiPassword">Konfirmasi Password</label>
-                    <input type="password" id="konfirmasiPassword" required>
+                    <input type="password" id="konfirmasiPassword"
+                        placeholder="Ulangi password" autocomplete="new-password" required>
                 </div>
 
-                <p id="pesanRegistrasi" class="message"></p>
+                <p id="pesanRegistrasi" class="message" aria-live="polite"></p>
+
                 <button type="submit" class="btn-primary">Daftar Akun</button>
             </form>
 
@@ -108,7 +120,7 @@
             </div>
         </div>
 
-        <div class="sidebar-menu">
+        <nav class="sidebar-menu">
             <p class="menu-label">MENU UTAMA</p>
 
             <a href="#" class="menu-link active" data-target="beranda">
@@ -126,7 +138,7 @@
             <a href="#" class="menu-link admin-only hidden" data-target="tentang">
                 <span>ⓘ</span> Tentang Sistem
             </a>
-        </div>
+        </nav>
 
         <div class="sidebar-bottom">
             <div class="sidebar-user">
@@ -136,7 +148,10 @@
                     <small id="rolePengguna">Pengguna</small>
                 </div>
             </div>
-            <button id="tombolLogout" class="btn-logout">↪ Keluar</button>
+
+            <button id="tombolLogout" class="btn-logout" type="button">
+                ↪ Keluar
+            </button>
         </div>
     </aside>
 
@@ -147,18 +162,23 @@
                 <p class="topbar-label">SISTEM INFORMASI KINERJA</p>
                 <h2 id="judulHalaman">Dashboard</h2>
             </div>
+
             <div class="topbar-status">
                 <span class="status-dot"></span> Sistem Aktif
             </div>
         </header>
 
+
         <!-- BERANDA -->
         <section id="beranda" class="content-section">
+
             <div class="welcome-banner">
                 <div>
                     <p class="welcome-small">SELAMAT DATANG</p>
                     <h1 id="judulSelamatDatang">Halo, Pengguna!</h1>
-                    <p id="deskripsiSelamatDatang">Selamat datang di KinerjaKu.</p>
+                    <p id="deskripsiSelamatDatang">
+                        Selamat datang di KinerjaKu.
+                    </p>
                 </div>
                 <div class="welcome-symbol">✦</div>
             </div>
@@ -171,36 +191,62 @@
             </div>
 
             <div class="stats-grid">
-                <div class="stat-card">
+                <div class="stat-card admin-only hidden">
                     <div class="stat-icon icon-blue">♙</div>
-                    <div><p>Total Karyawan</p><h2 id="totalKaryawan">0</h2></div>
+                    <div>
+                        <p>Total Karyawan</p>
+                        <h2 id="totalKaryawan">0</h2>
+                    </div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon icon-purple">▤</div>
-                    <div><p>Total Penilaian</p><h2 id="totalPenilaian">0</h2></div>
+                    <div>
+                        <p>Total Penilaian</p>
+                        <h2 id="totalPenilaian">0</h2>
+                    </div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon icon-green">✓</div>
-                    <div><p>Kinerja Baik</p><h2 id="totalBaik">0</h2></div>
+                    <div>
+                        <p>Kinerja Baik</p>
+                        <h2 id="totalBaik">0</h2>
+                    </div>
                 </div>
             </div>
 
             <div class="content-panel admin-only hidden" id="kategoriAdmin">
                 <div class="section-heading">
-                    <div><h2>Kategori Penilaian</h2><p>Pengelompokan berdasarkan nilai akhir.</p></div>
+                    <div>
+                        <h2>Kategori Penilaian</h2>
+                        <p>Pengelompokan berdasarkan nilai akhir.</p>
+                    </div>
                 </div>
+
                 <div class="category-grid">
                     <div class="category-item category-buruk">
                         <span class="category-dot"></span>
-                        <div><strong>Buruk</strong><p>Nilai di bawah 40</p></div>
+                        <div>
+                            <strong>Buruk</strong>
+                            <p>Nilai di bawah 40</p>
+                        </div>
                     </div>
+
                     <div class="category-item category-cukup">
                         <span class="category-dot"></span>
-                        <div><strong>Cukup</strong><p>Nilai 40 sampai kurang dari 70</p></div>
+                        <div>
+                            <strong>Cukup</strong>
+                            <p>Nilai 40 sampai kurang dari 70</p>
+                        </div>
                     </div>
+
                     <div class="category-item category-baik">
                         <span class="category-dot"></span>
-                        <div><strong>Baik</strong><p>Nilai 70 sampai 100</p></div>
+                        <div>
+                            <strong>Baik</strong>
+                            <p>Nilai 70 sampai 100</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -230,17 +276,20 @@
                             <label for="disiplin">Kedisiplinan (0–100)</label>
                             <input type="number" id="disiplin" min="0" max="100" required>
                         </div>
+
                         <div class="form-group">
                             <label for="produktivitas">Produktivitas (0–100)</label>
                             <input type="number" id="produktivitas" min="0" max="100" required>
                         </div>
+
                         <div class="form-group">
                             <label for="tanggungJawab">Tanggung Jawab (0–100)</label>
                             <input type="number" id="tanggungJawab" min="0" max="100" required>
                         </div>
                     </div>
 
-                    <p id="pesanPenilaian" class="message"></p>
+                    <p id="pesanPenilaian" class="message" aria-live="polite"></p>
+
                     <button type="submit" class="btn-primary">
                         Hitung dan Simpan Penilaian
                     </button>
@@ -249,7 +298,7 @@
         </section>
 
 
-        <!-- HASIL -->
+        <!-- HASIL PENILAIAN -->
         <section id="hasil" class="content-section hidden">
             <div class="section-heading">
                 <div>
@@ -257,14 +306,18 @@
                     <p id="deskripsiHasil">Daftar hasil penilaian kinerja.</p>
                 </div>
             </div>
+
             <div id="hasilPenilaian" class="results-container"></div>
         </section>
 
 
-        <!-- TENTANG SISTEM: ADMIN SAJA -->
+        <!-- TENTANG SISTEM ADMIN -->
         <section id="tentang" class="content-section hidden admin-only">
             <div class="section-heading">
-                <div><h2>Tentang KinerjaKu</h2><p>Informasi metode yang digunakan.</p></div>
+                <div>
+                    <h2>Tentang KinerjaKu</h2>
+                    <p>Informasi metode yang digunakan.</p>
+                </div>
             </div>
 
             <div class="content-panel about-panel">
@@ -279,29 +332,52 @@
 
             <div class="content-panel formula-panel">
                 <h2>Tahapan Fuzzy Mamdani</h2>
+
                 <div class="formula-step">
                     <span>01</span>
-                    <div><h3>Fuzzifikasi</h3><p>Mengubah nilai input menjadi derajat keanggotaan Rendah, Sedang, dan Tinggi.</p></div>
+                    <div>
+                        <h3>Fuzzifikasi</h3>
+                        <p>Mengubah nilai input menjadi derajat keanggotaan Rendah, Sedang, dan Tinggi.</p>
+                    </div>
                 </div>
+
                 <div class="formula-step">
                     <span>02</span>
-                    <div><h3>Aturan Fuzzy</h3><p>Menggunakan 27 kombinasi aturan dari tiga variabel input.</p><div class="formula">IF Kedisiplinan AND Produktivitas AND Tanggung Jawab THEN Kinerja</div></div>
+                    <div>
+                        <h3>Aturan Fuzzy</h3>
+                        <p>Menggunakan 27 kombinasi aturan dari tiga variabel input.</p>
+                        <div class="formula">
+                            IF Kedisiplinan AND Produktivitas AND Tanggung Jawab THEN Kinerja
+                        </div>
+                    </div>
                 </div>
+
                 <div class="formula-step">
                     <span>03</span>
-                    <div><h3>Implikasi dan Agregasi</h3><p>Operator MIN untuk implikasi dan MAX untuk agregasi.</p><div class="formula">α = MIN(μ1, μ2, μ3)</div><div class="formula">μ agregasi = MAX(α1, α2, ..., αn)</div></div>
+                    <div>
+                        <h3>Implikasi dan Agregasi</h3>
+                        <p>Operator MIN untuk implikasi dan MAX untuk agregasi.</p>
+                        <div class="formula">α = MIN(μ1, μ2, μ3)</div>
+                        <div class="formula">μ agregasi = MAX(α1, α2, ..., αn)</div>
+                    </div>
                 </div>
+
                 <div class="formula-step">
                     <span>04</span>
-                    <div><h3>Defuzzifikasi Centroid</h3><p>Mengubah hasil fuzzy menjadi nilai tegas.</p><div class="formula">Z = Σ(z × μ(z)) / Σμ(z)</div></div>
+                    <div>
+                        <h3>Defuzzifikasi Centroid</h3>
+                        <p>Mengubah hasil fuzzy menjadi nilai tegas.</p>
+                        <div class="formula">Z = Σ(z × μ(z)) / Σμ(z)</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <footer class="page-footer">KinerjaKu · Sistem Penilaian Kinerja Karyawan</footer>
+        <footer class="page-footer">
+            KinerjaKu · Sistem Penilaian Kinerja Karyawan
+        </footer>
     </section>
 </main>
 
-<script src="script.js"></script>
 </body>
 </html>
