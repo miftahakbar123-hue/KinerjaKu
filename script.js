@@ -81,8 +81,10 @@ function inferensiMamdani(
 
     for (let aturan of aturanFuzzy) {
         const nilaiDisiplin = fuzzyDisiplin[aturan.disiplin];
+
         const nilaiProduktivitas =
             fuzzyProduktivitas[aturan.produktivitas];
+
         const nilaiTanggungJawab =
             fuzzyTanggungJawab[aturan.tanggungJawab];
 
@@ -104,9 +106,18 @@ function inferensiMamdani(
 }
 
 function keanggotaanOutput(kategori, nilai) {
-    if (kategori === "buruk") return keanggotaanRendah(nilai);
-    if (kategori === "cukup") return keanggotaanSedang(nilai);
-    if (kategori === "baik") return keanggotaanTinggi(nilai);
+    if (kategori === "buruk") {
+        return keanggotaanRendah(nilai);
+    }
+
+    if (kategori === "cukup") {
+        return keanggotaanSedang(nilai);
+    }
+
+    if (kategori === "baik") {
+        return keanggotaanTinggi(nilai);
+    }
+
     return 0;
 }
 
@@ -221,9 +232,34 @@ const rolePengguna = document.getElementById("rolePengguna");
 const akunKaryawan = document.getElementById("akunKaryawan");
 const menuPenilaian = document.getElementById("menuPenilaian");
 
+// Elemen pilihan jenis login dan informasi kategori
+const jenisLogin = document.getElementById("jenisLogin");
+const informasiKategori = document.getElementById("informasiKategori");
+
 
 /* =========================================
-   BAGIAN D: AKUN ADMIN
+   BAGIAN D: INFORMASI KATEGORI LOGIN
+========================================= */
+
+function tampilkanKategori() {
+
+    if (jenisLogin.value === "admin") {
+        informasiKategori.style.display = "block";
+    } else {
+        informasiKategori.style.display = "none";
+    }
+
+}
+
+// Ketika pilihan Admin/Karyawan diubah
+jenisLogin.addEventListener("change", tampilkanKategori);
+
+// Tampilkan kategori sesuai pilihan awal
+tampilkanKategori();
+
+
+/* =========================================
+   BAGIAN E: AKUN ADMIN
 ========================================= */
 
 // Ganti username dan password ini sebelum digunakan.
@@ -234,7 +270,7 @@ const ADMIN_PASSWORD = "12345";
 
 
 /* =========================================
-   BAGIAN E: REGISTRASI KARYAWAN
+   BAGIAN F: REGISTRASI KARYAWAN
 ========================================= */
 
 document.getElementById("linkDaftar").addEventListener("click", function(event) {
@@ -253,15 +289,19 @@ document.getElementById("linkLogin").addEventListener("click", function(event) {
     bagianLogin.style.display = "block";
 
     pesanLogin.textContent = "";
+
+    tampilkanKategori();
 });
 
 formRegistrasi.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const nama = document.getElementById("namaDaftar").value.trim();
+
     const username = usernameNormal(
         document.getElementById("usernameDaftar").value
     );
+
     const password = document.getElementById("passwordDaftar").value;
     const konfirmasi = document.getElementById("konfirmasiPassword").value;
 
@@ -319,8 +359,10 @@ formRegistrasi.addEventListener("submit", function(event) {
     bagianRegistrasi.style.display = "none";
     bagianLogin.style.display = "block";
 
-    document.getElementById("jenisLogin").value = "karyawan";
+    jenisLogin.value = "karyawan";
     document.getElementById("username").value = username;
+
+    tampilkanKategori();
 
     pesanLogin.textContent =
         "Registrasi berhasil. Silakan login menggunakan akun baru Anda.";
@@ -328,21 +370,24 @@ formRegistrasi.addEventListener("submit", function(event) {
 
 
 /* =========================================
-   BAGIAN F: LOGIN
+   BAGIAN G: LOGIN
 ========================================= */
 
 formLogin.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const jenis = document.getElementById("jenisLogin").value;
+    const jenis = jenisLogin.value;
+
     const username = usernameNormal(
         document.getElementById("username").value
     );
+
     const password = document.getElementById("password").value;
 
     let pengguna = null;
 
     if (jenis === "admin") {
+
         if (
             username === ADMIN_USERNAME &&
             password === ADMIN_PASSWORD
@@ -353,7 +398,9 @@ formLogin.addEventListener("submit", function(event) {
                 role: "admin"
             };
         }
+
     } else {
+
         const akun = ambilAkun();
 
         pengguna = akun.find(user =>
@@ -385,7 +432,7 @@ formLogin.addEventListener("submit", function(event) {
 
 
 /* =========================================
-   BAGIAN G: PENGATURAN DASHBOARD
+   BAGIAN H: PENGATURAN DASHBOARD
 ========================================= */
 
 function ambilPenggunaAktif() {
@@ -409,12 +456,13 @@ function tampilkanDashboard() {
     halamanDashboard.style.display = "flex";
 
     namaPengguna.textContent = pengguna.nama;
+
     rolePengguna.textContent =
         pengguna.role === "admin" ? "ADMIN" : "KARYAWAN";
 
     const admin = pengguna.role === "admin";
 
-    // Menu input hanya untuk admin
+    // Menu input hanya untuk Admin
     document.getElementById("penilaian").style.display =
         admin ? "block" : "none";
 
@@ -448,7 +496,7 @@ function tampilkanDashboard() {
 
 
 /* =========================================
-   BAGIAN H: PILIH AKUN KARYAWAN
+   BAGIAN I: PILIH AKUN KARYAWAN
 ========================================= */
 
 function perbaruiPilihanKaryawan() {
@@ -459,15 +507,19 @@ function perbaruiPilihanKaryawan() {
 
     akun.forEach(user => {
         const option = document.createElement("option");
+
         option.value = user.username;
-        option.textContent = user.nama + " (" + user.username + ")";
+
+        option.textContent =
+            user.nama + " (" + user.username + ")";
+
         akunKaryawan.appendChild(option);
     });
 }
 
 
 /* =========================================
-   BAGIAN I: INPUT DAN HITUNG PENILAIAN
+   BAGIAN J: INPUT DAN HITUNG PENILAIAN
 ========================================= */
 
 formPenilaian.addEventListener("submit", function(event) {
@@ -483,6 +535,7 @@ formPenilaian.addEventListener("submit", function(event) {
     const username = akunKaryawan.value;
 
     const akun = ambilAkun();
+
     const karyawan = akun.find(user =>
         user.username === username
     );
@@ -548,7 +601,7 @@ formPenilaian.addEventListener("submit", function(event) {
 
 
 /* =========================================
-   BAGIAN J: MENAMPILKAN HASIL PENILAIAN
+   BAGIAN K: MENAMPILKAN HASIL PENILAIAN
 ========================================= */
 
 function tampilkanHasil() {
@@ -587,7 +640,6 @@ function tampilkanHasil() {
 
     hasilPenilaian.innerHTML = "";
 
-    // Tampilkan data terbaru di bagian atas
     dataTampil.slice().reverse().forEach(data => {
         const kartu = document.createElement("div");
         kartu.className = "result-data";
@@ -598,10 +650,13 @@ function tampilkanHasil() {
 
         function tambahBaris(label, nilai) {
             const p = document.createElement("p");
+
             const strong = document.createElement("strong");
             strong.textContent = label + ": ";
+
             p.appendChild(strong);
             p.appendChild(document.createTextNode(String(nilai)));
+
             kartu.appendChild(p);
         }
 
@@ -647,7 +702,7 @@ function tampilkanHasil() {
 
 
 /* =========================================
-   BAGIAN K: LOGOUT
+   BAGIAN L: LOGOUT
 ========================================= */
 
 document.getElementById("tombolLogout").addEventListener("click", function() {
@@ -668,11 +723,13 @@ function tampilkanHalamanLogin() {
 
     pesanLogin.textContent = "";
     pesanRegistrasi.textContent = "";
+
+    tampilkanKategori();
 }
 
 
 /* =========================================
-   BAGIAN L: SAAT WEBSITE DIBUKA
+   BAGIAN M: SAAT WEBSITE DIBUKA
 ========================================= */
 
 const penggunaAwal = ambilPenggunaAktif();
