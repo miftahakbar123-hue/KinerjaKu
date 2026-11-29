@@ -1,7 +1,6 @@
 
 /* =========================================
    KINERJAKU - STYLE UTAMA
-   Tampilan compact dan minimalis
 ========================================= */
 
 * {
@@ -10,19 +9,19 @@
     box-sizing: border-box;
 }
 
-html {
-    font-size: 13px;
-}
-
 body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     color: #263b53;
     background: #f3f6fa;
 }
 
 .hidden {
     display: none !important;
+}
+
+button, input, select {
+    font-family: inherit;
 }
 
 /* =========================================
@@ -34,13 +33,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 25px 15px;
     position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, #123e59, #087f91);
 }
-
-/* Gelembung minimalis */
 
 .bubble {
     position: absolute;
@@ -52,23 +49,23 @@ body {
 }
 
 .bubble-1 {
-    width: 85px;
-    height: 85px;
+    width: 95px;
+    height: 95px;
     left: 8%;
     top: 12%;
 }
 
 .bubble-2 {
-    width: 48px;
-    height: 48px;
+    width: 55px;
+    height: 55px;
     right: 12%;
     top: 25%;
     animation-delay: 2s;
 }
 
 .bubble-3 {
-    width: 110px;
-    height: 110px;
+    width: 125px;
+    height: 125px;
     right: 8%;
     bottom: 8%;
     animation-delay: 4s;
@@ -78,75 +75,65 @@ body {
     0%, 100% {
         transform: translateY(0);
     }
-
     50% {
-        transform: translateY(-10px);
+        transform: translateY(-12px);
     }
 }
-
-/* Kartu Login */
 
 .login-card {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 420px;
-    padding: 28px 32px;
-    border-radius: 20px;
-    background: #ffffff;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.14);
+    max-width: 440px;
+    padding: 30px 34px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.15);
     animation: cardAppear 0.5s ease;
 }
 
 @keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Logo */
-
 .logo {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 12px;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 16px;
+    border-radius: 19px;
     color: white;
-    font-size: 21px;
+    font-size: 23px;
     font-weight: bold;
     background: linear-gradient(135deg, #245bea, #07869a);
 }
 
-/* Judul Login */
-
 .login-card h1 {
     text-align: center;
     color: #193b61;
-    font-size: 25px;
-    margin-bottom: 5px;
+    font-size: 27px;
+    margin-bottom: 6px;
 }
 
 .login-subtitle {
     text-align: center;
     color: #8290a5;
-    font-size: 12px;
-    margin-bottom: 23px;
+    font-size: 13px;
+    margin-bottom: 27px;
 }
-
-/* Label dan Form Login */
 
 .login-card form label {
     display: block;
-    margin: 13px 0 6px;
+    margin: 14px 0 7px;
     font-size: 12px;
     font-weight: 600;
     color: #34465e;
@@ -155,13 +142,13 @@ body {
 .login-card input,
 .login-card select {
     width: 100%;
-    height: 40px;
-    padding: 0 12px;
+    height: 43px;
+    padding: 0 13px;
     border: 1px solid #d5dfeb;
-    border-radius: 10px;
+    border-radius: 11px;
     background: #fff;
     color: #34465e;
-    font-size: 12px;
+    font-size: 13px;
     outline: none;
     transition: 0.2s;
 }
@@ -169,20 +156,19 @@ body {
 .login-card input:focus,
 .login-card select:focus {
     border-color: #2474d8;
-    box-shadow: 0 0 0 2px rgba(36,116,216,0.10);
+    box-shadow: 0 0 0 3px rgba(36,116,216,0.09);
 }
-
-/* Tombol Login */
 
 .btn-primary {
     width: 100%;
-    min-height: 40px;
-    margin-top: 18px;
+    min-height: 43px;
+    margin-top: 19px;
+    padding: 10px 15px;
     border: none;
     border-radius: 10px;
     color: white;
     background: linear-gradient(110deg, #285df0, #07869b);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
@@ -190,14 +176,14 @@ body {
 
 .btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 15px rgba(25,103,190,0.20);
+    box-shadow: 0 6px 16px rgba(25,103,190,0.20);
 }
 
 .switch-text {
     margin-top: 17px;
     text-align: center;
     color: #77869a;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .switch-text a {
@@ -210,34 +196,10 @@ body {
     text-decoration: underline;
 }
 
-/* Pesan */
-
 .pesan {
-    margin-top: 9px;
-    font-size: 11px;
+    margin-top: 10px;
+    font-size: 12px;
     line-height: 1.5;
-}
-
-/* Informasi Kategori */
-
-.informasi-kategori {
-    display: none;
-    padding: 10px 12px;
-    margin-top: 12px;
-    border-radius: 9px;
-    background: #f1f6fc;
-    color: #40546c;
-    font-size: 11px;
-}
-
-.informasi-kategori strong {
-    display: block;
-    margin-bottom: 5px;
-}
-
-.informasi-kategori p {
-    margin: 3px 0;
-    color: #718096;
 }
 
 /* =========================================
@@ -251,9 +213,9 @@ body {
 }
 
 .sidebar {
-    width: 220px;
+    width: 225px;
     min-height: 100vh;
-    padding: 22px 15px;
+    padding: 23px 15px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -265,20 +227,20 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 7px 25px;
+    padding: 0 7px 27px;
 }
 
 .small-logo {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     margin: 0;
-    border-radius: 11px;
-    font-size: 15px;
+    border-radius: 12px;
+    font-size: 17px;
     background: rgba(255,255,255,0.18);
 }
 
 .sidebar-brand h2 {
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .sidebar-brand small {
@@ -296,11 +258,11 @@ body {
 
 .nav-link {
     display: block;
-    padding: 11px 12px;
+    padding: 12px;
     border-radius: 9px;
     color: #e2edf3;
     text-decoration: none;
-    font-size: 11px;
+    font-size: 12px;
     transition: 0.2s;
 }
 
@@ -322,7 +284,7 @@ body {
 
 .sidebar-footer small {
     color: #c5dce5;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     font-size: 10px;
 }
 
@@ -340,8 +302,8 @@ body {
 }
 
 .topbar {
-    min-height: 72px;
-    padding: 14px 25px;
+    min-height: 75px;
+    padding: 15px 27px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -352,7 +314,7 @@ body {
 
 .topbar h2 {
     color: #203e5e;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .topbar p {
@@ -391,7 +353,6 @@ body {
     font-size: 11px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 .btn-logout:hover {
@@ -399,7 +360,10 @@ body {
 }
 
 .content {
-    padding: 23px 25px;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 27px;
 }
 
 /* =========================================
@@ -412,7 +376,7 @@ body {
     border-radius: 15px;
     color: white;
     background: linear-gradient(115deg, #2059c9, #07869b);
-    box-shadow: 0 6px 18px rgba(31,91,166,0.12);
+    box-shadow: 0 6px 20px rgba(31,91,166,0.12);
 }
 
 .eyebrow {
@@ -420,7 +384,7 @@ body {
     color: #6f91b4;
     font-size: 9px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
 }
 
 .welcome-card .eyebrow {
@@ -428,8 +392,8 @@ body {
 }
 
 .welcome-card h1 {
-    margin-bottom: 7px;
-    font-size: 21px;
+    margin-bottom: 8px;
+    font-size: 22px;
 }
 
 .welcome-card p:last-child {
@@ -443,12 +407,13 @@ body {
 ========================================= */
 
 .panel {
-    padding: 22px;
+    padding: 23px;
     margin-bottom: 20px;
     border: 1px solid #e9eef4;
     border-radius: 14px;
     background: white;
-    box-shadow: 0 3px 12px rgba(27,54,84,0.04);
+    box-shadow: 0 4px 14px rgba(27,54,84,0.04);
+    min-width: 0;
 }
 
 .panel h2 {
@@ -458,76 +423,41 @@ body {
 
 .panel h3 {
     color: #203e5e;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
     font-size: 14px;
 }
 
 .panel p {
     color: #718096;
     font-size: 12px;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
 .section-heading {
-    margin-bottom: 19px;
+    margin-bottom: 20px;
 }
 
 /* =========================================
-   6. KATEGORI PENILAIAN
+   6. FORM PENILAIAN
 ========================================= */
 
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
+#formPenilaian {
+    width: 100%;
+    min-width: 0;
 }
-
-.category-item {
-    padding: 15px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.category-item strong {
-    font-size: 13px;
-}
-
-.category-item span {
-    font-size: 11px;
-}
-
-.category-item.buruk {
-    color: #bd4242;
-    background: #fff0f0;
-}
-
-.category-item.cukup {
-    color: #a77a16;
-    background: #fff8e6;
-}
-
-.category-item.baik {
-    color: #248454;
-    background: #eaf8f0;
-}
-
-/* =========================================
-   7. FORM PENILAIAN
-========================================= */
 
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 17px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 7px;
+    min-width: 0;
 }
 
 .form-group.full {
@@ -536,36 +466,108 @@ body {
 
 .form-group label {
     color: #34465e;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    height: 40px;
-    padding: 0 12px;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
     border: 1px solid #d8e1eb;
-    border-radius: 8px;
+    border-radius: 10px;
     outline: none;
     font-size: 12px;
+    background: white;
 }
 
 .form-group input:focus,
 .form-group select:focus {
     border-color: #2474d8;
-    box-shadow: 0 0 0 2px rgba(36,116,216,0.08);
+    box-shadow: 0 0 0 3px rgba(36,116,216,0.08);
+}
+
+/* =========================================
+   7. KATEGORI KINERJA
+========================================= */
+
+.kategori-kinerja-info {
+    margin-top: 17px;
+    padding: 15px;
+    background: #f7f9fc;
+    border: 1px solid #e5ebf2;
+    border-radius: 11px;
+}
+
+.kategori-kinerja-info h3 {
+    font-size: 13px;
+    color: #203e5e;
+    margin-bottom: 11px;
+}
+
+.kategori-kinerja-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.kategori-info {
+    padding: 12px;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.kategori-info strong {
+    font-size: 12px;
+}
+
+.kategori-info span {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.kategori-info.buruk {
+    background: #fff0f0;
+    color: #bd4242;
+}
+
+.kategori-info.cukup {
+    background: #fff8e6;
+    color: #a77a16;
+}
+
+.kategori-info.baik {
+    background: #eaf8f0;
+    color: #248454;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn-primary {
+    width: auto;
+    min-width: 145px;
+    margin-top: 17px;
 }
 
 .btn-secondary {
-    min-height: 40px;
-    padding: 0 18px;
-    margin: 18px 0 0 6px;
+    min-height: 43px;
+    padding: 0 19px;
+    margin-top: 17px;
     border: 1px solid #d8e1eb;
-    border-radius: 9px;
+    border-radius: 10px;
     color: #53657a;
     background: white;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -581,7 +583,7 @@ body {
 .result-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 15px;
 }
 
 .result-card {
@@ -596,7 +598,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
 .result-header h3 {
@@ -611,7 +613,7 @@ body {
 }
 
 .badge-kategori {
-    padding: 6px 12px;
+    padding: 7px 12px;
     border-radius: 20px;
     font-size: 10px;
     font-weight: bold;
@@ -634,14 +636,15 @@ body {
 
 .result-values {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
 }
 
 .value-box {
-    padding: 12px;
-    border-radius: 9px;
+    padding: 13px;
+    border-radius: 10px;
     background: #f4f7fb;
+    min-width: 0;
 }
 
 .value-box span {
@@ -653,11 +656,11 @@ body {
 
 .value-box strong {
     color: #234b77;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .empty-result {
-    padding: 24px;
+    padding: 25px;
     border-radius: 10px;
     color: #8290a2;
     background: #f5f7fa;
@@ -666,7 +669,80 @@ body {
 }
 
 /* =========================================
-   9. TENTANG SISTEM
+   9. DETAIL PERHITUNGAN MAMDANI
+========================================= */
+
+.detail-mamdani {
+    margin-top: 16px;
+    border: 1px solid #e5ebf2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.detail-mamdani summary {
+    padding: 12px 14px;
+    background: #f4f7fb;
+    color: #245b91;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.detail-mamdani-content {
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+.detail-mamdani-content h4 {
+    margin: 17px 0 9px;
+    color: #203e5e;
+    font-size: 13px;
+}
+
+.rumus-box,
+.rumus-final,
+.rumus-note {
+    padding: 12px;
+    margin: 9px 0;
+    border-radius: 8px;
+    background: #f5f8fc;
+    font-size: 11px;
+}
+
+.rumus-box p,
+.rumus-final p,
+.rumus-note {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.rumus-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 10px 0;
+}
+
+.rumus-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.rumus-table th,
+.rumus-table td {
+    padding: 8px;
+    border: 1px solid #e3eaf1;
+    text-align: left;
+}
+
+.rumus-table th {
+    background: #edf3fa;
+    color: #294d70;
+}
+
+/* =========================================
+   10. TENTANG SISTEM
 ========================================= */
 
 #tentang p {
@@ -675,70 +751,54 @@ body {
 }
 
 /* =========================================
-   10. RESPONSIVE LAPTOP DAN TABLET
+   11. RESPONSIVE
 ========================================= */
 
 @media (max-width: 900px) {
     .sidebar {
-        width: 190px;
+        width: 195px;
     }
 
     .content {
-        padding: 18px;
+        padding: 20px 16px;
     }
 
     .topbar {
-        padding: 14px 18px;
+        padding: 15px 18px;
     }
 
     .result-values {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* =========================================
-   11. RESPONSIVE HP
-========================================= */
-
 @media (max-width: 650px) {
     .login-card {
-        max-width: 360px;
-        padding: 24px 20px;
-        border-radius: 17px;
+        max-width: 390px;
+        padding: 26px 22px;
     }
 
     .login-card h1 {
-        font-size: 22px;
-    }
-
-    .login-subtitle {
-        font-size: 11px;
-        margin-bottom: 18px;
-    }
-
-    .logo {
-        width: 48px;
-        height: 48px;
-        font-size: 18px;
+        font-size: 24px;
     }
 
     .bubble-1 {
-        width: 55px;
-        height: 55px;
+        width: 65px;
+        height: 65px;
         left: 3%;
         top: 5%;
     }
 
     .bubble-2 {
-        width: 35px;
-        height: 35px;
+        width: 40px;
+        height: 40px;
         right: 4%;
         top: 20%;
     }
 
     .bubble-3 {
-        width: 75px;
-        height: 75px;
+        width: 85px;
+        height: 85px;
         right: 3%;
         bottom: 5%;
     }
@@ -750,11 +810,11 @@ body {
     .sidebar {
         width: 100%;
         min-height: auto;
-        padding: 13px;
+        padding: 14px;
     }
 
     .sidebar-brand {
-        padding-bottom: 12px;
+        padding-bottom: 13px;
     }
 
     .sidebar nav {
@@ -764,7 +824,7 @@ body {
 
     .nav-link {
         padding: 9px;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .sidebar-footer {
@@ -782,11 +842,11 @@ body {
     }
 
     .content {
-        padding: 14px 11px;
+        padding: 15px 12px;
     }
 
     .panel {
-        padding: 16px 13px;
+        padding: 17px 13px;
     }
 
     .category-grid,
@@ -798,12 +858,16 @@ body {
         grid-column: auto;
     }
 
+    .kategori-kinerja-list {
+        grid-template-columns: 1fr;
+    }
+
     .result-values {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .result-card {
-        padding: 13px;
+        padding: 14px;
     }
 }
 
@@ -813,6 +877,10 @@ body {
     }
 
     .login-card {
-        padding: 21px 16px;
+        padding: 23px 17px;
+    }
+
+    .form-actions .btn-primary {
+        width: 100%;
     }
 }
