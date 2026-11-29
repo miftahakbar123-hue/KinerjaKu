@@ -1591,6 +1591,10 @@ a:focus-visible {
 .logo-area p {
     font-size: 15px;
 }
+    #namaSapaan {
+    color: #7c3aed !important;
+    font-weight: 700;
+}
 
     .category-card strong {
         font-size: 20px;
