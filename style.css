@@ -36,17 +36,19 @@ button {
     cursor: pointer;
 }
 
-/* =====================================
-   LOGIN CORPORATE
-===================================== */
+/* =================================
+   HALAMAN LOGIN
+================================= */
 
 .login-page {
     min-height: 100vh;
     position: relative;
     overflow: hidden;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 25px;
 
     background:
@@ -85,10 +87,10 @@ button {
 .login-card {
     position: relative;
     z-index: 1;
+
     width: 100%;
     max-width: 440px;
     padding: 40px;
-    overflow: visible;
 
     background: rgba(255,255,255,.97);
     border: 1px solid rgba(255,255,255,.65);
@@ -104,8 +106,10 @@ button {
     position: absolute;
     top: 0;
     left: 0;
+
     width: 100%;
     height: 5px;
+
     border-radius: 22px 22px 0 0;
     background: linear-gradient(90deg,#2563eb,#06b6d4,#eab308);
 }
@@ -113,14 +117,17 @@ button {
 .logo {
     width: 62px;
     height: 62px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-bottom: 20px;
 
     color: white;
     background: linear-gradient(135deg,#1d4ed8,#0891b2);
     border-radius: 17px;
+
     font-size: 21px;
     font-weight: 800;
 
@@ -159,13 +166,17 @@ label {
     width: 100%;
     padding: 13px 14px;
     margin-bottom: 17px;
+
     border: 1px solid #dce6f3;
     border-radius: 10px;
+
     background: #f7faff;
     color: #1e293b;
+
     font-family: inherit;
     font-size: 14px;
     outline: none;
+
     transition: .25s;
 }
 
@@ -175,22 +186,23 @@ label {
     box-shadow: 0 0 0 4px rgba(37,99,235,.12);
 }
 
-/* =====================================
-   CUSTOM DROPDOWN ADMIN / KARYAWAN
-===================================== */
+/* =================================
+   DROPDOWN LOGIN DENGAN GELEMBUNG
+================================= */
 
-.role-select-wrap {
+.role-bubble-box {
     position: relative;
     width: 100%;
     height: 58px;
-    margin-bottom: 18px;
-    z-index: 5;
+    margin-bottom: 20px;
+
+    overflow: hidden;
 
     border: 1px solid #b9d7fa;
     border-radius: 13px;
 
     background: linear-gradient(
-        135deg,
+        120deg,
         #e0f2fe,
         #ffffff,
         #dbeafe
@@ -200,134 +212,97 @@ label {
     transition: .25s;
 }
 
-.role-select-wrap:hover {
-    border-color: #60a5fa;
-}
-
-.role-select-wrap.is-open {
+.role-bubble-box:focus-within {
     border-color: #2563eb;
-    border-radius: 13px 13px 0 0;
-    box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.13);
 }
 
-/* SELECT ASLI DISEMBUNYIKAN */
+/* SELECT ADMIN DAN KARYAWAN */
 
-.select-hidden {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    overflow: hidden !important;
-}
-
-/* TOMBOL DROPDOWN */
-
-.role-select-button {
+.role-bubble-box select {
     position: relative;
-    z-index: 4;
+    z-index: 2;
+
     width: 100%;
     height: 100%;
     padding: 0 18px;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
     border: none;
+    outline: none;
     border-radius: 13px;
-    background: transparent;
 
+    background-color: transparent;
     color: #17365d;
+
+    font-family: inherit;
     font-size: 16px;
     font-weight: 600;
-    text-align: left;
-}
 
-.role-arrow {
-    font-size: 23px;
-    color: #2563eb;
-    transition: transform .25s;
-}
-
-.role-select-wrap.is-open .role-arrow {
-    transform: rotate(180deg);
+    cursor: pointer;
 }
 
 /* GELEMBUNG */
 
-.role-bubbles {
+.role-bubble {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 13px;
-    pointer-events: none;
-    z-index: 3;
-}
+    z-index: 1;
 
-.bubble {
-    position: absolute;
     bottom: -25px;
     display: block;
-    border-radius: 50%;
 
-    background: rgba(59,130,246,.18);
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: rgba(59,130,246,.17);
     border: 1px solid rgba(255,255,255,.9);
 
     box-shadow:
-        inset 0 0 7px rgba(255,255,255,.9),
+        inset 0 0 8px rgba(255,255,255,.9),
         0 0 8px rgba(59,130,246,.12);
 
-    animation: naikGelembung 5s infinite ease-in;
+    animation: gelembungNaik 5s infinite ease-in;
 }
 
-.bubble-one {
+.bubble-1 {
     width: 15px;
     height: 15px;
     left: 12%;
     animation-delay: 0s;
 }
 
-.bubble-two {
+.bubble-2 {
     width: 10px;
     height: 10px;
-    left: 37%;
-    animation-delay: 1s;
+    left: 38%;
+    animation-delay: 1.2s;
 }
 
-.bubble-three {
-    width: 20px;
-    height: 20px;
-    left: 65%;
-    animation-delay: 2s;
+.bubble-3 {
+    width: 21px;
+    height: 21px;
+    left: 68%;
+    animation-delay: 2.3s;
 }
 
-.bubble-four {
+.bubble-4 {
     width: 12px;
     height: 12px;
     left: 88%;
-    animation-delay: 3s;
+    animation-delay: 3.2s;
 }
 
-.bubble-five {
-    width: 8px;
-    height: 8px;
-    left: 52%;
-    animation-delay: 3.7s;
-}
-
-@keyframes naikGelembung {
+@keyframes gelembungNaik {
     0% {
         transform: translateY(0) scale(.6);
         opacity: 0;
     }
 
     25% {
-        opacity: .9;
+        opacity: .8;
     }
 
     75% {
-        opacity: .6;
+        opacity: .5;
     }
 
     100% {
@@ -336,125 +311,27 @@ label {
     }
 }
 
-/* DAFTAR PILIHAN CUSTOM */
-
-.role-options {
-    position: absolute;
-    top: calc(100% + 1px);
-    left: -1px;
-    right: -1px;
-    z-index: 20;
-
-    padding: 7px;
-    border: 1px solid #c9dcf5;
-    border-radius: 0 0 13px 13px;
-
-    background: rgba(255,255,255,.98);
-    box-shadow: 0 15px 28px rgba(15,40,75,.16);
-
-    animation: dropdownMuncul .2s ease-out;
-}
-
-@keyframes dropdownMuncul {
-    from {
-        opacity: 0;
-        transform: translateY(-7px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.role-option {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-
-    padding: 11px;
-    margin-bottom: 4px;
-
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-
-    text-align: left;
+.role-bubble-box select option {
+    background: white;
     color: #17365d;
-    transition: .2s;
+    font-weight: 500;
 }
 
-.role-option:last-child {
-    margin-bottom: 0;
-}
-
-.role-option:hover {
-    background: #eff6ff;
-}
-
-.role-option.active {
-    background: #eaf3ff;
-}
-
-.role-option-icon {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 10px;
-    color: white;
-    font-size: 14px;
-    font-weight: 800;
-
-    background: linear-gradient(135deg,#2563eb,#0891b2);
-    box-shadow: 0 4px 10px rgba(37,99,235,.2);
-}
-
-.employee-icon {
-    background: linear-gradient(135deg,#0d9488,#22c55e);
-}
-
-.role-option strong {
-    display: block;
-    font-size: 13px;
-}
-
-.role-option small {
-    display: block;
-    margin-top: 3px;
-    color: #8190a5;
-    font-size: 10px;
-}
-
-.role-check {
-    margin-left: auto;
-    color: #2563eb;
-    font-size: 16px;
-    font-weight: 800;
-    opacity: 0;
-}
-
-.role-option.active .role-check {
-    opacity: 1;
-}
-
-/* =====================================
+/* =================================
    TOMBOL DAN LINK LOGIN
-===================================== */
+================================= */
 
 .btn-primary {
     background: linear-gradient(110deg,#1d4ed8,#087ca7);
     color: white;
+
     border: none;
     padding: 13px 19px;
     border-radius: 10px;
+
     font-weight: 700;
     transition: .25s;
+
     box-shadow: 0 7px 18px rgba(29,78,216,.22);
 }
 
@@ -492,9 +369,9 @@ label {
     line-height: 1.5;
 }
 
-/* =====================================
-   DASHBOARD
-===================================== */
+/* =================================
+   DASHBOARD DAN SIDEBAR
+================================= */
 
 .dashboard {
     min-height: 100vh;
@@ -503,14 +380,19 @@ label {
 .sidebar {
     width: 250px;
     height: 100vh;
+
     position: fixed;
     left: 0;
     top: 0;
+
     background: #14213d;
     color: white;
+
     padding: 25px 18px;
+
     display: flex;
     flex-direction: column;
+
     z-index: 10;
 }
 
@@ -547,9 +429,11 @@ label {
 .nav-link {
     padding: 13px 14px;
     border-radius: 9px;
+
     color: #d2dbea;
     text-decoration: none;
     font-size: 13px;
+
     transition: .2s;
 }
 
@@ -561,8 +445,10 @@ label {
 .sidebar-footer {
     margin-top: auto;
     padding: 16px 8px;
+
     border-top: 1px solid #34435e;
     color: #aebbd1;
+
     font-size: 11px;
     line-height: 1.8;
 }
@@ -570,6 +456,8 @@ label {
 .sidebar-footer strong {
     color: white;
 }
+
+/* KONTEN UTAMA */
 
 .main-content {
     margin-left: 250px;
@@ -633,14 +521,15 @@ label {
     background: #ffe0e0;
 }
 
-/* =====================================
+/* =================================
    BERANDA
-===================================== */
+================================= */
 
 .welcome-card {
     padding: 32px;
     border-radius: 16px;
     color: white;
+
     background: linear-gradient(120deg,#1d4ed8,#3b82f6);
     margin-bottom: 35px;
 }
@@ -661,9 +550,9 @@ label {
     line-height: 1.7;
 }
 
-/* =====================================
-   KONTEN DASHBOARD
-===================================== */
+/* =================================
+   KONTEN DAN FORM PENILAIAN
+================================= */
 
 .content-section {
     margin-bottom: 38px;
@@ -689,8 +578,10 @@ label {
 .panel {
     background: white;
     padding: 25px;
+
     border: 1px solid var(--border);
     border-radius: 14px;
+
     box-shadow: 0 5px 18px rgba(30,55,90,.03);
 }
 
@@ -708,13 +599,17 @@ label {
 .main-content select {
     width: 100%;
     padding: 12px 14px;
+
     border: 1px solid var(--border);
     border-radius: 9px;
+
     background: white;
     color: var(--text);
+
     font-family: inherit;
     font-size: 14px;
     outline: none;
+
     margin-bottom: 17px;
 }
 
@@ -727,9 +622,11 @@ label {
 .btn-secondary {
     background: #edf1f7;
     color: #344054;
+
     border: none;
     padding: 12px 19px;
     border-radius: 9px;
+
     font-weight: 600;
     margin-left: 7px;
 }
@@ -738,9 +635,9 @@ label {
     background: #dfe6f0;
 }
 
-/* =====================================
-   KATEGORI ADMIN
-===================================== */
+/* =================================
+   KETERANGAN KATEGORI ADMIN
+================================= */
 
 .kategori-panel {
     margin-top: 20px;
@@ -762,6 +659,7 @@ label {
     display: flex;
     align-items: flex-start;
     gap: 11px;
+
     padding: 16px;
     border-radius: 10px;
 }
@@ -795,8 +693,10 @@ label {
     width: 10px;
     height: 10px;
     flex-shrink: 0;
+
     border-radius: 50%;
     background: currentColor;
+
     margin-top: 3px;
 }
 
@@ -807,9 +707,9 @@ label {
     line-height: 1.6;
 }
 
-/* =====================================
+/* =================================
    HASIL PENILAIAN
-===================================== */
+================================= */
 
 .result-list {
     display: grid;
@@ -891,15 +791,17 @@ label {
     background: white;
     border: 1px dashed #cbd5e1;
     color: var(--muted);
+
     padding: 30px;
     border-radius: 12px;
+
     text-align: center;
     font-size: 13px;
 }
 
-/* =====================================
+/* =================================
    TENTANG DAN FOOTER
-===================================== */
+================================= */
 
 #tentang .panel .eyebrow {
     font-size: 9px;
@@ -908,12 +810,12 @@ label {
 #tentang .panel h2 {
     font-size: 16px;
     margin-top: 5px;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 #tentang .panel p {
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 .page-footer {
@@ -923,9 +825,9 @@ label {
     font-size: 11px;
 }
 
-/* =====================================
+/* =================================
    RESPONSIVE
-===================================== */
+================================= */
 
 @media (max-width: 900px) {
     .sidebar {
