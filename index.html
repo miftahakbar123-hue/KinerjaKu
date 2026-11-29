@@ -28,13 +28,18 @@
                         <option value="karyawan">Karyawan</option>
                     </select>
 
+                    <div id="informasiKategori" class="informasi-kategori">
+                        <strong>Kategori Penilaian</strong>
+                        <p>Buruk: nilai akhir di bawah 40</p>
+                        <p>Cukup: nilai akhir 40 sampai kurang dari 70</p>
+                        <p>Baik: nilai akhir 70 sampai 100</p>
+                    </div>
+
                     <label for="username">Username</label>
-                    <input type="text" id="username" required
-                           placeholder="Masukkan username">
+                    <input type="text" id="username" required placeholder="Masukkan username">
 
                     <label for="password">Password</label>
-                    <input type="password" id="password" required
-                           placeholder="Masukkan password">
+                    <input type="password" id="password" required placeholder="Masukkan password">
 
                     <button type="submit" class="btn-primary">Login</button>
                     <p id="pesanLogin" class="pesan"></p>
@@ -52,20 +57,16 @@
 
                 <form id="formRegistrasi">
                     <label for="namaDaftar">Nama Lengkap</label>
-                    <input type="text" id="namaDaftar" required
-                           placeholder="Masukkan nama lengkap">
+                    <input type="text" id="namaDaftar" required placeholder="Masukkan nama lengkap">
 
                     <label for="usernameDaftar">Username</label>
-                    <input type="text" id="usernameDaftar" required
-                           placeholder="Buat username">
+                    <input type="text" id="usernameDaftar" required placeholder="Buat username">
 
                     <label for="passwordDaftar">Password</label>
-                    <input type="password" id="passwordDaftar" required
-                           placeholder="Minimal 6 karakter">
+                    <input type="password" id="passwordDaftar" required placeholder="Minimal 6 karakter">
 
                     <label for="konfirmasiPassword">Konfirmasi Password</label>
-                    <input type="password" id="konfirmasiPassword" required
-                           placeholder="Ulangi password">
+                    <input type="password" id="konfirmasiPassword" required placeholder="Ulangi password">
 
                     <button type="submit" class="btn-primary">Daftar</button>
                     <p id="pesanRegistrasi" class="pesan"></p>
@@ -81,7 +82,6 @@
 
     <!-- HALAMAN DASHBOARD -->
     <main id="halamanDashboard" class="dashboard hidden">
-
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="logo small-logo">KK</div>
@@ -93,8 +93,7 @@
 
             <nav>
                 <a href="#beranda" class="nav-link">Dashboard</a>
-                <a href="#penilaian" id="menuPenilaian"
-                   class="nav-link admin-only">Input Penilaian</a>
+                <a href="#penilaian" id="menuPenilaian" class="nav-link admin-only">Input Penilaian</a>
                 <a href="#hasil" class="nav-link">Hasil Penilaian</a>
                 <a href="#tentang" class="nav-link">Tentang Sistem</a>
             </nav>
@@ -106,7 +105,6 @@
         </aside>
 
         <section class="dashboard-main">
-
             <header class="topbar">
                 <div>
                     <h2>Dashboard KinerjaKu</h2>
@@ -124,7 +122,6 @@
 
             <div class="content">
 
-                <!-- BERANDA -->
                 <section id="beranda" class="welcome-card">
                     <p class="eyebrow">EMPLOYEE PERFORMANCE SYSTEM</p>
                     <h1 id="judulSelamatDatang">Selamat Datang</h1>
@@ -133,9 +130,27 @@
                     </p>
                 </section>
 
-                <!-- INPUT PENILAIAN KHUSUS ADMIN -->
-                <section id="penilaian" class="panel admin-only hidden">
+                <!-- KATEGORI KHUSUS ADMIN -->
+                <section id="kategoriAdmin" class="panel admin-only hidden">
+                    <h3>Keterangan Kategori Penilaian</h3>
+                    <div class="category-grid">
+                        <div class="category-item buruk">
+                            <strong>Buruk</strong>
+                            <span>Nilai di bawah 40</span>
+                        </div>
+                        <div class="category-item cukup">
+                            <strong>Cukup</strong>
+                            <span>Nilai 40 sampai kurang dari 70</span>
+                        </div>
+                        <div class="category-item baik">
+                            <strong>Baik</strong>
+                            <span>Nilai 70 sampai 100</span>
+                        </div>
+                    </div>
+                </section>
 
+                <!-- FORM INPUT PENILAIAN KHUSUS ADMIN -->
+                <section id="penilaian" class="panel admin-only hidden">
                     <div class="section-heading">
                         <div>
                             <p class="eyebrow">ADMINISTRATOR</p>
@@ -145,9 +160,7 @@
                     </div>
 
                     <form id="formPenilaian">
-
                         <div class="form-grid">
-
                             <div class="form-group full">
                                 <label for="akunKaryawan">Nama Karyawan</label>
                                 <select id="akunKaryawan" required>
@@ -157,88 +170,74 @@
 
                             <div class="form-group">
                                 <label for="disiplin">Kedisiplinan (0–100)</label>
-                                <input type="number" id="disiplin"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 80">
+                                <input type="number" id="disiplin" min="0" max="100" required placeholder="Contoh: 80">
                             </div>
 
                             <div class="form-group">
                                 <label for="produktivitas">Produktivitas (0–100)</label>
-                                <input type="number" id="produktivitas"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 75">
+                                <input type="number" id="produktivitas" min="0" max="100" required placeholder="Contoh: 75">
                             </div>
 
                             <div class="form-group full">
                                 <label for="tanggungJawab">Tanggung Jawab (0–100)</label>
-                                <input type="number" id="tanggungJawab"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 85">
+                                <input type="number" id="tanggungJawab" min="0" max="100" required placeholder="Contoh: 85">
                             </div>
-
                         </div>
 
-                        <!-- KATEGORI KINERJA -->
-                        <div class="kategori-kinerja-info">
-                            <h3>Keterangan Kategori Kinerja</h3>
+                        <!-- KETERANGAN KATEGORI SEBELUM HITUNG -->
+                        <div class="kategori-input">
+                            <div class="kategori-input-heading">
+                                <span class="kategori-icon">i</span>
+                                <div>
+                                    <strong>Keterangan Kategori Kinerja</strong>
+                                    <p>Kriteria pengelompokan berdasarkan nilai akhir.</p>
+                                </div>
+                            </div>
 
-                            <div class="kategori-kinerja-list">
-
-                                <div class="kategori-info buruk">
+                            <div class="kategori-input-list">
+                                <div class="kategori-input-item">
+                                    <span class="kategori-dot dot-buruk"></span>
                                     <strong>Buruk</strong>
-                                    <span>Nilai akhir kurang dari 40</span>
+                                    <span>Nilai di bawah 40</span>
                                 </div>
 
-                                <div class="kategori-info cukup">
+                                <div class="kategori-input-item">
+                                    <span class="kategori-dot dot-cukup"></span>
                                     <strong>Cukup</strong>
-                                    <span>Nilai akhir 40 sampai kurang dari 70</span>
+                                    <span>Nilai 40 sampai kurang dari 70</span>
                                 </div>
 
-                                <div class="kategori-info baik">
+                                <div class="kategori-input-item">
+                                    <span class="kategori-dot dot-baik"></span>
                                     <strong>Baik</strong>
-                                    <span>Nilai akhir 70 sampai 100</span>
+                                    <span>Nilai 70 sampai 100</span>
                                 </div>
-
                             </div>
                         </div>
 
-                        <div class="form-actions">
-                            <button type="submit" class="btn-primary">
-                                Hitung Kinerja
-                            </button>
-
-                            <button type="reset" class="btn-secondary">
-                                Reset
-                            </button>
-                        </div>
-
+                        <button type="submit" class="btn-primary">Hitung Kinerja</button>
+                        <button type="reset" class="btn-secondary">Reset</button>
                         <p id="pesanPenilaian" class="pesan"></p>
-
                     </form>
                 </section>
 
                 <!-- HASIL PENILAIAN -->
                 <section id="hasil" class="panel">
-
                     <div class="section-heading">
                         <div>
                             <p class="eyebrow">HASIL EVALUASI</p>
                             <h2 id="judulHasil">Hasil Penilaian Kinerja</h2>
-                            <p id="deskripsiHasil">
-                                Daftar hasil penilaian kinerja karyawan.
-                            </p>
+                            <p id="deskripsiHasil">Daftar hasil penilaian kinerja karyawan.</p>
                         </div>
                     </div>
 
                     <div id="hasilPenilaian" class="result-list"></div>
-
                 </section>
 
                 <!-- TENTANG SISTEM -->
                 <section id="tentang" class="panel">
                     <p class="eyebrow">INFORMASI</p>
                     <h2>Tentang KinerjaKu</h2>
-
                     <p>
                         KinerjaKu merupakan sistem penilaian kinerja karyawan
                         menggunakan metode Fuzzy Logic Mamdani. Penilaian
