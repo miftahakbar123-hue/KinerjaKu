@@ -15,53 +15,56 @@
         <div class="bubble bubble-1"></div>
         <div class="bubble bubble-2"></div>
         <div class="bubble bubble-3"></div>
-        <div class="bubble bubble-4"></div>
 
         <section class="login-card">
 
-            <!-- LOGO DAN IDENTITAS -->
             <div class="login-brand">
-                <div class="logo-kinerjaku">
-                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#245bea"/>
-                                <stop offset="100%" stop-color="#07869a"/>
-                            </linearGradient>
-                        </defs>
-
-                        <rect x="4" y="4" width="92" height="92" rx="25"
-                              fill="url(#logoGradient)"/>
-
-                        <path d="M29 25 V75 M29 51 L70 25 M29 51 L70 75"
-                              fill="none"
-                              stroke="white"
-                              stroke-width="9"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"/>
-
-                        <circle cx="74" cy="23" r="6" fill="#ffd166"/>
-                    </svg>
-                </div>
-
+                <div class="logo">KK</div>
                 <h1>KinerjaKu</h1>
                 <p>Sistem Penilaian Kinerja Karyawan</p>
             </div>
 
-            <!-- FORM LOGIN -->
             <div id="bagianLogin">
+
                 <form id="formLogin">
 
-                    <div class="login-role">
-    <label for="jenisLogin">Login sebagai</label>
-    <select id="jenisLogin" required>
-        <option value="admin">Admin</option>
-        <option value="karyawan">Karyawan</option>
-    </select>
-</div>
+                    <label class="role-label">Masuk sebagai</label>
 
-                    <!-- Dipertahankan agar kompatibel dengan script.js lama,
-                         tetapi tidak ditampilkan pada halaman login -->
+                    <div class="role-selector">
+
+                        <label class="role-option" for="pilihAdmin">
+                            <input
+                                type="radio"
+                                id="pilihAdmin"
+                                name="pilihanRole"
+                                value="admin"
+                                checked
+                            >
+                            <span class="role-icon">♙</span>
+                            <span class="role-name">Admin</span>
+                            <span class="role-desc">Kelola penilaian</span>
+                        </label>
+
+                        <label class="role-option" for="pilihKaryawan">
+                            <input
+                                type="radio"
+                                id="pilihKaryawan"
+                                name="pilihanRole"
+                                value="karyawan"
+                            >
+                            <span class="role-icon">♧</span>
+                            <span class="role-name">Karyawan</span>
+                            <span class="role-desc">Lihat hasil penilaian</span>
+                        </label>
+
+                    </div>
+
+                    <!-- ID tetap dipertahankan untuk script.js -->
+                    <select id="jenisLogin" required class="role-hidden">
+                        <option value="admin">Admin</option>
+                        <option value="karyawan">Karyawan</option>
+                    </select>
+
                     <div id="informasiKategori" class="informasi-kategori">
                         <strong>Kategori Penilaian</strong>
                         <p>Buruk: nilai akhir di bawah 40</p>
@@ -69,72 +72,100 @@
                         <p>Baik: nilai akhir 70 sampai 100</p>
                     </div>
 
-                    <label for="username">Username</label>
-                    <input type="text" id="username"
-                           required placeholder="Masukkan username"
-                           autocomplete="username">
+                    <div class="login-input-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            required
+                            placeholder="Masukkan username"
+                        >
+                    </div>
 
-                    <label for="password">Password</label>
-                    <input type="password" id="password"
-                           required placeholder="Masukkan password"
-                           autocomplete="current-password">
+                    <div class="login-input-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            placeholder="Masukkan password"
+                        >
+                    </div>
 
                     <button type="submit" class="btn-primary">
                         Login
                     </button>
 
                     <p id="pesanLogin" class="pesan"></p>
+
                 </form>
 
                 <p class="switch-text">
                     Belum memiliki akun?
                     <a href="#" id="linkDaftar">Daftar sekarang</a>
                 </p>
+
             </div>
 
-            <!-- FORM REGISTRASI -->
+            <!-- REGISTRASI -->
             <div id="bagianRegistrasi" class="hidden">
-                <div class="register-heading">
-                    <h2>Daftar Akun Karyawan</h2>
-                    <p>Buat akun untuk mengakses hasil penilaian Anda.</p>
-                </div>
+
+                <h2 class="register-title">Daftar Akun Karyawan</h2>
 
                 <form id="formRegistrasi">
 
                     <label for="namaDaftar">Nama Lengkap</label>
-                    <input type="text" id="namaDaftar"
-                           required placeholder="Masukkan nama lengkap">
+                    <input
+                        type="text"
+                        id="namaDaftar"
+                        required
+                        placeholder="Masukkan nama lengkap"
+                    >
 
                     <label for="usernameDaftar">Username</label>
-                    <input type="text" id="usernameDaftar"
-                           required placeholder="Buat username">
+                    <input
+                        type="text"
+                        id="usernameDaftar"
+                        required
+                        placeholder="Buat username"
+                    >
 
                     <label for="passwordDaftar">Password</label>
-                    <input type="password" id="passwordDaftar"
-                           required placeholder="Minimal 6 karakter">
+                    <input
+                        type="password"
+                        id="passwordDaftar"
+                        required
+                        placeholder="Minimal 6 karakter"
+                    >
 
                     <label for="konfirmasiPassword">Konfirmasi Password</label>
-                    <input type="password" id="konfirmasiPassword"
-                           required placeholder="Ulangi password">
+                    <input
+                        type="password"
+                        id="konfirmasiPassword"
+                        required
+                        placeholder="Ulangi password"
+                    >
 
                     <button type="submit" class="btn-primary">
                         Daftar
                     </button>
 
                     <p id="pesanRegistrasi" class="pesan"></p>
+
                 </form>
 
                 <p class="switch-text">
                     Sudah memiliki akun?
                     <a href="#" id="linkLogin">Login</a>
                 </p>
+
             </div>
 
         </section>
     </main>
 
 
-    <!-- HALAMAN DASHBOARD -->
+    <!-- DASHBOARD -->
     <main id="halamanDashboard" class="dashboard hidden">
 
         <aside class="sidebar">
@@ -149,8 +180,7 @@
 
             <nav>
                 <a href="#beranda" class="nav-link">Dashboard</a>
-                <a href="#penilaian" id="menuPenilaian"
-                   class="nav-link admin-only">Input Penilaian</a>
+                <a href="#penilaian" id="menuPenilaian" class="nav-link admin-only">Input Penilaian</a>
                 <a href="#hasil" class="nav-link">Hasil Penilaian</a>
                 <a href="#tentang" class="nav-link">Tentang Sistem</a>
             </nav>
@@ -166,6 +196,7 @@
         <section class="dashboard-main">
 
             <header class="topbar">
+
                 <div>
                     <h2>Dashboard KinerjaKu</h2>
                     <p>Selamat datang di sistem penilaian kinerja</p>
@@ -181,12 +212,12 @@
                         Logout
                     </button>
                 </div>
+
             </header>
 
 
             <div class="content">
 
-                <!-- BERANDA -->
                 <section id="beranda" class="welcome-card">
                     <p class="eyebrow">EMPLOYEE PERFORMANCE SYSTEM</p>
                     <h1 id="judulSelamatDatang">Selamat Datang</h1>
@@ -196,11 +227,13 @@
                 </section>
 
 
-                <!-- KATEGORI KHUSUS ADMIN -->
+                <!-- KATEGORI ADMIN -->
                 <section id="kategoriAdmin" class="panel admin-only hidden">
+
                     <h3>Keterangan Kategori Penilaian</h3>
 
                     <div class="category-grid">
+
                         <div class="category-item buruk">
                             <strong>Buruk</strong>
                             <span>Nilai di bawah 40</span>
@@ -215,11 +248,13 @@
                             <strong>Baik</strong>
                             <span>Nilai 70 sampai 100</span>
                         </div>
+
                     </div>
+
                 </section>
 
 
-                <!-- INPUT PENILAIAN KHUSUS ADMIN -->
+                <!-- INPUT PENILAIAN ADMIN -->
                 <section id="penilaian" class="panel admin-only hidden">
 
                     <div class="section-heading">
@@ -243,23 +278,17 @@
 
                             <div class="form-group">
                                 <label for="disiplin">Kedisiplinan (0–100)</label>
-                                <input type="number" id="disiplin"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 80">
+                                <input type="number" id="disiplin" min="0" max="100" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="produktivitas">Produktivitas (0–100)</label>
-                                <input type="number" id="produktivitas"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 75">
+                                <input type="number" id="produktivitas" min="0" max="100" required>
                             </div>
 
                             <div class="form-group full">
                                 <label for="tanggungJawab">Tanggung Jawab (0–100)</label>
-                                <input type="number" id="tanggungJawab"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 85">
+                                <input type="number" id="tanggungJawab" min="0" max="100" required>
                             </div>
 
                         </div>
@@ -273,6 +302,7 @@
                         </button>
 
                         <p id="pesanPenilaian" class="pesan"></p>
+
                     </form>
 
                 </section>
@@ -298,6 +328,7 @@
 
                 <!-- TENTANG SISTEM -->
                 <section id="tentang" class="panel">
+
                     <p class="eyebrow">INFORMASI</p>
                     <h2>Tentang KinerjaKu</h2>
 
@@ -307,12 +338,43 @@
                         dilakukan berdasarkan tiga variabel, yaitu kedisiplinan,
                         produktivitas, dan tanggung jawab.
                     </p>
+
                 </section>
 
             </div>
+
         </section>
+
     </main>
 
     <script src="script.js"></script>
+
+    <!-- Sinkronisasi pilihan role dengan script.js lama -->
+    <script>
+        const pilihanRole = document.querySelectorAll('input[name="pilihanRole"]');
+        const selectRole = document.getElementById("jenisLogin");
+
+        pilihanRole.forEach(function (radio) {
+            radio.addEventListener("change", function () {
+                selectRole.value = this.value;
+                selectRole.dispatchEvent(new Event("change"));
+
+                pilihanRole.forEach(function (item) {
+                    item.closest(".role-option").classList.toggle(
+                        "selected",
+                        item.checked
+                    );
+                });
+            });
+        });
+
+        document.querySelectorAll(".role-option").forEach(function (item) {
+            item.classList.toggle(
+                "selected",
+                item.querySelector("input").checked
+            );
+        });
+    </script>
+
 </body>
 </html>
