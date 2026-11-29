@@ -467,13 +467,6 @@ input:focus {
     font-size: 23px;
 }
 
-.category-card small {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 5px;
-}
-
 .category-buruk {
     background: #fffafa;
     border-color: #f4dddd;
