@@ -1565,6 +1565,32 @@ a:focus-visible {
     .login-card {
         padding: 28px 19px;
     }
+    /* Memperbesar logo KinerjaKu pada halaman login */
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo-icon {
+    width: 120px;
+    height: 120px;
+    font-size: 65px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.25);
+}
+
+.logo-area h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.logo-area p {
+    font-size: 15px;
+}
 
     .category-card strong {
         font-size: 20px;
