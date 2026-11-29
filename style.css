@@ -1,4 +1,10 @@
 
+/* ==========================================
+   KINERJAKU - PURPLE GRADIENT THEME
+   Modern Employee Performance Assessment
+========================================== */
+
+/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -6,76 +12,156 @@
 }
 
 :root {
-    --purple: #7254d8;
-    --purple-dark: #5940b5;
-    --purple-light: #f0ecff;
-    --text: #28243a;
-    --muted: #858197;
-    --background: #f7f6fb;
+    --purple: #7544d6;
+    --purple-dark: #5426a8;
+    --purple-light: #a78bfa;
+    --lavender: #eee8ff;
+    --pink: #f5a5d0;
+    --blue: #83b8ff;
+    --cyan: #75d9e8;
+
+    --text: #30264a;
+    --muted: #827895;
+    --background: #f7f5fc;
     --white: #ffffff;
+
+    --gradient-main: linear-gradient(120deg, #5426a8, #7544d6, #a78bfa);
+    --gradient-soft: linear-gradient(135deg, #eee8ff, #fceafa);
+    --gradient-button: linear-gradient(110deg, #6334bf, #9870e8);
+    --shadow-purple: 0 12px 35px rgba(104, 65, 180, .12);
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: var(--background);
+    background:
+        radial-gradient(circle at 5% 5%, rgba(167,139,250,.09), transparent 25%),
+        radial-gradient(circle at 95% 90%, rgba(245,165,208,.10), transparent 25%),
+        var(--background);
     color: var(--text);
+    min-height: 100vh;
 }
 
 .hidden {
     display: none !important;
 }
 
-button, input {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
 button {
     cursor: pointer;
     border: none;
+    transition: .25s ease;
 }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(167,139,250,.5);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   LOGIN DAN REGISTRASI
+========================================== */
 
 .login-page {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px;
-    background: linear-gradient(135deg, #eeeaff, #f9f8ff);
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.25), transparent 22%),
+        radial-gradient(circle at 88% 80%, rgba(245,165,208,.35), transparent 25%),
+        linear-gradient(135deg, #5426a8 0%, #7544d6 48%, #a78bfa 100%);
+}
+
+.login-page::before,
+.login-page::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-page::before {
+    width: 350px;
+    height: 350px;
+    top: -120px;
+    right: -80px;
+    background: rgba(255,255,255,.13);
+}
+
+.login-page::after {
+    width: 280px;
+    height: 280px;
+    bottom: -110px;
+    left: -70px;
+    background: rgba(245,165,208,.22);
 }
 
 .login-card {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    max-width: 430px;
-    background: white;
-    padding: 38px;
-    border-radius: 24px;
-    box-shadow: 0 15px 50px rgba(65, 48, 130, .10);
+    max-width: 450px;
+    padding: 40px 35px;
+    border-radius: 26px;
+    background: rgba(255,255,255,.97);
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 25px 70px rgba(39,16,83,.25);
+    animation: loginAppear .55s ease;
+}
+
+@keyframes loginAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 27px;
 }
 
-.logo-icon, .brand-icon {
-    width: 58px;
-    height: 58px;
+.logo-icon,
+.brand-icon {
+    width: 65px;
+    height: 65px;
     display: grid;
     place-items: center;
-    margin: 0 auto 12px;
-    border-radius: 18px;
+    margin: 0 auto 14px;
+    border-radius: 20px;
     color: white;
-    font-size: 30px;
-    font-weight: bold;
-    background: linear-gradient(135deg, #9276ef, #6043c5);
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #7544d6, #a78bfa, #f5a5d0);
+    box-shadow: 0 10px 25px rgba(117,68,214,.25);
 }
 
 .logo-area h1 {
-    font-size: 27px;
+    font-size: 31px;
+    font-weight: 800;
     color: var(--purple-dark);
 }
 
-.logo-area p, .subtext {
+.logo-area p,
+.subtext {
     color: var(--muted);
     font-size: 13px;
     margin-top: 7px;
@@ -83,76 +169,100 @@ button {
 
 .login-card h2 {
     font-size: 22px;
-    margin-bottom: 5px;
+    color: var(--purple-dark);
+    margin-bottom: 7px;
+}
+
+.login-card p {
+    line-height: 1.6;
 }
 
 .role-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin: 24px 0;
+    margin: 23px 0;
     padding: 5px;
-    border-radius: 12px;
-    background: #f3f1fa;
+    border-radius: 14px;
+    background: #f3effb;
 }
 
 .role-option {
-    padding: 11px;
-    border-radius: 9px;
+    padding: 12px 10px;
+    border-radius: 11px;
     background: transparent;
     color: #777187;
     font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.role-option:hover {
+    background: #eee8ff;
+    color: var(--purple-dark);
 }
 
 .role-option.active {
     background: white;
     color: var(--purple-dark);
-    box-shadow: 0 2px 8px #ded9ed;
+    border-color: #e6dcfa;
+    box-shadow: 0 4px 12px rgba(84,38,168,.10);
 }
 
-form label, .panel label {
+form label,
+.panel label {
     display: block;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     margin: 17px 0 8px;
+    color: #514267;
 }
 
-input {
+input,
+select,
+textarea {
     width: 100%;
     padding: 13px 14px;
-    border: 1px solid #e5e1ef;
-    border-radius: 10px;
+    border: 1px solid #e5ddf4;
+    border-radius: 12px;
     outline: none;
-    background: white;
+    background: #fbfaff;
     color: var(--text);
+    transition: .25s;
 }
 
-input:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(114, 84, 216, .10);
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--purple-light);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(167,139,250,.15);
 }
 
-.primary-button, .secondary-button, .danger-button {
+.primary-button,
+.secondary-button,
+.danger-button {
     padding: 12px 19px;
-    border-radius: 10px;
-    font-weight: 600;
-    transition: .2s;
+    border-radius: 11px;
+    font-weight: 700;
+    transition: .25s;
 }
 
 .primary-button {
     color: white;
-    background: var(--purple);
+    background: var(--gradient-button);
+    box-shadow: 0 7px 18px rgba(99,52,191,.20);
 }
 
 .primary-button:hover {
-    background: var(--purple-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 11px 23px rgba(99,52,191,.28);
 }
 
 #formLogin .primary-button,
 #formRegistrasi .primary-button {
     width: 100%;
     margin-top: 18px;
+    min-height: 48px;
 }
 
 .switch-text {
@@ -168,6 +278,11 @@ input:focus {
     text-decoration: none;
 }
 
+.switch-text a:hover {
+    color: var(--purple-dark);
+    text-decoration: underline;
+}
+
 .message {
     min-height: 18px;
     margin-top: 10px;
@@ -175,9 +290,16 @@ input:focus {
     color: #d14c5b;
 }
 
+/* ==========================================
+   DASHBOARD DAN SIDEBAR
+========================================== */
+
 .dashboard {
     min-height: 100vh;
     display: flex;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(167,139,250,.08), transparent 25%),
+        #f8f6fd;
 }
 
 .sidebar {
@@ -189,8 +311,8 @@ input:focus {
     display: flex;
     flex-direction: column;
     padding: 25px 17px;
-    background: white;
-    border-right: 1px solid #eeeaf5;
+    background: linear-gradient(180deg, #5426a8 0%, #7544d6 55%, #9875e7 100%);
+    box-shadow: 5px 0 25px rgba(68,37,124,.13);
     z-index: 5;
 }
 
@@ -200,16 +322,18 @@ input:focus {
     gap: 11px;
     font-size: 21px;
     font-weight: bold;
-    color: var(--purple-dark);
+    color: white;
     margin-bottom: 35px;
 }
 
 .brand-icon {
-    width: 39px;
-    height: 39px;
+    width: 40px;
+    height: 40px;
     margin: 0;
     border-radius: 12px;
-    font-size: 22px;
+    font-size: 21px;
+    background: linear-gradient(135deg, #c4b5fd, #f5a5d0);
+    box-shadow: none;
 }
 
 .sidebar-profile {
@@ -217,33 +341,37 @@ input:focus {
     align-items: center;
     gap: 12px;
     padding: 13px 10px;
-    border-radius: 13px;
-    background: #f7f5fd;
+    border-radius: 14px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.12);
     margin-bottom: 28px;
     overflow: hidden;
+    color: white;
 }
 
-.profile-avatar, .topbar-avatar {
+.profile-avatar,
+.topbar-avatar {
     width: 39px;
     height: 39px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    color: white;
+    color: var(--purple-dark);
     font-weight: bold;
-    background: var(--purple);
+    background: linear-gradient(135deg, #ffffff, #e8dcff);
 }
 
 .sidebar-profile strong {
     display: block;
     font-size: 13px;
+    color: white;
     overflow-wrap: anywhere;
 }
 
 .sidebar-profile small {
     display: block;
-    color: var(--muted);
+    color: rgba(255,255,255,.75);
     font-size: 11px;
     margin-top: 4px;
 }
@@ -259,36 +387,53 @@ input:focus {
     display: flex;
     align-items: center;
     gap: 12px;
-    border-radius: 10px;
-    color: #777187;
+    border-radius: 11px;
+    color: rgba(255,255,255,.82);
     background: transparent;
     text-align: left;
     font-size: 14px;
+    transition: .25s;
 }
 
 .menu-item span {
     font-size: 20px;
 }
 
-.menu-item:hover, .menu-item.active {
+.menu-item:hover {
+    color: white;
+    background: rgba(255,255,255,.14);
+    transform: translateX(3px);
+}
+
+.menu-item.active {
     color: var(--purple-dark);
-    background: var(--purple-light);
-    font-weight: 600;
+    background: white;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37,16,77,.16);
 }
 
 .logout-button {
     margin-top: auto;
     padding: 13px;
-    border-radius: 10px;
+    border-radius: 11px;
     text-align: left;
-    color: #d44c5a;
-    background: #fff1f2;
+    color: white;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.15);
     font-weight: 600;
+}
+
+.logout-button:hover {
+    background: rgba(255,255,255,.25);
 }
 
 .logout-button span {
     margin-right: 10px;
 }
+
+/* ==========================================
+   TOPBAR DAN AREA UTAMA
+========================================== */
 
 .main-area {
     width: calc(100% - 250px);
@@ -301,12 +446,14 @@ input:focus {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: white;
-    border-bottom: 1px solid #eeeaf5;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid #eee8f8;
+    box-shadow: 0 4px 18px rgba(64,39,104,.04);
 }
 
 .topbar h2 {
     font-size: 20px;
+    color: var(--purple-dark);
 }
 
 .topbar p {
@@ -319,7 +466,7 @@ input:focus {
     display: flex;
     align-items: center;
     gap: 13px;
-    color: var(--muted);
+    color: var(--purple);
     font-size: 12px;
 }
 
@@ -327,29 +474,57 @@ input:focus {
     padding: 30px 35px;
 }
 
+/* ==========================================
+   KONTEN DAN ANIMASI
+========================================== */
+
 .content-section {
     display: none;
+    color: var(--text);
 }
 
 .content-section.active-section {
     display: block;
-    animation: appear .25s ease;
+    animation: appear .3s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+.content-section h1,
+.content-section h2,
+.content-section h3 {
+    color: var(--purple-dark);
+}
+
+.content-section p {
+    line-height: 1.7;
+}
+
+/* ==========================================
+   PANEL SELAMAT DATANG
+========================================== */
+
 .welcome-panel {
-    min-height: 170px;
+    min-height: 180px;
     padding: 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-radius: 19px;
+    border-radius: 21px;
     color: white;
-    background: linear-gradient(115deg, #7053d4, #9a80ed);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,.25), transparent 25%),
+        linear-gradient(115deg, #5426a8, #7544d6 60%, #b18af0);
+    box-shadow: 0 12px 30px rgba(84,38,168,.18);
     overflow: hidden;
 }
 
@@ -363,18 +538,28 @@ input:focus {
 .welcome-panel h1 {
     font-size: 25px;
     margin-bottom: 9px;
+    color: white;
 }
 
-.welcome-panel p:last-child {
+.welcome-panel p {
     font-size: 13px;
-    opacity: .9;
+    color: rgba(255,255,255,.88);
 }
 
 .welcome-decoration {
     font-size: 90px;
-    opacity: .2;
+    opacity: .22;
     padding-right: 25px;
 }
+
+#namaSapaan {
+    color: #f3d9ff !important;
+    font-weight: 800;
+}
+
+/* ==========================================
+   KARTU STATISTIK
+========================================== */
 
 .stats-grid {
     display: grid;
@@ -384,37 +569,82 @@ input:focus {
 }
 
 .stat-card {
-    padding: 21px;
-    background: white;
-    border: 1px solid #eeeaf5;
-    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: var(--shadow-purple);
+    transition: .25s;
+}
+
+.stat-card:nth-child(1) {
+    background: linear-gradient(135deg, #eee7ff, #d9c8ff);
+}
+
+.stat-card:nth-child(2) {
+    background: linear-gradient(135deg, #e5f1ff, #c8e2ff);
+}
+
+.stat-card:nth-child(3) {
+    background: linear-gradient(135deg, #ffe8f3, #ffd0e7);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -30px;
+    bottom: -40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.35);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(104,65,180,.16);
 }
 
 .stat-icon {
-    width: 37px;
-    height: 37px;
+    width: 39px;
+    height: 39px;
     display: grid;
     place-items: center;
-    border-radius: 11px;
+    border-radius: 12px;
     font-size: 20px;
     margin-bottom: 15px;
+    background: rgba(255,255,255,.6);
 }
 
-.stat-icon.purple { color: #7659d6; background: #f0ecff; }
-.stat-icon.blue { color: #4385d5; background: #eaf3ff; }
-.stat-icon.green { color: #36a77a; background: #e8f8f0; }
+.stat-icon.purple {
+    color: #7659d6;
+}
+
+.stat-icon.blue {
+    color: #4385d5;
+}
+
+.stat-icon.green {
+    color: #269969;
+}
 
 .stat-card span {
     display: block;
     font-size: 12px;
-    color: var(--muted);
+    color: #68577f;
 }
 
 .stat-card strong {
     display: block;
-    font-size: 27px;
+    font-size: 28px;
+    color: var(--purple-dark);
     margin-top: 8px;
 }
+
+/* ==========================================
+   HEADING DAN KATEGORI
+========================================== */
 
 .section-heading {
     margin: 28px 0 17px;
@@ -422,6 +652,7 @@ input:focus {
 
 .section-heading h2 {
     font-size: 19px;
+    color: var(--purple-dark);
 }
 
 .section-heading p {
@@ -439,69 +670,81 @@ input:focus {
 .category-card {
     position: relative;
     min-height: 165px;
-    padding: 21px;
-    border-radius: 15px;
-    background: white;
-    border: 1px solid #eeeaf5;
+    padding: 22px;
+    border-radius: 18px;
+    transition: .25s;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(104,65,180,.15);
 }
 
 .category-symbol {
-    width: 35px;
-    height: 35px;
+    width: 39px;
+    height: 39px;
     display: grid;
     place-items: center;
-    border-radius: 11px;
-    font-size: 20px;
+    border-radius: 12px;
+    font-size: 21px;
     margin-bottom: 14px;
+    background: rgba(255,255,255,.7);
 }
 
 .category-label {
     display: block;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 7px;
 }
 
 .category-card strong {
     display: block;
     font-size: 23px;
+    color: #40334f;
 }
 
 .category-buruk {
-    background: #fffafa;
-    border-color: #f4dddd;
+    background: linear-gradient(135deg, #fff0f0, #ffdada);
+    border: 1px solid #ffd0d0;
 }
 
-.category-buruk .category-symbol {
-    background: #ffe9e9;
-    color: #d75b65;
+.category-buruk .category-symbol,
+.category-buruk .category-label {
+    color: #d34d61;
 }
 
 .category-cukup {
-    background: #fffdf7;
-    border-color: #f2e9cd;
+    background: linear-gradient(135deg, #fff8e8, #ffe9bd);
+    border: 1px solid #ffe5b2;
 }
 
-.category-cukup .category-symbol {
-    background: #fff2ce;
-    color: #bd8a25;
+.category-cukup .category-symbol,
+.category-cukup .category-label {
+    color: #bd811e;
 }
 
 .category-baik {
-    background: #f8fffb;
-    border-color: #d9efe3;
+    background: linear-gradient(135deg, #e8fff3, #c8f5df);
+    border: 1px solid #c9f0dc;
 }
 
-.category-baik .category-symbol {
-    background: #e1f7eb;
-    color: #35a474;
+.category-baik .category-symbol,
+.category-baik .category-label {
+    color: #269969;
 }
+
+/* ==========================================
+   PANEL DAN FORM PENILAIAN
+========================================== */
 
 .panel {
-    background: white;
-    border: 1px solid #eeeaf5;
-    border-radius: 16px;
     padding: 25px;
+    border: 1px solid #eee5fb;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #ffffff, #faf7ff);
+    box-shadow: var(--shadow-purple);
 }
 
 .form-grid {
@@ -515,9 +758,47 @@ input:focus {
     line-height: 1.5;
 }
 
-#formPenilaian .primary-button {
-    margin-top: 8px;
+#formPenilaian {
+    padding: 25px;
+    border: 1px solid #eee5fb;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #ffffff, #faf7ff);
+    box-shadow: var(--shadow-purple);
 }
+
+#formPenilaian label {
+    display: block;
+    margin-bottom: 8px;
+    color: #59476f;
+    font-weight: 700;
+}
+
+#formPenilaian input,
+#formPenilaian select,
+#formPenilaian textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    border: 1px solid #e5ddf4;
+    border-radius: 12px;
+    background: #fbfaff;
+    color: var(--text);
+}
+
+#formPenilaian input:focus,
+#formPenilaian select:focus {
+    border-color: var(--purple-light);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(167,139,250,.14);
+}
+
+#formPenilaian .primary-button {
+    margin-top: 15px;
+}
+
+/* ==========================================
+   DAFTAR KARYAWAN
+========================================== */
 
 .employee-list {
     display: flex;
@@ -531,33 +812,44 @@ input:focus {
     align-items: center;
     gap: 9px;
     padding: 9px 10px 9px 14px;
-    border: 1px solid #e7e1f5;
+    border: 1px solid #e2d6fa;
     border-radius: 30px;
-    background: #faf9ff;
-    color: #55477e;
+    background: linear-gradient(135deg, #f2edff, #fceafa);
+    color: #6745a0;
     font-size: 13px;
+    transition: .2s;
 }
 
 .employee-bubble.selected {
-    background: var(--purple-light);
+    background: linear-gradient(110deg, #6334bf, #9870e8);
     border-color: var(--purple);
-    color: var(--purple-dark);
+    color: white;
     font-weight: bold;
 }
 
 .employee-bubble .select-name {
     background: transparent;
     color: inherit;
+    font-weight: inherit;
 }
 
-.delete-employee {
+.employee-bubble .delete-employee {
     width: 23px;
     height: 23px;
     border-radius: 50%;
-    background: #ffe8eb;
+    background: #ffe1e7;
     color: #d34d5c;
     font-weight: bold;
 }
+
+.employee-bubble .delete-employee:hover {
+    color: white;
+    background: #d94f5d;
+}
+
+/* ==========================================
+   HASIL PENILAIAN
+========================================== */
 
 .results-grid {
     display: grid;
@@ -565,15 +857,30 @@ input:focus {
     gap: 17px;
 }
 
+#hasilPenilaian {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
 .result-card {
-    background: white;
-    border: 1px solid #eeeaf5;
-    border-radius: 15px;
-    padding: 21px;
+    padding: 22px;
+    border: 1px solid #eee5fb;
+    border-left: 5px solid #8b5ce0;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff, #faf7ff);
+    box-shadow: var(--shadow-purple);
+    transition: .25s;
+}
+
+.result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(104,65,180,.16);
 }
 
 .result-card h3 {
     font-size: 16px;
+    color: var(--purple-dark);
     margin-bottom: 14px;
 }
 
@@ -585,9 +892,9 @@ input:focus {
 }
 
 .result-values div {
-    padding: 10px 7px;
-    border-radius: 9px;
-    background: #f7f5fc;
+    padding: 11px 7px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #f2edff, #f8f4ff);
     text-align: center;
 }
 
@@ -600,6 +907,7 @@ input:focus {
 
 .result-values strong {
     font-size: 15px;
+    color: var(--purple-dark);
 }
 
 .result-final {
@@ -607,7 +915,7 @@ input:focus {
     justify-content: space-between;
     align-items: center;
     padding-top: 13px;
-    border-top: 1px solid #eeeaf5;
+    border-top: 1px solid #eee5fb;
 }
 
 .result-final span {
@@ -622,26 +930,29 @@ input:focus {
 
 .category-badge {
     display: inline-block;
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: bold;
     margin-top: 12px;
 }
 
-.pill.buruk, .category-badge.buruk {
-    background: #ffe9e9;
-    color: #c64b56;
+.pill.buruk,
+.category-badge.buruk {
+    background: #ffe1e4;
+    color: #c53d52;
 }
 
-.pill.cukup, .category-badge.cukup {
-    background: #fff2ce;
-    color: #a87919;
+.pill.cukup,
+.category-badge.cukup {
+    background: #fff0cc;
+    color: #a36a12;
 }
 
-.pill.baik, .category-badge.baik {
-    background: #e1f7eb;
-    color: #23845b;
+.pill.baik,
+.category-badge.baik {
+    background: #dcf8e9;
+    color: #21885f;
 }
 
 .result-date {
@@ -651,7 +962,22 @@ input:focus {
     margin-top: 13px;
 }
 
+/* ==========================================
+   TENTANG SISTEM
+========================================== */
+
+.about-panel {
+    padding: 27px;
+    border: 1px solid #eee5fb;
+    border-radius: 19px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(196,181,253,.20), transparent 30%),
+        linear-gradient(135deg, #ffffff, #faf7ff);
+    box-shadow: var(--shadow-purple);
+}
+
 .about-panel h3 {
+    color: var(--purple-dark);
     margin-bottom: 13px;
 }
 
@@ -671,22 +997,15 @@ input:focus {
 
 .pill {
     display: inline-block;
-    padding: 8px 12px;
+    padding: 8px 13px;
     border-radius: 20px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-.empty-state {
-    padding: 35px;
-    border: 1px dashed #dcd5ec;
-    border-radius: 15px;
-    color: var(--muted);
-    background: white;
-    text-align: center;
-    font-size: 13px;
-    grid-column: 1 / -1;
-}
+/* ==========================================
+   RINGKASAN KARYAWAN
+========================================== */
 
 .employee-home {
     margin-top: 25px;
@@ -695,7 +1014,33 @@ input:focus {
 .employee-home h2 {
     margin-bottom: 15px;
     font-size: 19px;
+    color: var(--purple-dark);
 }
+
+#ringkasanKaryawan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state {
+    padding: 35px;
+    border: 1px dashed #d7c9ef;
+    border-radius: 17px;
+    color: var(--muted);
+    background: linear-gradient(135deg, #ffffff, #f8f4ff);
+    text-align: center;
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+/* ==========================================
+   MODAL
+========================================== */
 
 .modal-overlay {
     position: fixed;
@@ -705,18 +1050,19 @@ input:focus {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background: rgba(35, 27, 60, .42);
-    backdrop-filter: blur(4px);
+    background: rgba(35,27,60,.48);
+    backdrop-filter: blur(5px);
 }
 
 .modal-box {
     width: 100%;
     max-width: 380px;
     padding: 28px;
-    border-radius: 18px;
+    border-radius: 21px;
     background: white;
+    border: 1px solid #eee5fb;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .15);
+    box-shadow: 0 20px 60px rgba(0,0,0,.17);
     animation: appear .2s ease;
 }
 
@@ -727,7 +1073,7 @@ input:focus {
     place-items: center;
     margin: 0 auto 15px;
     border-radius: 50%;
-    background: #f0ecff;
+    background: linear-gradient(135deg, #eee8ff, #fceafa);
     color: var(--purple);
     font-size: 22px;
     font-weight: bold;
@@ -735,6 +1081,7 @@ input:focus {
 
 .modal-box h3 {
     margin-bottom: 9px;
+    color: var(--purple-dark);
 }
 
 .modal-box p {
@@ -755,20 +1102,33 @@ input:focus {
     background: #f0eef4;
 }
 
+.secondary-button:hover {
+    background: #e7e0f2;
+}
+
 .danger-button {
     color: white;
-    background: #d94f5d;
+    background: linear-gradient(110deg, #d94f5d, #f08091);
 }
+
+.danger-button:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   TOAST / NOTIFIKASI
+========================================== */
 
 .toast {
     position: fixed;
     right: 25px;
     bottom: 25px;
     z-index: 30;
-    padding: 13px 18px;
-    border-radius: 10px;
+    padding: 14px 19px;
+    border-radius: 12px;
     color: white;
-    background: #40345f;
+    background: linear-gradient(110deg, #5426a8, #8055d8);
+    box-shadow: 0 8px 25px rgba(45,25,80,.2);
     font-size: 13px;
     opacity: 0;
     pointer-events: none;
@@ -780,6 +1140,10 @@ input:focus {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
 
 @media (max-width: 900px) {
     .sidebar {
@@ -795,10 +1159,19 @@ input:focus {
         padding: 25px 20px;
     }
 
-    .stats-grid, .category-grid {
+    .stats-grid,
+    .category-grid {
         gap: 10px;
     }
+
+    .topbar {
+        padding: 18px 22px;
+    }
 }
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
 
 @media (max-width: 650px) {
     .dashboard {
@@ -809,31 +1182,33 @@ input:focus {
         position: relative;
         width: 100%;
         min-height: auto;
-        padding: 13px;
+        padding: 15px;
     }
 
     .sidebar-brand {
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
 
     .sidebar-profile {
-        margin-bottom: 12px;
+        margin-bottom: 13px;
     }
 
     .sidebar-menu {
         display: flex;
         flex-wrap: wrap;
+        gap: 6px;
     }
 
     .menu-item {
         width: auto;
         flex: 1 1 42%;
         font-size: 12px;
-        padding: 10px;
+        padding: 11px;
+        margin: 0;
     }
 
     .logout-button {
-        margin-top: 12px;
+        margin-top: 13px;
     }
 
     .main-area {
@@ -842,7 +1217,8 @@ input:focus {
     }
 
     .topbar {
-        padding: 15px 18px;
+        min-height: 72px;
+        padding: 14px 17px;
     }
 
     .topbar h2 {
@@ -853,12 +1229,18 @@ input:focus {
         padding: 20px 15px;
     }
 
-    .stats-grid, .category-grid, .form-grid, .results-grid {
+    .stats-grid,
+    .category-grid,
+    .form-grid,
+    .results-grid,
+    #hasilPenilaian {
         grid-template-columns: 1fr;
     }
 
     .welcome-panel {
+        min-height: 150px;
         padding: 23px;
+        border-radius: 17px;
     }
 
     .welcome-panel h1 {
@@ -871,691 +1253,17 @@ input:focus {
     }
 
     .login-card {
-        padding: 27px 22px;
+        padding: 30px 23px;
+    }
+
+    .result-values {
+        gap: 6px;
     }
 }
 
 /* ==========================================
-   KINERJAKU - MODERN COLORFUL REDESIGN
-   Purple, Lavender, Pink, Blue
+   RESPONSIVE HP KECIL
 ========================================== */
-
-:root {
-    --purple-dark: #5426a8;
-    --purple: #7544d6;
-    --purple-light: #a78bfa;
-    --lavender: #eee8ff;
-    --pink: #f5a5d0;
-    --blue: #83b8ff;
-    --cyan: #75d9e8;
-    --text-dark: #30264a;
-    --text-muted: #827895;
-    --white: #ffffff;
-    --page-bg: #f7f5fc;
-    --shadow-purple: 0 12px 35px rgba(104, 65, 180, 0.12);
-}
-
-/* BACKGROUND UMUM */
-body {
-    background: var(--page-bg);
-    color: var(--text-dark);
-}
-
-/* ==========================================
-   LOGIN & REGISTRASI
-========================================== */
-
-.login-page {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 35px 20px;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 12% 18%, rgba(255,255,255,.28), transparent 22%),
-        radial-gradient(circle at 88% 80%, rgba(245,165,208,.45), transparent 25%),
-        linear-gradient(135deg, #5426a8 0%, #7544d6 48%, #a78bfa 100%);
-}
-
-.login-page::before,
-.login-page::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    filter: blur(1px);
-}
-
-.login-page::before {
-    width: 330px;
-    height: 330px;
-    top: -110px;
-    right: -70px;
-    background: rgba(255,255,255,.13);
-}
-
-.login-page::after {
-    width: 260px;
-    height: 260px;
-    bottom: -100px;
-    left: -65px;
-    background: rgba(245,165,208,.22);
-}
-
-.login-card {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 450px;
-    padding: 42px 38px;
-    border-radius: 28px;
-    background: rgba(255,255,255,.96);
-    border: 1px solid rgba(255,255,255,.7);
-    box-shadow: 0 25px 70px rgba(39, 16, 83, .25);
-    animation: loginAppear .65s ease;
-}
-
-@keyframes loginAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.login-logo {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 28px;
-    color: white;
-    font-size: 38px;
-    font-weight: 800;
-    background: linear-gradient(135deg, #7544d6, #a78bfa, #f5a5d0);
-    box-shadow: 0 12px 28px rgba(117,68,214,.28);
-}
-
-.login-card h1,
-.login-card h2 {
-    color: var(--purple-dark);
-    text-align: center;
-    font-weight: 800;
-}
-
-.login-card p {
-    color: var(--text-muted);
-    text-align: center;
-}
-
-.login-group {
-    margin-bottom: 18px;
-}
-
-.login-group label {
-    display: block;
-    margin-bottom: 8px;
-    color: #514267;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.login-group input,
-.login-card input {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 15px;
-    border: 1px solid #e5ddf4;
-    border-radius: 13px;
-    background: #faf8ff;
-    color: var(--text-dark);
-    outline: none;
-    transition: .25s;
-}
-
-.login-group input:focus,
-.login-card input:focus {
-    border-color: var(--purple-light);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(167,139,250,.16);
-}
-
-.login-button,
-.login-card button[type="submit"] {
-    width: 100%;
-    min-height: 49px;
-    border: none;
-    border-radius: 13px;
-    color: white;
-    font-weight: 700;
-    background: linear-gradient(110deg, #6334bf, #9366e8);
-    box-shadow: 0 8px 18px rgba(99,52,191,.22);
-    cursor: pointer;
-    transition: .25s;
-}
-
-.login-button:hover,
-.login-card button[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(99,52,191,.3);
-}
-
-.role-option {
-    border: 1px solid #e7def7;
-    border-radius: 14px;
-    background: #faf8ff;
-    color: #66547e;
-    transition: .25s;
-}
-
-.role-option:hover {
-    border-color: var(--purple-light);
-    background: #f0eaff;
-    transform: translateY(-2px);
-}
-
-.role-option.active,
-.role-option.selected {
-    border-color: var(--purple);
-    color: var(--purple-dark);
-    background: linear-gradient(135deg, #eee7ff, #fceafa);
-    box-shadow: 0 5px 15px rgba(117,68,214,.12);
-}
-
-/* ==========================================
-   DASHBOARD & SIDEBAR
-========================================== */
-
-#halamanDashboard {
-    background: #f7f5fc;
-}
-
-.sidebar {
-    background: linear-gradient(180deg, #5426a8, #7544d6 65%, #8e6be0);
-    color: white;
-    box-shadow: 5px 0 25px rgba(68,37,124,.12);
-}
-
-.sidebar h2,
-.sidebar h3,
-.sidebar p {
-    color: white;
-}
-
-.sidebar-menu .menu-item {
-    color: rgba(255,255,255,.82);
-    border-radius: 12px;
-    margin: 5px 10px;
-    transition: .25s;
-}
-
-.sidebar-menu .menu-item:hover {
-    color: white;
-    background: rgba(255,255,255,.15);
-    transform: translateX(3px);
-}
-
-.sidebar-menu .menu-item.active {
-    color: #5c32a9;
-    background: white;
-    font-weight: 700;
-    box-shadow: 0 6px 18px rgba(37,16,77,.16);
-}
-
-.topbar {
-    background: rgba(255,255,255,.94);
-    border-bottom: 1px solid #eee8f8;
-    box-shadow: 0 4px 18px rgba(64,39,104,.04);
-}
-
-.topbar h1,
-#judulHalaman {
-    color: var(--purple-dark);
-    font-weight: 800;
-}
-
-#namaPengguna,
-#namaSapaan {
-    color: var(--text-dark);
-    font-weight: 700;
-}
-
-#rolePengguna,
-#roleTopbar {
-    color: var(--purple);
-}
-
-/* ==========================================
-   AREA KONTEN
-========================================== */
-
-.content-section {
-    color: var(--text-dark);
-}
-
-.content-section h1,
-.content-section h2,
-.content-section h3 {
-    color: var(--purple-dark);
-}
-
-.content-section p {
-    color: var(--text-muted);
-    line-height: 1.65;
-}
-
-/* Panel dan kartu umum */
-.welcome-panel,
-.employee-home-panel,
-.summary-card,
-.category-card,
-.result-card,
-.about-card,
-.content-card {
-    border: 1px solid #eee8f8;
-    border-radius: 20px;
-    background: white;
-    box-shadow: var(--shadow-purple);
-    transition: .25s ease;
-}
-
-.welcome-panel {
-    background:
-        radial-gradient(circle at 90% 10%, rgba(255,255,255,.45), transparent 25%),
-        linear-gradient(120deg, #6334bf, #9366e8 65%, #c39af4);
-    color: white;
-    border: none;
-}
-
-.welcome-panel h1,
-.welcome-panel h2,
-.welcome-panel h3,
-.welcome-panel p {
-    color: white;
-}
-
-.employee-home-panel {
-    background: linear-gradient(135deg, #ffffff, #f2edff);
-}
-
-/* ==========================================
-   KARTU STATISTIK
-========================================== */
-
-.summary-card {
-    position: relative;
-    overflow: hidden;
-    padding: 22px;
-}
-
-.summary-card::after {
-    content: "";
-    position: absolute;
-    width: 95px;
-    height: 95px;
-    right: -25px;
-    bottom: -35px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.35);
-}
-
-.summary-card:nth-child(1) {
-    background: linear-gradient(135deg, #eee7ff, #d9c8ff);
-    border-color: #ded0ff;
-}
-
-.summary-card:nth-child(2) {
-    background: linear-gradient(135deg, #e5f1ff, #c8e2ff);
-    border-color: #d1e5ff;
-}
-
-.summary-card:nth-child(3) {
-    background: linear-gradient(135deg, #ffe8f3, #ffd0e7);
-    border-color: #ffdaed;
-}
-
-.summary-card h3,
-.summary-card p {
-    color: #57436f;
-}
-
-.summary-card strong,
-.summary-card .stat-number {
-    color: var(--purple-dark);
-    font-size: 28px;
-    font-weight: 800;
-}
-
-/* ==========================================
-   KATEGORI KINERJA
-========================================== */
-
-.category-card {
-    position: relative;
-    overflow: hidden;
-    padding: 23px;
-    min-height: 165px;
-}
-
-.category-card:hover,
-.summary-card:hover,
-.result-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 32px rgba(104,65,180,.16);
-}
-
-.category-buruk {
-    background: linear-gradient(135deg, #fff0f0, #ffdada);
-    border-color: #ffd0d0;
-}
-
-.category-cukup {
-    background: linear-gradient(135deg, #fff8e8, #ffe9bd);
-    border-color: #ffe5b2;
-}
-
-.category-baik {
-    background: linear-gradient(135deg, #e8fff3, #c8f5df);
-    border-color: #c9f0dc;
-}
-
-.category-symbol {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 13px;
-    font-size: 22px;
-    font-weight: 800;
-    background: rgba(255,255,255,.7);
-}
-
-.category-buruk .category-symbol,
-.category-buruk .category-label {
-    color: #d34d61;
-}
-
-.category-cukup .category-symbol,
-.category-cukup .category-label {
-    color: #bd811e;
-}
-
-.category-baik .category-symbol,
-.category-baik .category-label {
-    color: #269969;
-}
-
-.category-card strong {
-    display: block;
-    margin-top: 10px;
-    color: #40334f;
-    font-size: 23px;
-}
-
-/* ==========================================
-   FORM PENILAIAN
-========================================== */
-
-#formPenilaian {
-    padding: 25px;
-    border: 1px solid #eee5fb;
-    border-radius: 20px;
-    background: white;
-    box-shadow: var(--shadow-purple);
-}
-
-#formPenilaian label {
-    display: block;
-    margin-bottom: 8px;
-    color: #59476f;
-    font-weight: 700;
-}
-
-#formPenilaian input,
-#formPenilaian select,
-#formPenilaian textarea,
-.content-section input,
-.content-section select {
-    min-height: 45px;
-    padding: 11px 14px;
-    border: 1px solid #e5ddf4;
-    border-radius: 12px;
-    background: #fbfaff;
-    color: var(--text-dark);
-    outline: none;
-    transition: .2s;
-}
-
-#formPenilaian input:focus,
-#formPenilaian select:focus,
-.content-section input:focus,
-.content-section select:focus {
-    border-color: var(--purple-light);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(167,139,250,.14);
-}
-
-#formPenilaian button {
-    border: none;
-    border-radius: 12px;
-    padding: 12px 22px;
-    color: white;
-    font-weight: 700;
-    background: linear-gradient(110deg, #6334bf, #9870e8);
-    cursor: pointer;
-    transition: .25s;
-}
-
-#formPenilaian button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(99,52,191,.22);
-}
-
-/* Pilihan karyawan berbentuk bubble */
-#daftarKaryawan button,
-#daftarKaryawan .employee-bubble,
-.employee-bubble {
-    border: 1px solid #e2d6fa;
-    border-radius: 30px;
-    padding: 10px 17px;
-    color: #6745a0;
-    background: #f2edff;
-    transition: .2s;
-    cursor: pointer;
-}
-
-#daftarKaryawan button:hover,
-#daftarKaryawan .employee-bubble:hover,
-.employee-bubble:hover {
-    color: white;
-    border-color: var(--purple);
-    background: var(--purple);
-}
-
-#daftarKaryawan button.active,
-#daftarKaryawan button.selected,
-.employee-bubble.active {
-    color: white;
-    border-color: var(--purple-dark);
-    background: linear-gradient(110deg, #6334bf, #9870e8);
-}
-
-/* ==========================================
-   HASIL PENILAIAN
-========================================== */
-
-#hasilPenilaian {
-    display: grid;
-    gap: 18px;
-}
-
-#hasilPenilaian .result-card {
-    padding: 23px;
-    border-left: 5px solid var(--purple);
-    background: linear-gradient(120deg, white, #faf7ff);
-}
-
-#hasilPenilaian .result-card h3 {
-    color: var(--purple-dark);
-}
-
-#hasilPenilaian .result-card strong {
-    color: #5f36b1;
-}
-
-#hasilPenilaian .result-card .baik,
-.pill.baik {
-    color: #21885f;
-    background: #dcf8e9;
-}
-
-#hasilPenilaian .result-card .cukup,
-.pill.cukup {
-    color: #a36a12;
-    background: #fff0cc;
-}
-
-#hasilPenilaian .result-card .buruk,
-.pill.buruk {
-    color: #c53d52;
-    background: #ffe1e4;
-}
-
-/* ==========================================
-   TENTANG SISTEM
-========================================== */
-
-.about-categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 9px 15px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.about-categories .buruk {
-    color: #c53d52;
-    background: #ffe1e4;
-}
-
-.about-categories .cukup {
-    color: #a36a12;
-    background: #fff0cc;
-}
-
-.about-categories .baik {
-    color: #21885f;
-    background: #dcf8e9;
-}
-
-/* ==========================================
-   TOMBOL UMUM
-========================================== */
-
-button {
-    transition: .2s ease;
-}
-
-button:not(:disabled):hover {
-    filter: brightness(1.04);
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid rgba(167,139,250,.55);
-    outline-offset: 3px;
-}
-
-/* ==========================================
-   MODAL
-========================================== */
-
-.modal,
-#modalLogout,
-#modalHapusKaryawan {
-    backdrop-filter: blur(5px);
-}
-
-.modal-content,
-.modal-box,
-#modalLogout .modal-content,
-#modalHapusKaryawan .modal-content {
-    border: 1px solid #eee5fb;
-    border-radius: 22px;
-    background: white;
-    box-shadow: 0 20px 55px rgba(45,25,80,.2);
-}
-
-#konfirmasiLogout,
-#konfirmasiHapusKaryawan {
-    border: none;
-    border-radius: 11px;
-    color: white;
-    background: linear-gradient(110deg, #6334bf, #9870e8);
-}
-
-#batalLogout,
-#batalHapusKaryawan {
-    border: 1px solid #e5ddf4;
-    border-radius: 11px;
-    color: #654b88;
-    background: #f5f1fc;
-}
-
-/* ==========================================
-   NOTIFIKASI
-========================================== */
-
-#notifikasi {
-    border-radius: 13px;
-    box-shadow: 0 8px 25px rgba(45,25,80,.15);
-}
-
-/* ==========================================
-   RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-    .login-card {
-        max-width: 100%;
-        padding: 32px 23px;
-        border-radius: 22px;
-    }
-
-    .login-logo {
-        width: 82px;
-        height: 82px;
-        font-size: 30px;
-    }
-
-    .summary-card,
-    .category-card {
-        border-radius: 16px;
-    }
-
-    #formPenilaian {
-        padding: 18px;
-    }
-
-    .welcome-panel {
-        border-radius: 18px;
-    }
-}
 
 @media (max-width: 480px) {
     .login-page {
@@ -1564,40 +1272,37 @@ a:focus-visible {
 
     .login-card {
         padding: 28px 19px;
+        border-radius: 21px;
     }
-    /* Memperbesar logo KinerjaKu pada halaman login */
-.logo-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 25px;
-}
 
-.logo-icon {
-    width: 120px;
-    height: 120px;
-    font-size: 65px;
-    border-radius: 30px;
-    margin-bottom: 18px;
-    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.25);
-}
+    .logo-icon {
+        width: 82px;
+        height: 82px;
+        font-size: 35px;
+        border-radius: 23px;
+    }
 
-.logo-area h1 {
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
+    .logo-area h1 {
+        font-size: 27px;
+    }
 
-.logo-area p {
-    font-size: 15px;
-}
-    #namaSapaan {
-    color: #7c3aed !important;
-    font-weight: 700;
-}
+    .welcome-panel h1 {
+        font-size: 19px;
+    }
 
     .category-card strong {
         font-size: 20px;
     }
-}
 
+    .panel,
+    #formPenilaian {
+        padding: 18px;
+    }
+
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+    }
+}
