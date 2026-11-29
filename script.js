@@ -725,8 +725,7 @@ function kembaliKeLogin() {
 // CEK LOGIN SAAT HALAMAN DIBUKA
 // ==========================================
 
-document.addEventListener("DOMContentLoaded", function() {
-
+function periksaLogin() {
     const pengguna = penggunaSekarang();
 
     if (pengguna) {
@@ -736,4 +735,6 @@ document.addEventListener("DOMContentLoaded", function() {
         halamanLogin.classList.remove("hidden");
         informasiKategori.classList.add("hidden");
     }
-});
+}
+
+periksaLogin();
