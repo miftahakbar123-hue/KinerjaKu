@@ -11,17 +11,14 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 13px;
+    font-size: 15px;
     color: #263b53;
     background: #f3f6fa;
+    line-height: 1.5;
 }
 
 .hidden {
     display: none !important;
-}
-
-button, input, select {
-    font-family: inherit;
 }
 
 /* =========================================
@@ -33,7 +30,7 @@ button, input, select {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px 15px;
+    padding: 30px 20px;
     position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, #123e59, #087f91);
@@ -72,24 +69,20 @@ button, input, select {
 }
 
 @keyframes bubbleFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 .login-card {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 440px;
-    padding: 30px 34px;
-    border-radius: 22px;
+    max-width: 490px;
+    padding: 35px 42px;
+    border-radius: 24px;
     background: #fff;
-    box-shadow: 0 15px 45px rgba(0,0,0,0.15);
-    animation: cardAppear 0.5s ease;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.15);
+    animation: cardAppear 0.6s ease;
 }
 
 @keyframes cardAppear {
@@ -104,15 +97,15 @@ button, input, select {
 }
 
 .logo {
-    width: 62px;
-    height: 62px;
-    margin: 0 auto 14px;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 19px;
+    border-radius: 20px;
     color: white;
-    font-size: 23px;
+    font-size: 25px;
     font-weight: bold;
     background: linear-gradient(135deg, #245bea, #07869a);
 }
@@ -120,21 +113,21 @@ button, input, select {
 .login-card h1 {
     text-align: center;
     color: #193b61;
-    font-size: 27px;
+    font-size: 31px;
     margin-bottom: 6px;
 }
 
 .login-subtitle {
     text-align: center;
     color: #8290a5;
-    font-size: 13px;
+    font-size: 14px;
     margin-bottom: 27px;
 }
 
 .login-card form label {
     display: block;
-    margin: 14px 0 7px;
-    font-size: 12px;
+    margin: 15px 0 7px;
+    font-size: 14px;
     font-weight: 600;
     color: #34465e;
 }
@@ -142,48 +135,47 @@ button, input, select {
 .login-card input,
 .login-card select {
     width: 100%;
-    height: 43px;
-    padding: 0 13px;
+    height: 48px;
+    padding: 0 14px;
     border: 1px solid #d5dfeb;
     border-radius: 11px;
     background: #fff;
     color: #34465e;
-    font-size: 13px;
+    font-size: 14px;
     outline: none;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .login-card input:focus,
 .login-card select:focus {
     border-color: #2474d8;
-    box-shadow: 0 0 0 3px rgba(36,116,216,0.09);
+    box-shadow: 0 0 0 3px rgba(36,116,216,0.10);
 }
 
 .btn-primary {
     width: 100%;
-    min-height: 43px;
-    margin-top: 19px;
-    padding: 10px 15px;
+    min-height: 47px;
+    margin-top: 20px;
     border: none;
-    border-radius: 10px;
+    border-radius: 11px;
     color: white;
     background: linear-gradient(110deg, #285df0, #07869b);
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(25,103,190,0.20);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(25,103,190,0.20);
 }
 
 .switch-text {
-    margin-top: 17px;
+    margin-top: 19px;
     text-align: center;
     color: #77869a;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .switch-text a {
@@ -198,8 +190,28 @@ button, input, select {
 
 .pesan {
     margin-top: 10px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
+}
+
+.informasi-kategori {
+    display: none;
+    padding: 12px 14px;
+    margin-top: 13px;
+    border-radius: 10px;
+    background: #f1f6fc;
+    color: #40546c;
+    font-size: 13px;
+}
+
+.informasi-kategori strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.informasi-kategori p {
+    margin: 3px 0;
+    color: #718096;
 }
 
 /* =========================================
@@ -213,9 +225,9 @@ button, input, select {
 }
 
 .sidebar {
-    width: 225px;
+    width: 235px;
     min-height: 100vh;
-    padding: 23px 15px;
+    padding: 25px 16px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -226,43 +238,43 @@ button, input, select {
 .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 7px 27px;
+    gap: 11px;
+    padding: 0 8px 28px;
 }
 
 .small-logo {
-    width: 42px;
-    height: 42px;
+    width: 45px;
+    height: 45px;
     margin: 0;
-    border-radius: 12px;
+    border-radius: 13px;
     font-size: 17px;
     background: rgba(255,255,255,0.18);
 }
 
 .sidebar-brand h2 {
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .sidebar-brand small {
     display: block;
     margin-top: 3px;
     color: #c5dce5;
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .nav-link {
     display: block;
-    padding: 12px;
-    border-radius: 9px;
+    padding: 12px 14px;
+    border-radius: 10px;
     color: #e2edf3;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 13px;
     transition: 0.2s;
 }
 
@@ -273,7 +285,7 @@ button, input, select {
 
 .sidebar-footer {
     margin-top: auto;
-    padding: 17px 9px 5px;
+    padding: 18px 10px 5px;
     border-top: 1px solid rgba(255,255,255,0.18);
 }
 
@@ -285,11 +297,11 @@ button, input, select {
 .sidebar-footer small {
     color: #c5dce5;
     margin-bottom: 5px;
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .sidebar-footer strong {
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* =========================================
@@ -302,31 +314,31 @@ button, input, select {
 }
 
 .topbar {
-    min-height: 75px;
-    padding: 15px 27px;
+    min-height: 78px;
+    padding: 17px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
     background: white;
     border-bottom: 1px solid #e7edf3;
 }
 
 .topbar h2 {
     color: #203e5e;
-    font-size: 17px;
+    font-size: 19px;
 }
 
 .topbar p {
     margin-top: 4px;
     color: #8290a2;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .profile {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
 }
 
 .profile strong,
@@ -335,24 +347,25 @@ button, input, select {
 }
 
 .profile strong {
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .profile small {
     margin-top: 3px;
     color: #8290a2;
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .btn-logout {
-    padding: 9px 14px;
+    padding: 9px 15px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     color: white;
     background: #e45454;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .btn-logout:hover {
@@ -360,10 +373,7 @@ button, input, select {
 }
 
 .content {
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 25px 27px;
+    padding: 26px 30px;
 }
 
 /* =========================================
@@ -371,18 +381,18 @@ button, input, select {
 ========================================= */
 
 .welcome-card {
-    padding: 25px;
-    margin-bottom: 20px;
-    border-radius: 15px;
+    padding: 27px;
+    margin-bottom: 22px;
+    border-radius: 17px;
     color: white;
     background: linear-gradient(115deg, #2059c9, #07869b);
-    box-shadow: 0 6px 20px rgba(31,91,166,0.12);
+    box-shadow: 0 7px 22px rgba(31,91,166,0.12);
 }
 
 .eyebrow {
     margin-bottom: 8px;
     color: #6f91b4;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: bold;
     letter-spacing: 1.2px;
 }
@@ -393,12 +403,12 @@ button, input, select {
 
 .welcome-card h1 {
     margin-bottom: 8px;
-    font-size: 22px;
+    font-size: 25px;
 }
 
 .welcome-card p:last-child {
     color: #e4f0ff;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -407,57 +417,91 @@ button, input, select {
 ========================================= */
 
 .panel {
-    padding: 23px;
-    margin-bottom: 20px;
+    padding: 25px;
+    margin-bottom: 22px;
     border: 1px solid #e9eef4;
-    border-radius: 14px;
+    border-radius: 16px;
     background: white;
-    box-shadow: 0 4px 14px rgba(27,54,84,0.04);
-    min-width: 0;
+    box-shadow: 0 4px 15px rgba(27,54,84,0.04);
 }
 
 .panel h2 {
     color: #203e5e;
-    font-size: 17px;
+    font-size: 19px;
 }
 
 .panel h3 {
     color: #203e5e;
-    margin-bottom: 13px;
-    font-size: 14px;
+    margin-bottom: 16px;
+    font-size: 16px;
 }
 
 .panel p {
     color: #718096;
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .section-heading {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 /* =========================================
-   6. FORM PENILAIAN
+   6. KATEGORI PENILAIAN DASHBOARD
 ========================================= */
 
-#formPenilaian {
-    width: 100%;
-    min-width: 0;
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
 }
+
+.category-item {
+    padding: 17px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.category-item strong {
+    font-size: 15px;
+}
+
+.category-item span {
+    font-size: 12px;
+}
+
+.category-item.buruk {
+    color: #bd4242;
+    background: #fff0f0;
+}
+
+.category-item.cukup {
+    color: #a77a16;
+    background: #fff8e6;
+}
+
+.category-item.baik {
+    color: #248454;
+    background: #eaf8f0;
+}
+
+/* =========================================
+   7. FORM PENILAIAN
+========================================= */
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 17px;
-    margin-bottom: 17px;
+    margin-bottom: 20px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    min-width: 0;
+    gap: 8px;
 }
 
 .form-group.full {
@@ -466,21 +510,20 @@ button, input, select {
 
 .form-group label {
     color: #34465e;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    min-width: 0;
-    height: 43px;
+    height: 46px;
     padding: 0 13px;
     border: 1px solid #d8e1eb;
     border-radius: 10px;
     outline: none;
-    font-size: 12px;
-    background: white;
+    font-size: 14px;
+    color: #34465e;
 }
 
 .form-group input:focus,
@@ -490,84 +533,106 @@ button, input, select {
 }
 
 /* =========================================
-   7. KATEGORI KINERJA
+   8. KETERANGAN KATEGORI SEBELUM HITUNG
 ========================================= */
 
-.kategori-kinerja-info {
-    margin-top: 17px;
-    padding: 15px;
-    background: #f7f9fc;
-    border: 1px solid #e5ebf2;
-    border-radius: 11px;
+.kategori-input {
+    margin: 7px 0 18px;
+    padding: 16px 18px;
+    border: 1px solid #e5edf5;
+    border-radius: 12px;
+    background: #f8fafc;
 }
 
-.kategori-kinerja-info h3 {
-    font-size: 13px;
-    color: #203e5e;
-    margin-bottom: 11px;
-}
-
-.kategori-kinerja-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.kategori-info {
-    padding: 12px;
-    border-radius: 9px;
+.kategori-input-heading {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
 }
 
-.kategori-info strong {
+.kategori-icon {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    color: #2368bd;
+    background: #e5efff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.kategori-input-heading strong {
+    display: block;
+    color: #29445f;
+    font-size: 14px;
+}
+
+.kategori-input-heading p {
+    margin-top: 2px;
+    color: #8290a2;
     font-size: 12px;
 }
 
-.kategori-info span {
-    font-size: 10px;
-    line-height: 1.5;
+.kategori-input-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
-.kategori-info.buruk {
-    background: #fff0f0;
-    color: #bd4242;
-}
-
-.kategori-info.cukup {
-    background: #fff8e6;
-    color: #a77a16;
-}
-
-.kategori-info.baik {
-    background: #eaf8f0;
-    color: #248454;
-}
-
-.form-actions {
+.kategori-input-item {
     display: flex;
     align-items: center;
-    gap: 9px;
     flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 9px;
+    background: white;
+    border: 1px solid #edf1f5;
 }
 
-.form-actions .btn-primary {
-    width: auto;
-    min-width: 145px;
-    margin-top: 17px;
+.kategori-input-item strong {
+    font-size: 13px;
+    color: #34465e;
+}
+
+.kategori-input-item span:last-child {
+    width: 100%;
+    padding-left: 15px;
+    color: #8290a2;
+    font-size: 11px;
+}
+
+.kategori-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot-buruk {
+    background: #df6666;
+}
+
+.dot-cukup {
+    background: #e3b54e;
+}
+
+.dot-baik {
+    background: #43a879;
 }
 
 .btn-secondary {
-    min-height: 43px;
-    padding: 0 19px;
-    margin-top: 17px;
+    min-height: 47px;
+    padding: 0 20px;
+    margin: 20px 0 0 7px;
     border: 1px solid #d8e1eb;
     border-radius: 10px;
     color: #53657a;
     background: white;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -577,19 +642,19 @@ button, input, select {
 }
 
 /* =========================================
-   8. HASIL PENILAIAN
+   9. HASIL PENILAIAN
 ========================================= */
 
 .result-list {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 16px;
 }
 
 .result-card {
-    padding: 18px;
+    padding: 20px;
     border: 1px solid #e6edf4;
-    border-radius: 12px;
+    border-radius: 13px;
     background: #fff;
 }
 
@@ -597,25 +662,25 @@ button, input, select {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 14px;
+    margin-bottom: 17px;
 }
 
 .result-header h3 {
     margin-bottom: 4px;
     color: #203e5e;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .result-date {
     color: #8996a8;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .badge-kategori {
-    padding: 7px 12px;
+    padding: 7px 13px;
     border-radius: 20px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: bold;
 }
 
@@ -636,109 +701,35 @@ button, input, select {
 
 .result-values {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
 }
 
 .value-box {
-    padding: 13px;
+    padding: 14px;
     border-radius: 10px;
     background: #f4f7fb;
-    min-width: 0;
 }
 
 .value-box span {
     display: block;
     margin-bottom: 7px;
     color: #8290a2;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .value-box strong {
     color: #234b77;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .empty-result {
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 11px;
     color: #8290a2;
     background: #f5f7fa;
     text-align: center;
-    font-size: 12px;
-}
-
-/* =========================================
-   9. DETAIL PERHITUNGAN MAMDANI
-========================================= */
-
-.detail-mamdani {
-    margin-top: 16px;
-    border: 1px solid #e5ebf2;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.detail-mamdani summary {
-    padding: 12px 14px;
-    background: #f4f7fb;
-    color: #245b91;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.detail-mamdani-content {
-    padding: 15px;
-    overflow-wrap: anywhere;
-}
-
-.detail-mamdani-content h4 {
-    margin: 17px 0 9px;
-    color: #203e5e;
     font-size: 13px;
-}
-
-.rumus-box,
-.rumus-final,
-.rumus-note {
-    padding: 12px;
-    margin: 9px 0;
-    border-radius: 8px;
-    background: #f5f8fc;
-    font-size: 11px;
-}
-
-.rumus-box p,
-.rumus-final p,
-.rumus-note {
-    margin-top: 5px;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.rumus-table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    margin: 10px 0;
-}
-
-.rumus-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-}
-
-.rumus-table th,
-.rumus-table td {
-    padding: 8px;
-    border: 1px solid #e3eaf1;
-    text-align: left;
-}
-
-.rumus-table th {
-    background: #edf3fa;
-    color: #294d70;
 }
 
 /* =========================================
@@ -756,51 +747,30 @@ button, input, select {
 
 @media (max-width: 900px) {
     .sidebar {
-        width: 195px;
+        width: 205px;
     }
 
     .content {
-        padding: 20px 16px;
+        padding: 22px 18px;
     }
 
     .topbar {
-        padding: 15px 18px;
+        padding: 16px 20px;
     }
 
     .result-values {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 650px) {
     .login-card {
-        max-width: 390px;
-        padding: 26px 22px;
+        padding: 30px 23px;
+        border-radius: 20px;
     }
 
     .login-card h1 {
-        font-size: 24px;
-    }
-
-    .bubble-1 {
-        width: 65px;
-        height: 65px;
-        left: 3%;
-        top: 5%;
-    }
-
-    .bubble-2 {
-        width: 40px;
-        height: 40px;
-        right: 4%;
-        top: 20%;
-    }
-
-    .bubble-3 {
-        width: 85px;
-        height: 85px;
-        right: 3%;
-        bottom: 5%;
+        font-size: 27px;
     }
 
     .dashboard {
@@ -810,11 +780,11 @@ button, input, select {
     .sidebar {
         width: 100%;
         min-height: auto;
-        padding: 14px;
+        padding: 15px;
     }
 
     .sidebar-brand {
-        padding-bottom: 13px;
+        padding-bottom: 14px;
     }
 
     .sidebar nav {
@@ -824,7 +794,7 @@ button, input, select {
 
     .nav-link {
         padding: 9px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .sidebar-footer {
@@ -842,11 +812,11 @@ button, input, select {
     }
 
     .content {
-        padding: 15px 12px;
+        padding: 16px 12px;
     }
 
     .panel {
-        padding: 17px 13px;
+        padding: 18px 14px;
     }
 
     .category-grid,
@@ -858,16 +828,16 @@ button, input, select {
         grid-column: auto;
     }
 
-    .kategori-kinerja-list {
+    .kategori-input-list {
         grid-template-columns: 1fr;
     }
 
     .result-values {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .result-card {
-        padding: 14px;
+        padding: 15px;
     }
 }
 
@@ -877,10 +847,6 @@ button, input, select {
     }
 
     .login-card {
-        padding: 23px 17px;
-    }
-
-    .form-actions .btn-primary {
-        width: 100%;
+        padding: 25px 18px;
     }
 }
