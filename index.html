@@ -29,17 +29,66 @@
     </small>
                     </div>
 
-                    <div class="login-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username"
-                            placeholder="Masukkan username" required>
-                    </div>
+                    
+<div class="login-group">
+    <label for="jenisLogin">Masuk sebagai</label>
 
-                    <div class="login-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password"
-                            placeholder="Masukkan password" required>
-                    </div>
+    <select id="jenisLogin" required>
+        <option value="admin">Admin</option>
+        <option value="karyawan">Karyawan</option>
+    </select>
+
+    <small class="role-description">
+        Pilih jenis akun untuk melanjutkan ke KinerjaKu.
+    </small>
+
+    <!-- INFORMASI KATEGORI KHUSUS ADMIN -->
+    <div id="informasiKategori" class="informasi-kategori">
+
+        <div class="kategori-header">
+            <div>
+                <strong>Kategori Kinerja Karyawan</strong>
+                <p>Standar hasil penilaian Fuzzy Mamdani</p>
+            </div>
+            <span class="kategori-icon">📊</span>
+        </div>
+
+        <div class="kategori-list">
+
+            <div class="kategori-item kategori-buruk">
+                <span class="kategori-dot"></span>
+                <div>
+                    <strong>Buruk</strong>
+                    <small>Nilai akhir di bawah 40</small>
+                </div>
+            </div>
+
+            <div class="kategori-item kategori-cukup">
+                <span class="kategori-dot"></span>
+                <div>
+                    <strong>Cukup</strong>
+                    <small>Nilai akhir 40 sampai kurang dari 70</small>
+                </div>
+            </div>
+
+            <div class="kategori-item kategori-baik">
+                <span class="kategori-dot"></span>
+                <div>
+                    <strong>Baik</strong>
+                    <small>Nilai akhir 70 sampai 100</small>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="kategori-note">
+            Kategori ditentukan berdasarkan nilai akhir hasil
+            defuzzifikasi menggunakan metode Centroid.
+        </p>
+
+    </div>
+</div>
+
 
                     <button type="submit" class="login-button">Login</button>
                     <p id="pesanLogin" role="alert"></p>
