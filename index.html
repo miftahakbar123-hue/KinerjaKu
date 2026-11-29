@@ -4,84 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KinerjaKu - Penilaian Kinerja Karyawan</title>
+    <title>KinerjaKu - Sistem Penilaian Kinerja Karyawan</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- HALAMAN LOGIN -->
+    <!-- ================= HALAMAN LOGIN ================= -->
     <section id="halamanLogin" class="login-page">
         <div class="login-card">
 
             <div class="logo">KK</div>
-
             <h1>KinerjaKu</h1>
             <p class="subtitle">Sistem Penilaian Kinerja Karyawan</p>
 
-            <!-- LOGIN -->
+            <!-- FORM LOGIN -->
             <div id="bagianLogin">
                 <form id="formLogin">
 
-                    <label>Login sebagai</label>
+                    <label for="jenisLogin">Login sebagai</label>
 
-                    <!-- CUSTOM DROPDOWN -->
-                    <div class="role-select-wrap" id="roleDropdown">
+                    <div class="role-bubble-box">
+                        <span class="role-bubble bubble-1"></span>
+                        <span class="role-bubble bubble-2"></span>
+                        <span class="role-bubble bubble-3"></span>
+                        <span class="role-bubble bubble-4"></span>
 
-                        <button type="button"
-                                class="role-select-button"
-                                id="roleDropdownButton"
-                                aria-expanded="false">
-                            <span id="roleDropdownLabel">Admin</span>
-                            <span class="role-arrow">⌄</span>
-                        </button>
-
-                        <div class="role-bubbles">
-                            <span class="bubble bubble-one"></span>
-                            <span class="bubble bubble-two"></span>
-                            <span class="bubble bubble-three"></span>
-                            <span class="bubble bubble-four"></span>
-                            <span class="bubble bubble-five"></span>
-                        </div>
-
-                        <div class="role-options hidden" id="roleOptions">
-                            <button type="button" class="role-option active"
-                                    data-value="admin">
-                                <span class="role-option-icon">A</span>
-                                <span>
-                                    <strong>Admin</strong>
-                                    <small>Administrator sistem</small>
-                                </span>
-                                <span class="role-check">✓</span>
-                            </button>
-
-                            <button type="button" class="role-option"
-                                    data-value="karyawan">
-                                <span class="role-option-icon employee-icon">K</span>
-                                <span>
-                                    <strong>Karyawan</strong>
-                                    <small>Pengguna karyawan</small>
-                                </span>
-                                <span class="role-check">✓</span>
-                            </button>
-                        </div>
+                        <select id="jenisLogin" required>
+                            <option value="admin">Admin</option>
+                            <option value="karyawan">Karyawan</option>
+                        </select>
                     </div>
 
-                    <!-- SELECT ASLI UNTUK SCRIPT LOGIN -->
-                    <select id="jenisLogin" class="select-hidden" aria-hidden="true">
-                        <option value="admin">Admin</option>
-                        <option value="karyawan">Karyawan</option>
-                    </select>
-
                     <label for="usernameLogin">Username</label>
-                    <input type="text" id="usernameLogin"
-                           placeholder="Masukkan username" required>
+                    <input
+                        type="text"
+                        id="usernameLogin"
+                        placeholder="Masukkan username"
+                        autocomplete="username"
+                        required
+                    >
 
                     <label for="passwordLogin">Password</label>
-                    <input type="password" id="passwordLogin"
-                           placeholder="Masukkan password" required>
+                    <input
+                        type="password"
+                        id="passwordLogin"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
 
                     <button type="submit" class="btn-primary">Login</button>
-
                     <p id="pesanLogin" class="pesan"></p>
                 </form>
 
@@ -91,27 +63,42 @@
                 </p>
             </div>
 
-            <!-- REGISTRASI -->
+            <!-- FORM REGISTRASI -->
             <div id="bagianRegistrasi" class="hidden">
                 <h2>Registrasi Karyawan</h2>
 
                 <form id="formRegistrasi">
-
                     <label for="namaDaftar">Nama Lengkap</label>
-                    <input type="text" id="namaDaftar"
-                           placeholder="Masukkan nama lengkap" required>
+                    <input
+                        type="text"
+                        id="namaDaftar"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
 
                     <label for="usernameDaftar">Username</label>
-                    <input type="text" id="usernameDaftar"
-                           placeholder="Buat username" required>
+                    <input
+                        type="text"
+                        id="usernameDaftar"
+                        placeholder="Buat username"
+                        required
+                    >
 
                     <label for="passwordDaftar">Password</label>
-                    <input type="password" id="passwordDaftar"
-                           placeholder="Minimal 6 karakter" required>
+                    <input
+                        type="password"
+                        id="passwordDaftar"
+                        placeholder="Minimal 6 karakter"
+                        required
+                    >
 
                     <label for="konfirmasiPassword">Konfirmasi Password</label>
-                    <input type="password" id="konfirmasiPassword"
-                           placeholder="Ulangi password" required>
+                    <input
+                        type="password"
+                        id="konfirmasiPassword"
+                        placeholder="Ulangi password"
+                        required
+                    >
 
                     <button type="submit" class="btn-primary">Daftar</button>
                     <p id="pesanRegistrasi" class="pesan"></p>
@@ -122,12 +109,15 @@
                     <a href="#" id="linkLogin">Login di sini</a>
                 </p>
             </div>
+
         </div>
     </section>
 
-    <!-- DASHBOARD -->
+
+    <!-- ================= DASHBOARD ================= -->
     <div id="halamanDashboard" class="dashboard hidden">
 
+        <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="logo small-logo">KK</div>
@@ -139,9 +129,11 @@
 
             <nav>
                 <a href="#beranda" class="nav-link">Beranda</a>
+
                 <a href="#penilaian" id="menuPenilaian" class="nav-link">
                     Penilaian Karyawan
                 </a>
+
                 <a href="#hasil" class="nav-link">Hasil Penilaian</a>
                 <a href="#tentang" class="nav-link">Tentang Aplikasi</a>
             </nav>
@@ -152,8 +144,11 @@
             </div>
         </aside>
 
+
+        <!-- KONTEN UTAMA -->
         <main class="main-content">
 
+            <!-- HEADER -->
             <header class="topbar">
                 <div>
                     <span class="eyebrow">SISTEM PENILAIAN KINERJA</span>
@@ -165,28 +160,40 @@
                         <strong id="namaPengguna">Pengguna</strong>
                         <span id="rolePengguna">Role</span>
                     </div>
-                    <button id="tombolLogout" class="btn-logout">Logout</button>
+
+                    <button id="tombolLogout" class="btn-logout">
+                        Logout
+                    </button>
                 </div>
             </header>
 
+
             <!-- BERANDA -->
             <section id="beranda" class="welcome-card">
-                <div>
-                    <span class="eyebrow">SELAMAT DATANG</span>
-                    <h1 id="judulSelamatDatang">Selamat Datang di KinerjaKu</h1>
-                    <p id="deskripsiSelamatDatang">
-                        Sistem penilaian kinerja karyawan menggunakan metode Fuzzy Mamdani.
-                    </p>
-                </div>
+                <span class="eyebrow">SELAMAT DATANG</span>
+
+                <h1 id="judulSelamatDatang">
+                    Selamat Datang di KinerjaKu
+                </h1>
+
+                <p id="deskripsiSelamatDatang">
+                    Sistem penilaian kinerja karyawan menggunakan metode
+                    Fuzzy Logic Mamdani.
+                </p>
             </section>
 
-            <!-- PENILAIAN KHUSUS ADMIN -->
-            <section id="menuPenilaianAdmin" class="content-section">
+
+            <!-- BAGIAN PENILAIAN KHUSUS ADMIN -->
+            <section id="menuPenilaianAdmin" class="content-section hidden">
+
                 <div class="section-heading">
                     <div>
                         <span class="eyebrow">ADMINISTRATOR</span>
                         <h2>Penilaian Karyawan</h2>
-                        <p>Masukkan nilai karyawan untuk menghitung hasil penilaian.</p>
+                        <p>
+                            Masukkan nilai karyawan untuk melakukan
+                            perhitungan menggunakan metode Fuzzy Mamdani.
+                        </p>
                     </div>
                 </div>
 
@@ -201,43 +208,74 @@
                         </div>
 
                         <div class="input-grid">
+
                             <div class="form-group">
-                                <label for="disiplin">Kedisiplinan (0–100)</label>
-                                <input type="number" id="disiplin"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 80">
+                                <label for="disiplin">
+                                    Kedisiplinan (0–100)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="disiplin"
+                                    min="0"
+                                    max="100"
+                                    placeholder="Contoh: 80"
+                                    required
+                                >
                             </div>
 
                             <div class="form-group">
-                                <label for="produktivitas">Produktivitas (0–100)</label>
-                                <input type="number" id="produktivitas"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 85">
+                                <label for="produktivitas">
+                                    Produktivitas (0–100)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="produktivitas"
+                                    min="0"
+                                    max="100"
+                                    placeholder="Contoh: 85"
+                                    required
+                                >
                             </div>
 
                             <div class="form-group">
-                                <label for="tanggungJawab">Tanggung Jawab (0–100)</label>
-                                <input type="number" id="tanggungJawab"
-                                       min="0" max="100" required
-                                       placeholder="Contoh: 90">
+                                <label for="tanggungJawab">
+                                    Tanggung Jawab (0–100)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="tanggungJawab"
+                                    min="0"
+                                    max="100"
+                                    placeholder="Contoh: 90"
+                                    required
+                                >
                             </div>
+
                         </div>
 
                         <button type="submit" class="btn-primary">
                             Hitung Penilaian
                         </button>
-                        <button type="reset" class="btn-secondary">Reset</button>
+
+                        <button type="reset" class="btn-secondary">
+                            Reset
+                        </button>
+
                     </form>
                 </div>
 
-                <!-- KATEGORI KHUSUS ADMIN -->
+
+                <!-- KETERANGAN KATEGORI KHUSUS ADMIN -->
                 <div id="informasiKategori" class="panel kategori-panel hidden">
+
                     <h3>Keterangan Kategori Penilaian</h3>
+
                     <p class="panel-description">
-                        Batas kategori hasil penilaian berdasarkan nilai akhir.
+                        Kategori hasil penilaian berdasarkan nilai akhir.
                     </p>
 
                     <div class="kategori-list">
+
                         <div class="kategori-item kategori-buruk">
                             <span class="kategori-dot"></span>
                             <div>
@@ -261,17 +299,21 @@
                                 <p>Nilai akhir 70 sampai 100</p>
                             </div>
                         </div>
+
                     </div>
 
                     <p class="kategori-note">
                         Kategori ditentukan berdasarkan hasil defuzzifikasi
                         menggunakan metode Centroid.
                     </p>
+
                 </div>
             </section>
 
+
             <!-- HASIL PENILAIAN -->
             <section id="hasil" class="content-section">
+
                 <div class="section-heading">
                     <div>
                         <span class="eyebrow">HASIL PERHITUNGAN</span>
@@ -283,23 +325,31 @@
                 </div>
 
                 <div id="hasilPenilaian" class="result-list">
-                    <div class="empty-state">Belum ada data penilaian.</div>
+                    <div class="empty-state">
+                        Belum ada data penilaian.
+                    </div>
                 </div>
+
             </section>
+
 
             <!-- TENTANG APLIKASI -->
             <section id="tentang" class="content-section">
                 <div class="panel">
                     <span class="eyebrow">TENTANG APLIKASI</span>
+
                     <h2>KinerjaKu</h2>
+
                     <p>
-                        KinerjaKu merupakan aplikasi sistem penilaian kinerja
-                        karyawan yang menggunakan metode Fuzzy Logic Mamdani.
-                        Penilaian dilakukan berdasarkan tiga variabel input,
-                        yaitu kedisiplinan, produktivitas, dan tanggung jawab.
+                        KinerjaKu merupakan aplikasi sistem penilaian
+                        kinerja karyawan yang menggunakan metode Fuzzy
+                        Logic Mamdani. Penilaian dilakukan berdasarkan
+                        tiga variabel input, yaitu kedisiplinan,
+                        produktivitas, dan tanggung jawab.
                     </p>
                 </div>
             </section>
+
 
             <footer class="page-footer">
                 KinerjaKu — Sistem Penilaian Kinerja Karyawan
@@ -309,77 +359,5 @@
     </div>
 
     <script src="script.js"></script>
-
-    <!-- JAVASCRIPT DROPDOWN CUSTOM -->
-    <script>
-        const roleButton = document.getElementById("roleDropdownButton");
-        const roleOptions = document.getElementById("roleOptions");
-        const roleLabel = document.getElementById("roleDropdownLabel");
-        const roleSelect = document.getElementById("jenisLogin");
-        const roleDropdown = document.getElementById("roleDropdown");
-        const roleOptionButtons = document.querySelectorAll(".role-option");
-
-        function perbaruiDropdownRole() {
-            const nilai = roleSelect.value;
-
-            roleLabel.textContent =
-                nilai === "admin" ? "Admin" : "Karyawan";
-
-            roleOptionButtons.forEach(option => {
-                const aktif = option.dataset.value === nilai;
-                option.classList.toggle("active", aktif);
-            });
-        }
-
-        roleButton.addEventListener("click", function() {
-            const sedangTerbuka = !roleOptions.classList.contains("hidden");
-
-            roleOptions.classList.toggle("hidden");
-
-            roleButton.setAttribute(
-                "aria-expanded",
-                String(!sedangTerbuka)
-            );
-
-            roleDropdown.classList.toggle("is-open", !sedangTerbuka);
-        });
-
-        roleOptionButtons.forEach(option => {
-            option.addEventListener("click", function() {
-                roleSelect.value = this.dataset.value;
-
-                roleSelect.dispatchEvent(new Event("change", {
-                    bubbles: true
-                }));
-
-                perbaruiDropdownRole();
-
-                roleOptions.classList.add("hidden");
-                roleDropdown.classList.remove("is-open");
-                roleButton.setAttribute("aria-expanded", "false");
-            });
-        });
-
-        document.addEventListener("click", function(event) {
-            if (!roleDropdown.contains(event.target)) {
-                roleOptions.classList.add("hidden");
-                roleDropdown.classList.remove("is-open");
-                roleButton.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        roleSelect.addEventListener("change", perbaruiDropdownRole);
-
-        // Sinkronisasi jika role diubah oleh script registrasi
-        const nilaiAwalRole = roleSelect.value;
-        perbaruiDropdownRole();
-
-        const formDaftarRole = document.getElementById("formRegistrasi");
-
-        formDaftarRole.addEventListener("submit", function() {
-            setTimeout(perbaruiDropdownRole, 1300);
-        });
-    </script>
-
 </body>
 </html>
