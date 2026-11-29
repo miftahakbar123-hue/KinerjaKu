@@ -34,7 +34,10 @@ button, input, select {
     font: inherit;
 }
 
-/* LOGIN */
+
+/* =========================
+   LOGIN
+========================= */
 
 .login-page {
     min-height: 100vh;
@@ -107,7 +110,7 @@ button, input, select {
 
 .role-option {
     border: 1px solid var(--border);
-    background: #fff;
+    background: white;
     color: #777287;
     padding: 14px;
     border-radius: 12px;
@@ -116,10 +119,7 @@ button, input, select {
     transition: 0.2s;
 }
 
-.role-option span {
-    margin-right: 7px;
-}
-
+.role-option:hover,
 .role-option.active {
     border-color: var(--purple);
     color: var(--purple);
@@ -143,12 +143,13 @@ label {
     border-radius: 11px;
     outline: none;
     margin-bottom: 19px;
-    background: #fff;
+    background: white;
     color: var(--text);
     transition: 0.2s;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
     border-color: var(--purple);
     box-shadow: 0 0 0 3px rgba(118, 82, 213, 0.09);
 }
@@ -183,7 +184,9 @@ input:focus, select:focus {
 }
 
 
-/* DASHBOARD */
+/* =========================
+   DASHBOARD
+========================= */
 
 .dashboard {
     min-height: 100vh;
@@ -231,31 +234,31 @@ input:focus, select:focus {
     margin-top: 3px;
 }
 
+
+/* IDENTITAS ADMIN */
+
 .profile-box {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 12px;
     padding: 15px 10px;
     background: #f8f6fd;
     border-radius: 13px;
     margin-bottom: 32px;
 }
 
-.profile-avatar {
-    width: 39px;
-    height: 39px;
+.profile-role-badge {
+    min-width: 48px;
+    height: 38px;
+    padding: 0 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    color: white;
-    background: var(--purple);
-    font-weight: 700;
-}
-
-.profile-avatar.small {
-    width: 34px;
-    height: 34px;
+    border-radius: 10px;
+    color: var(--purple);
+    background: var(--purple-light);
+    font-size: 10px;
+    font-weight: 800;
 }
 
 .profile-box h3 {
@@ -316,6 +319,11 @@ input:focus, select:focus {
     cursor: pointer;
 }
 
+
+/* =========================
+   KONTEN
+========================= */
+
 .main-content {
     flex: 1;
     min-width: 0;
@@ -348,8 +356,14 @@ input:focus, select:focus {
     font-weight: 600;
 }
 
-
-/* SECTION */
+.topbar-role {
+    color: var(--purple);
+    background: var(--purple-light);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+}
 
 .content-section {
     display: none;
@@ -358,6 +372,11 @@ input:focus, select:focus {
 .content-section.active-section {
     display: block;
 }
+
+
+/* =========================
+   BERANDA
+========================= */
 
 .welcome-banner {
     min-height: 190px;
@@ -461,6 +480,79 @@ input:focus, select:focus {
     font-size: 23px;
 }
 
+
+/* =========================
+   KATEGORI PENILAIAN
+========================= */
+
+.category-heading {
+    margin-top: 32px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 18px;
+}
+
+.category-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 21px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.2s;
+}
+
+.category-info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(65, 45, 120, 0.07);
+}
+
+.category-indicator {
+    width: 11px;
+    height: 42px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.buruk-indicator {
+    background: #e45d6d;
+}
+
+.cukup-indicator {
+    background: #e9ad42;
+}
+
+.baik-indicator {
+    background: #22a879;
+}
+
+.category-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.category-info p {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+}
+
+.category-info span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   KARTU INFORMASI
+========================= */
+
 .information-card,
 .form-card {
     background: white;
@@ -480,6 +572,11 @@ input:focus, select:focus {
     line-height: 1.8;
     color: #777487;
 }
+
+
+/* =========================
+   INPUT PENILAIAN
+========================= */
 
 .form-card {
     max-width: 850px;
@@ -514,7 +611,9 @@ input:focus, select:focus {
 }
 
 
-/* HASIL */
+/* =========================
+   HASIL PENILAIAN
+========================= */
 
 .results-container {
     display: grid;
@@ -527,6 +626,11 @@ input:focus, select:focus {
     background: white;
     border: 1px solid var(--border);
     border-radius: 15px;
+    transition: 0.2s;
+}
+
+.result-card:hover {
+    box-shadow: 0 8px 22px rgba(65, 45, 120, 0.06);
 }
 
 .result-card h3 {
@@ -597,6 +701,33 @@ input:focus, select:focus {
     display: block;
 }
 
+.detail-content h4 {
+    margin: 9px 0;
+    font-size: 12px;
+}
+
+.detail-content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 13px 0;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    border: 1px dashed #dcd6eb;
+    border-radius: 15px;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   TENTANG SISTEM
+========================= */
+
 .formula-list {
     display: grid;
     gap: 14px;
@@ -630,21 +761,13 @@ input:focus, select:focus {
     text-align: center;
 }
 
-.empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    background: white;
-    border: 1px dashed #dcd6eb;
-    border-radius: 15px;
-    padding: 45px 20px;
-    color: var(--muted);
-    font-size: 13px;
-}
 
-
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 900px) {
+
     .sidebar {
         width: 215px;
     }
@@ -653,12 +776,14 @@ input:focus, select:focus {
         padding: 25px;
     }
 
-    .stats-grid {
+    .stats-grid,
+    .category-grid {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 650px) {
+
     .dashboard {
         flex-direction: column;
     }
