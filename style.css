@@ -9,16 +9,23 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 15px;
     color: #263b53;
     background: #f3f6fa;
-    line-height: 1.5;
+    font-size: 14px;
 }
 
 .hidden {
     display: none !important;
+}
+
+button, input, select {
+    font-family: inherit;
 }
 
 /* =========================================
@@ -27,62 +34,68 @@ body {
 
 .login-page {
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 20px;
+    padding: 35px 20px;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #123e59, #087f91);
+    background: linear-gradient(135deg, #103b59 0%, #075c78 55%, #078b9b 100%);
 }
+
+/* Ornamen gelembung */
 
 .bubble {
     position: absolute;
     border-radius: 50%;
-    background: rgba(255,255,255,0.045);
-    border: 1px solid rgba(255,255,255,0.10);
     pointer-events: none;
-    animation: bubbleFloat 8s ease-in-out infinite;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 .bubble-1 {
-    width: 95px;
-    height: 95px;
-    left: 8%;
-    top: 12%;
+    width: 260px;
+    height: 260px;
+    left: -90px;
+    top: -70px;
 }
 
 .bubble-2 {
-    width: 55px;
-    height: 55px;
-    right: 12%;
-    top: 25%;
-    animation-delay: 2s;
+    width: 95px;
+    height: 95px;
+    left: 15%;
+    top: 17%;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .bubble-3 {
-    width: 125px;
-    height: 125px;
-    right: 8%;
-    bottom: 8%;
-    animation-delay: 4s;
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -130px;
 }
 
-@keyframes bubbleFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+.bubble-4 {
+    width: 75px;
+    height: 75px;
+    right: 13%;
+    top: 58%;
+    background: rgba(255, 255, 255, 0.07);
 }
+
+/* Kartu login */
 
 .login-card {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 490px;
-    padding: 35px 42px;
-    border-radius: 24px;
-    background: #fff;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.15);
-    animation: cardAppear 0.6s ease;
+    max-width: 500px;
+    padding: 38px 42px 32px;
+    border-radius: 25px;
+    background: #ffffff;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.20);
+    animation: cardAppear 0.5s ease;
 }
 
 @keyframes cardAppear {
@@ -90,77 +103,94 @@ body {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-.logo {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
-    background: linear-gradient(135deg, #245bea, #07869a);
+/* Identitas dan logo */
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 29px;
 }
 
-.login-card h1 {
-    text-align: center;
+.logo-kinerjaku {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 13px;
+}
+
+.logo-kinerjaku svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 5px 10px rgba(20, 75, 130, 0.15));
+}
+
+.login-brand h1 {
     color: #193b61;
-    font-size: 31px;
-    margin-bottom: 6px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 7px;
 }
 
-.login-subtitle {
-    text-align: center;
+.login-brand p {
     color: #8290a5;
     font-size: 14px;
-    margin-bottom: 27px;
+    line-height: 1.5;
 }
+
+/* Form login dan registrasi */
 
 .login-card form label {
     display: block;
     margin: 15px 0 7px;
-    font-size: 14px;
-    font-weight: 600;
     color: #34465e;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .login-card input,
 .login-card select {
+    display: block;
     width: 100%;
-    height: 48px;
+    height: 46px;
     padding: 0 14px;
     border: 1px solid #d5dfeb;
     border-radius: 11px;
-    background: #fff;
+    background: #ffffff;
     color: #34465e;
     font-size: 14px;
     outline: none;
-    transition: 0.25s;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card input::placeholder {
+    color: #9aa6b5;
 }
 
 .login-card input:focus,
 .login-card select:focus {
     border-color: #2474d8;
-    box-shadow: 0 0 0 3px rgba(36,116,216,0.10);
+    box-shadow: 0 0 0 3px rgba(36, 116, 216, 0.10);
 }
+
+/* Tombol login */
 
 .btn-primary {
     width: 100%;
-    min-height: 47px;
-    margin-top: 20px;
+    min-height: 46px;
+    margin-top: 21px;
+    padding: 10px 18px;
     border: none;
     border-radius: 11px;
-    color: white;
+    color: #ffffff;
     background: linear-gradient(110deg, #285df0, #07869b);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.25s;
@@ -168,14 +198,21 @@ body {
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(25,103,190,0.20);
+    box-shadow: 0 7px 18px rgba(25, 103, 190, 0.20);
 }
 
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Teks daftar akun */
+
 .switch-text {
-    margin-top: 19px;
+    margin-top: 20px;
     text-align: center;
     color: #77869a;
     font-size: 13px;
+    line-height: 1.6;
 }
 
 .switch-text a {
@@ -188,30 +225,35 @@ body {
     text-decoration: underline;
 }
 
-.pesan {
-    margin-top: 10px;
-    font-size: 13px;
+.register-heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.register-heading h2 {
+    color: #193b61;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.register-heading p {
+    color: #8290a5;
+    font-size: 12px;
     line-height: 1.5;
 }
 
+/* Pesan */
+
+.pesan {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Keterangan kategori tidak ditampilkan di login */
+
 .informasi-kategori {
-    display: none;
-    padding: 12px 14px;
-    margin-top: 13px;
-    border-radius: 10px;
-    background: #f1f6fc;
-    color: #40546c;
-    font-size: 13px;
-}
-
-.informasi-kategori strong {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.informasi-kategori p {
-    margin: 3px 0;
-    color: #718096;
+    display: none !important;
 }
 
 /* =========================================
@@ -227,11 +269,11 @@ body {
 .sidebar {
     width: 235px;
     min-height: 100vh;
-    padding: 25px 16px;
+    padding: 25px 17px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    color: white;
+    color: #ffffff;
     background: linear-gradient(180deg, #173f60, #087b8b);
 }
 
@@ -239,16 +281,25 @@ body {
     display: flex;
     align-items: center;
     gap: 11px;
-    padding: 0 8px 28px;
+    padding: 0 7px 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(135deg, #245bea, #07869a);
 }
 
 .small-logo {
-    width: 45px;
-    height: 45px;
+    width: 43px;
+    height: 43px;
     margin: 0;
     border-radius: 13px;
     font-size: 17px;
-    background: rgba(255,255,255,0.18);
+    flex-shrink: 0;
 }
 
 .sidebar-brand h2 {
@@ -257,9 +308,9 @@ body {
 
 .sidebar-brand small {
     display: block;
-    margin-top: 3px;
+    margin-top: 4px;
     color: #c5dce5;
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .sidebar nav {
@@ -270,7 +321,7 @@ body {
 
 .nav-link {
     display: block;
-    padding: 12px 14px;
+    padding: 13px 14px;
     border-radius: 10px;
     color: #e2edf3;
     text-decoration: none;
@@ -279,14 +330,14 @@ body {
 }
 
 .nav-link:hover {
-    color: white;
-    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.15);
 }
 
 .sidebar-footer {
     margin-top: auto;
-    padding: 18px 10px 5px;
-    border-top: 1px solid rgba(255,255,255,0.18);
+    padding: 18px 9px 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .sidebar-footer small,
@@ -314,13 +365,13 @@ body {
 }
 
 .topbar {
-    min-height: 78px;
-    padding: 17px 30px;
+    min-height: 82px;
+    padding: 18px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 18px;
-    background: white;
+    background: #ffffff;
     border-bottom: 1px solid #e7edf3;
 }
 
@@ -330,9 +381,9 @@ body {
 }
 
 .topbar p {
-    margin-top: 4px;
+    margin-top: 5px;
     color: #8290a2;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .profile {
@@ -351,18 +402,18 @@ body {
 }
 
 .profile small {
-    margin-top: 3px;
+    margin-top: 4px;
     color: #8290a2;
     font-size: 11px;
 }
 
 .btn-logout {
-    padding: 9px 15px;
+    padding: 10px 16px;
     border: none;
     border-radius: 9px;
     color: white;
     background: #e45454;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
@@ -373,7 +424,7 @@ body {
 }
 
 .content {
-    padding: 26px 30px;
+    padding: 27px 30px;
 }
 
 /* =========================================
@@ -381,20 +432,20 @@ body {
 ========================================= */
 
 .welcome-card {
-    padding: 27px;
-    margin-bottom: 22px;
+    padding: 28px;
+    margin-bottom: 23px;
     border-radius: 17px;
     color: white;
     background: linear-gradient(115deg, #2059c9, #07869b);
-    box-shadow: 0 7px 22px rgba(31,91,166,0.12);
+    box-shadow: 0 8px 25px rgba(31, 91, 166, 0.12);
 }
 
 .eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: 9px;
     color: #6f91b4;
     font-size: 10px;
     font-weight: bold;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.3px;
 }
 
 .welcome-card .eyebrow {
@@ -402,13 +453,13 @@ body {
 }
 
 .welcome-card h1 {
-    margin-bottom: 8px;
+    margin-bottom: 9px;
     font-size: 25px;
 }
 
 .welcome-card p:last-child {
     color: #e4f0ff;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
 }
 
@@ -418,11 +469,11 @@ body {
 
 .panel {
     padding: 25px;
-    margin-bottom: 22px;
+    margin-bottom: 23px;
     border: 1px solid #e9eef4;
     border-radius: 16px;
-    background: white;
-    box-shadow: 0 4px 15px rgba(27,54,84,0.04);
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(27, 54, 84, 0.04);
 }
 
 .panel h2 {
@@ -438,7 +489,7 @@ body {
 
 .panel p {
     color: #718096;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
@@ -447,7 +498,7 @@ body {
 }
 
 /* =========================================
-   6. KATEGORI PENILAIAN DASHBOARD
+   6. KATEGORI PENILAIAN
 ========================================= */
 
 .category-grid {
@@ -461,7 +512,7 @@ body {
     border-radius: 12px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .category-item strong {
@@ -494,7 +545,7 @@ body {
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 17px;
+    gap: 18px;
     margin-bottom: 20px;
 }
 
@@ -510,129 +561,41 @@ body {
 
 .form-group label {
     color: #34465e;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
-    height: 46px;
+    height: 45px;
     padding: 0 13px;
     border: 1px solid #d8e1eb;
-    border-radius: 10px;
+    border-radius: 9px;
     outline: none;
-    font-size: 14px;
+    font-size: 13px;
     color: #34465e;
 }
 
 .form-group input:focus,
 .form-group select:focus {
     border-color: #2474d8;
-    box-shadow: 0 0 0 3px rgba(36,116,216,0.08);
+    box-shadow: 0 0 0 3px rgba(36, 116, 216, 0.08);
 }
 
-/* =========================================
-   8. KETERANGAN KATEGORI SEBELUM HITUNG
-========================================= */
-
-.kategori-input {
-    margin: 7px 0 18px;
-    padding: 16px 18px;
-    border: 1px solid #e5edf5;
-    border-radius: 12px;
-    background: #f8fafc;
-}
-
-.kategori-input-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 13px;
-}
-
-.kategori-icon {
-    width: 25px;
-    height: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-radius: 50%;
-    color: #2368bd;
-    background: #e5efff;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.kategori-input-heading strong {
-    display: block;
-    color: #29445f;
-    font-size: 14px;
-}
-
-.kategori-input-heading p {
-    margin-top: 2px;
-    color: #8290a2;
-    font-size: 12px;
-}
-
-.kategori-input-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.kategori-input-item {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px;
-    border-radius: 9px;
-    background: white;
-    border: 1px solid #edf1f5;
-}
-
-.kategori-input-item strong {
-    font-size: 13px;
-    color: #34465e;
-}
-
-.kategori-input-item span:last-child {
-    width: 100%;
-    padding-left: 15px;
-    color: #8290a2;
-    font-size: 11px;
-}
-
-.kategori-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-}
-
-.dot-buruk {
-    background: #df6666;
-}
-
-.dot-cukup {
-    background: #e3b54e;
-}
-
-.dot-baik {
-    background: #43a879;
+.form-group .btn-primary {
+    margin-top: 0;
 }
 
 .btn-secondary {
-    min-height: 47px;
+    min-height: 45px;
     padding: 0 20px;
     margin: 20px 0 0 7px;
     border: 1px solid #d8e1eb;
     border-radius: 10px;
     color: #53657a;
-    background: white;
-    font-size: 14px;
+    background: #ffffff;
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -642,7 +605,7 @@ body {
 }
 
 /* =========================================
-   9. HASIL PENILAIAN
+   8. HASIL PENILAIAN
 ========================================= */
 
 .result-list {
@@ -655,32 +618,32 @@ body {
     padding: 20px;
     border: 1px solid #e6edf4;
     border-radius: 13px;
-    background: #fff;
+    background: #ffffff;
 }
 
 .result-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
     margin-bottom: 17px;
 }
 
 .result-header h3 {
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     color: #203e5e;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .result-date {
     color: #8996a8;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .badge-kategori {
     padding: 7px 13px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
 }
 
@@ -713,9 +676,9 @@ body {
 
 .value-box span {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     color: #8290a2;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .value-box strong {
@@ -733,7 +696,7 @@ body {
 }
 
 /* =========================================
-   10. TENTANG SISTEM
+   9. TENTANG SISTEM
 ========================================= */
 
 #tentang p {
@@ -742,7 +705,7 @@ body {
 }
 
 /* =========================================
-   11. RESPONSIVE
+   10. RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 900px) {
@@ -755,7 +718,7 @@ body {
     }
 
     .topbar {
-        padding: 16px 20px;
+        padding: 17px 20px;
     }
 
     .result-values {
@@ -763,14 +726,57 @@ body {
     }
 }
 
+/* =========================================
+   11. RESPONSIVE HP
+========================================= */
+
 @media (max-width: 650px) {
+
+    .login-page {
+        padding: 20px 14px;
+    }
+
     .login-card {
-        padding: 30px 23px;
+        max-width: 430px;
+        padding: 30px 23px 25px;
         border-radius: 20px;
     }
 
-    .login-card h1 {
-        font-size: 27px;
+    .logo-kinerjaku {
+        width: 88px;
+        height: 88px;
+    }
+
+    .login-brand h1 {
+        font-size: 29px;
+    }
+
+    .login-brand p {
+        font-size: 12px;
+    }
+
+    .login-brand {
+        margin-bottom: 23px;
+    }
+
+    .bubble-1 {
+        width: 150px;
+        height: 150px;
+    }
+
+    .bubble-2 {
+        width: 55px;
+        height: 55px;
+    }
+
+    .bubble-3 {
+        width: 170px;
+        height: 170px;
+    }
+
+    .bubble-4 {
+        width: 45px;
+        height: 45px;
     }
 
     .dashboard {
@@ -793,8 +799,8 @@ body {
     }
 
     .nav-link {
-        padding: 9px;
-        font-size: 12px;
+        padding: 9px 10px;
+        font-size: 11px;
     }
 
     .sidebar-footer {
@@ -804,6 +810,7 @@ body {
     .topbar {
         align-items: flex-start;
         flex-direction: column;
+        padding: 16px;
     }
 
     .profile {
@@ -815,8 +822,16 @@ body {
         padding: 16px 12px;
     }
 
+    .welcome-card {
+        padding: 23px 19px;
+    }
+
+    .welcome-card h1 {
+        font-size: 21px;
+    }
+
     .panel {
-        padding: 18px 14px;
+        padding: 19px 15px;
     }
 
     .category-grid,
@@ -828,10 +843,6 @@ body {
         grid-column: auto;
     }
 
-    .kategori-input-list {
-        grid-template-columns: 1fr;
-    }
-
     .result-values {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -841,60 +852,34 @@ body {
     }
 }
 
+/* =========================================
+   12. RESPONSIVE HP KECIL
+========================================= */
+
 @media (max-width: 380px) {
-    .result-values {
-        grid-template-columns: 1fr;
-    }
-   /* LOGO DAN IDENTITAS KINERJAKU */
-
-.logo-kinerjaku {
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.logo-kinerjaku svg {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 5px 10px rgba(20, 75, 130, 0.15));
-}
-
-.judul-kinerjaku {
-    text-align: center;
-    font-size: 34px !important;
-    font-weight: 700;
-    color: #193b61;
-    letter-spacing: -1px;
-    margin-bottom: 7px;
-}
-
-.login-subtitle {
-    text-align: center;
-    font-size: 15px !important;
-    color: #8290a5;
-    margin-bottom: 30px;
-    letter-spacing: 0.2px;
-}
-
-@media (max-width: 650px) {
-    .logo-kinerjaku {
-        width: 90px;
-        height: 90px;
-    }
-
-    .judul-kinerjaku {
-        font-size: 28px !important;
-    }
-
-    .login-subtitle {
-        font-size: 13px !important;
-    }
-}
 
     .login-card {
         padding: 25px 18px;
+    }
+
+    .login-brand h1 {
+        font-size: 26px;
+    }
+
+    .login-brand p {
+        font-size: 11px;
+    }
+
+    .result-values {
+        grid-template-columns: 1fr;
+    }
+
+    .result-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-link {
+        font-size: 10px;
     }
 }
