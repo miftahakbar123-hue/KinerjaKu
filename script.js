@@ -129,7 +129,7 @@ document.getElementById("formLogin").addEventListener("submit", event => {
     if (roleLogin === "admin") {
         if (username === "admin" && password === "12345") {
             const admin = {
-                nama: "Administrator",
+                nama: "Admin!",
                 username: "admin",
                 role: "admin"
             };
@@ -175,11 +175,12 @@ function masukDashboard(user) {
 
     document.getElementById("namaPengguna").textContent = user.nama;
     document.getElementById("namaSapaan").textContent = user.nama;
+
     document.getElementById("rolePengguna").textContent =
-        user.role === "admin" ? "Administrator" : "Karyawan";
+        user.role === "admin" ? "Admin!" : "Karyawan";
 
     document.getElementById("roleTopbar").textContent =
-        user.role === "admin" ? "Administrator" : "Karyawan";
+        user.role === "admin" ? "Admin!" : "Karyawan";
 
     const huruf = user.nama.charAt(0).toUpperCase();
     document.getElementById("avatarPengguna").textContent = huruf;
@@ -252,6 +253,7 @@ function bukaHalaman(namaHalaman) {
 
     if (namaHalaman === "penilaian") renderDaftarKaryawan();
     if (namaHalaman === "hasil") renderHasilPenilaian();
+
     if (namaHalaman === "beranda") {
         if (user.role === "admin") perbaruiStatistik();
         else renderRingkasanKaryawan();
@@ -510,7 +512,6 @@ document.getElementById("formPenilaian").addEventListener("submit", event => {
         })
     };
 
-    // Satu karyawan menyimpan satu hasil penilaian terbaru.
     const hasil = ambilHasil().filter(item =>
         item.username !== username
     );
