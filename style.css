@@ -987,6 +987,306 @@ button {
 }
 
 @media (max-width: 400px) {
+    
+/* =====================================
+   MODAL HAPUS KARYAWAN MODERN
+===================================== */
+
+.hapus-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(24, 15, 39, 0.35);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.hapus-modal.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.hapus-modal-box {
+    width: 100%;
+    max-width: 360px;
+    padding: 28px;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(30, 15, 50, 0.18);
+    transform: translateY(15px) scale(0.96);
+    transition: transform 0.25s ease;
+}
+
+.hapus-modal.show .hapus-modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.hapus-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #e34d5b;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.hapus-modal-box h3 {
+    margin: 0 0 9px;
+    color: #30263d;
+    font-size: 19px;
+}
+
+.hapus-modal-box p {
+    margin: 0;
+    color: #898391;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hapus-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.hapus-modal-actions button {
+    flex: 1;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#batalHapusKaryawan {
+    background: #f1edf7;
+    color: #604b7e;
+}
+
+#batalHapusKaryawan:hover {
+    background: #e8e0f2;
+}
+
+#konfirmasiHapusKaryawan {
+    background: #e34d5b;
+    color: white;
+}
+
+#konfirmasiHapusKaryawan:hover {
+    background: #c93645;
+}
+
+/* =====================================
+   BUBBLE KARYAWAN
+===================================== */
+
+.employee-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px 8px 15px;
+    border: 1px solid #e6def2;
+    border-radius: 30px;
+    background: #f8f5fc;
+    color: #583b83;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.employee-bubble:hover {
+    border-color: #9b7acb;
+    background: #f1eafa;
+}
+
+.employee-bubble.selected {
+    border-color: #7048ae;
+    background: #7048ae;
+    color: white;
+}
+
+.employee-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hapus-karyawan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #eee6f7;
+    color: #76529e;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.hapus-karyawan:hover {
+    background: #e34d5b;
+    color: white;
+}
+
+/* =====================================
+   HASIL PENILAIAN SEDERHANA
+===================================== */
+
+.hasil-card-simple {
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #eee8f5;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(50, 30, 75, 0.04);
+}
+
+.hasil-simple-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0edf4;
+}
+
+.hasil-simple-header h3 {
+    margin: 0 0 5px;
+    color: #342b40;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.hasil-simple-waktu {
+    margin: 0;
+    color: #9992a3;
+    font-size: 12px;
+}
+
+.hasil-simple-kategori {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #eee8f8;
+    color: #7048ae;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hasil-simple-rincian {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0;
+}
+
+.hasil-baris {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f2f8;
+}
+
+.hasil-baris:last-child {
+    border-bottom: none;
+}
+
+.hasil-baris span {
+    color: #777080;
+    font-size: 13px;
+}
+
+.hasil-baris strong {
+    color: #41334f;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.hasil-simple-akhir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    margin-top: 5px;
+    border-radius: 11px;
+    background: #f5f0fc;
+    color: #65439b;
+}
+
+.hasil-simple-akhir span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hasil-simple-akhir strong {
+    font-size: 22px;
+    font-weight: 750;
+}
+
+/* =====================================
+   BERANDA KARYAWAN
+===================================== */
+
+.hasil-beranda-karyawan {
+    margin-top: 25px;
+}
+
+.hasil-beranda-heading {
+    margin-bottom: 16px;
+}
+
+.hasil-beranda-heading h2 {
+    margin: 0 0 6px;
+    color: #342b40;
+    font-size: 19px;
+}
+
+.hasil-beranda-heading p {
+    margin: 0;
+    color: #938c9c;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .hasil-card-simple {
+        padding: 15px;
+    }
+
+    .hasil-simple-header {
+        align-items: flex-start;
+    }
+
+    .hasil-simple-header h3 {
+        font-size: 14px;
+    }
+
+    .hapus-modal-box {
+        padding: 23px;
+    }
+}
+
     .topbar h2 { font-size: 18px; }
     .topbar-role { font-size: 9px; padding: 8px 11px; }
     .menu-item { font-size: 10px; padding: 11px 8px; }
