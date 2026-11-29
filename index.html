@@ -17,6 +17,7 @@
             <h1>KinerjaKu</h1>
             <p class="login-description">Sistem Penilaian Kinerja Karyawan</p>
 
+            <!-- LOGIN -->
             <div id="bagianLogin">
 
                 <h2>Selamat Datang</h2>
@@ -24,12 +25,10 @@
 
                 <div class="role-selection">
                     <button type="button" class="role-option active" data-role="admin">
-                        <span>♙</span>
                         Admin
                     </button>
 
                     <button type="button" class="role-option" data-role="karyawan">
-                        <span>♧</span>
                         Karyawan
                     </button>
                 </div>
@@ -37,11 +36,13 @@
                 <form id="formLogin">
                     <input type="hidden" id="jenisLogin" value="admin">
 
-                    <label>Username</label>
-                    <input type="text" id="usernameLogin" placeholder="Masukkan username" required>
+                    <label for="usernameLogin">Username</label>
+                    <input type="text" id="usernameLogin"
+                        placeholder="Masukkan username" required>
 
-                    <label>Password</label>
-                    <input type="password" id="passwordLogin" placeholder="Masukkan password" required>
+                    <label for="passwordLogin">Password</label>
+                    <input type="password" id="passwordLogin"
+                        placeholder="Masukkan password" required>
 
                     <button type="submit" class="primary-button">Masuk</button>
                 </form>
@@ -61,19 +62,25 @@
 
                 <form id="formRegistrasi">
 
-                    <label>Nama Lengkap</label>
-                    <input type="text" id="namaRegistrasi" placeholder="Masukkan nama lengkap" required>
+                    <label for="namaRegistrasi">Nama Lengkap</label>
+                    <input type="text" id="namaRegistrasi"
+                        placeholder="Masukkan nama lengkap" required>
 
-                    <label>Username</label>
-                    <input type="text" id="usernameRegistrasi" placeholder="Buat username" required>
+                    <label for="usernameRegistrasi">Username</label>
+                    <input type="text" id="usernameRegistrasi"
+                        placeholder="Buat username" required>
 
-                    <label>Password</label>
-                    <input type="password" id="passwordRegistrasi" placeholder="Minimal 4 karakter" required>
+                    <label for="passwordRegistrasi">Password</label>
+                    <input type="password" id="passwordRegistrasi"
+                        placeholder="Minimal 4 karakter" required>
 
-                    <label>Konfirmasi Password</label>
-                    <input type="password" id="konfirmasiPassword" placeholder="Ulangi password" required>
+                    <label for="konfirmasiPassword">Konfirmasi Password</label>
+                    <input type="password" id="konfirmasiPassword"
+                        placeholder="Ulangi password" required>
 
-                    <button type="submit" class="primary-button">Daftar Akun</button>
+                    <button type="submit" class="primary-button">
+                        Daftar Akun
+                    </button>
 
                 </form>
 
@@ -83,12 +90,11 @@
                 </p>
 
             </div>
-
         </div>
     </section>
 
 
-    <!-- HALAMAN DASHBOARD -->
+    <!-- DASHBOARD -->
     <section id="halamanDashboard" class="dashboard hidden">
 
         <!-- SIDEBAR -->
@@ -103,9 +109,10 @@
             </div>
 
             <div class="profile-box">
-                <div class="profile-avatar">U</div>
+                <div class="profile-role-badge" id="badgeRole">ADMIN</div>
+
                 <div>
-                    <h3 id="namaPengguna">Pengguna</h3>
+                    <h3 id="namaPengguna">Administrator</h3>
                     <p id="rolePengguna">Admin</p>
                 </div>
             </div>
@@ -149,8 +156,8 @@
                 </div>
 
                 <div class="topbar-profile">
-                    <div class="profile-avatar small">U</div>
-                    <span id="namaTopbar">Pengguna</span>
+                    <span class="topbar-role" id="roleTopbar">ADMIN</span>
+                    <span id="namaTopbar">Administrator</span>
                 </div>
             </header>
 
@@ -170,6 +177,7 @@
                     <div class="welcome-icon">✦</div>
                 </div>
 
+                <!-- RINGKASAN -->
                 <div class="section-heading">
                     <h2>Ringkasan Penilaian</h2>
                     <p>Informasi penilaian kinerja karyawan</p>
@@ -203,20 +211,58 @@
 
                 </div>
 
+                <!-- KATEGORI PENILAIAN -->
+                <div class="section-heading category-heading">
+                    <h2>Kategori Penilaian Kinerja</h2>
+                    <p>Standar kategori berdasarkan nilai akhir karyawan</p>
+                </div>
+
+                <div class="category-grid">
+
+                    <div class="category-info">
+                        <div class="category-indicator buruk-indicator"></div>
+                        <div>
+                            <h3>Buruk</h3>
+                            <p>Nilai di bawah 40</p>
+                            <span>Kinerja perlu ditingkatkan</span>
+                        </div>
+                    </div>
+
+                    <div class="category-info">
+                        <div class="category-indicator cukup-indicator"></div>
+                        <div>
+                            <h3>Cukup</h3>
+                            <p>Nilai 40 – kurang dari 70</p>
+                            <span>Kinerja cukup baik</span>
+                        </div>
+                    </div>
+
+                    <div class="category-info">
+                        <div class="category-indicator baik-indicator"></div>
+                        <div>
+                            <h3>Baik</h3>
+                            <p>Nilai 70 – 100</p>
+                            <span>Kinerja sudah baik</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- INFORMASI -->
                 <div class="information-card">
                     <h3>Informasi Sistem</h3>
                     <p>
-                        KinerjaKu membantu proses penilaian karyawan berdasarkan tiga
-                        indikator utama, yaitu kedisiplinan, produktivitas, dan
-                        tanggung jawab. Hasil penilaian dihitung secara otomatis
-                        menggunakan metode Fuzzy Mamdani.
+                        KinerjaKu membantu proses penilaian karyawan berdasarkan
+                        tiga indikator utama, yaitu kedisiplinan, produktivitas,
+                        dan tanggung jawab. Hasil penilaian dihitung secara
+                        otomatis menggunakan metode Fuzzy Mamdani.
                     </p>
                 </div>
 
             </section>
 
 
-            <!-- INPUT PENILAIAN ADMIN -->
+            <!-- INPUT PENILAIAN -->
             <section id="penilaian" class="content-section admin-only">
 
                 <div class="section-heading">
@@ -267,7 +313,6 @@
                     </form>
 
                 </div>
-
             </section>
 
 
@@ -284,7 +329,7 @@
             </section>
 
 
-            <!-- TENTANG SISTEM ADMIN -->
+            <!-- TENTANG SISTEM -->
             <section id="tentang" class="content-section admin-only">
 
                 <div class="section-heading">
@@ -294,43 +339,53 @@
 
                 <div class="information-card">
                     <h3>Metode Fuzzy Mamdani</h3>
+
                     <p>
-                        Metode Fuzzy Mamdani digunakan untuk menentukan kategori
-                        kinerja karyawan berdasarkan nilai dari tiga variabel input.
+                        Metode Fuzzy Mamdani digunakan untuk menentukan
+                        kategori kinerja karyawan berdasarkan nilai dari
+                        tiga variabel input.
                     </p>
 
                     <div class="formula-list">
+
                         <div class="formula-item">
                             <h4>1. Fuzzifikasi</h4>
-                            <p>Mengubah nilai tegas menjadi derajat keanggotaan fuzzy.</p>
+                            <p>
+                                Mengubah nilai tegas menjadi derajat
+                                keanggotaan fuzzy.
+                            </p>
                         </div>
 
                         <div class="formula-item">
                             <h4>2. Inferensi</h4>
-                            <p>Menggunakan aturan fuzzy dengan operator MIN.</p>
+                            <p>
+                                Menggunakan aturan fuzzy dengan operator MIN.
+                            </p>
                         </div>
 
                         <div class="formula-item">
                             <h4>3. Komposisi</h4>
-                            <p>Menggabungkan hasil aturan menggunakan operator MAX.</p>
+                            <p>
+                                Menggabungkan hasil aturan menggunakan operator MAX.
+                            </p>
                         </div>
 
                         <div class="formula-item">
                             <h4>4. Defuzzifikasi</h4>
                             <p>
-                                Menghasilkan nilai akhir menggunakan metode Centroid:
+                                Menghasilkan nilai akhir menggunakan metode Centroid.
                             </p>
+
                             <div class="formula">
                                 Z = Σ(z × μ(z)) / Σμ(z)
                             </div>
                         </div>
+
                     </div>
                 </div>
-
             </section>
 
         </main>
-
     </section>
 
     <script src="script.js"></script>
