@@ -772,6 +772,148 @@ body {
     .result-values {
         grid-template-columns: 1fr;
     }
+   
+/* =========================================
+   PENYESUAIAN UKURAN FONT
+========================================= */
+
+/* Font utama */
+body {
+    font-size: 13px;
+}
+
+/* Halaman login */
+.login-card h1 {
+    font-size: 30px;
+}
+
+.login-subtitle {
+    font-size: 13px;
+}
+
+.login-card form label {
+    font-size: 13px;
+}
+
+.login-card input,
+.login-card select {
+    font-size: 14px;
+    height: 48px;
+}
+
+.btn-primary {
+    font-size: 14px;
+    min-height: 48px;
+}
+
+.switch-text {
+    font-size: 12px;
+}
+
+/* Dashboard */
+.sidebar-brand h2 {
+    font-size: 17px;
+}
+
+.sidebar-brand small {
+    font-size: 10px;
+}
+
+.nav-link {
+    font-size: 12px;
+}
+
+.topbar h2 {
+    font-size: 18px;
+}
+
+.topbar p {
+    font-size: 12px;
+}
+
+.profile strong {
+    font-size: 13px;
+}
+
+.profile small {
+    font-size: 11px;
+}
+
+/* Konten */
+.welcome-card h1 {
+    font-size: 23px;
+}
+
+.welcome-card p {
+    font-size: 12px;
+}
+
+.panel h2 {
+    font-size: 18px;
+}
+
+.panel h3 {
+    font-size: 15px;
+}
+
+.panel p {
+    font-size: 12px;
+}
+
+.eyebrow {
+    font-size: 10px;
+}
+
+/* Form penilaian */
+.form-group label {
+    font-size: 12px;
+}
+
+.form-group input,
+.form-group select {
+    font-size: 13px;
+    height: 43px;
+}
+
+.btn-secondary,
+.btn-logout {
+    font-size: 12px;
+}
+
+/* Hasil penilaian */
+.result-header h3 {
+    font-size: 15px;
+}
+
+.result-date {
+    font-size: 11px;
+}
+
+.badge-kategori {
+    font-size: 11px;
+}
+
+.value-box span {
+    font-size: 11px;
+}
+
+.value-box strong {
+    font-size: 16px;
+}
+
+.empty-result {
+    font-size: 12px;
+}
+
+/* Kategori */
+.category-item strong {
+    font-size: 14px;
+}
+
+.category-item span {
+    font-size: 11px;
+}
+
 
     .login-card {
         padding: 30px 20px;
