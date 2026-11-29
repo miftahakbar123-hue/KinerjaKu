@@ -604,3 +604,20 @@ button {
         padding: 27px 22px;
     }
 }
+
+/* Mengatur ukuran teks Tentang Aplikasi */
+#tentang .panel .eyebrow {
+    font-size: 10px;
+}
+
+#tentang .panel h2 {
+    font-size: 20px;
+    margin-top: 6px;
+    margin-bottom: 5px;
+}
+
+#tentang .panel p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
