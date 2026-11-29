@@ -4,26 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KinerjaKu - Sistem Penilaian Kinerja</title>
+    <title>KinerjaKu - Penilaian Kinerja Karyawan</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- HALAMAN LOGIN -->
+    <!-- LOGIN -->
     <div id="halamanLogin" class="login-page">
         <div class="login-card">
-
             <div class="brand-logo">KK</div>
             <h1>KinerjaKu</h1>
             <p class="login-subtitle">Sistem Penilaian Kinerja Karyawan</p>
 
             <div class="role-selection">
-                <button class="role-option active" data-role="admin" type="button">
-                    Admin
-                </button>
-                <button class="role-option" data-role="karyawan" type="button">
-                    Karyawan
-                </button>
+                <button class="role-option active" data-role="admin" type="button">Admin</button>
+                <button class="role-option" data-role="karyawan" type="button">Karyawan</button>
             </div>
 
             <input type="hidden" id="jenisLogin" value="admin">
@@ -33,55 +28,42 @@
                 <p class="form-description">Silakan masuk ke akun Anda</p>
 
                 <form id="formLogin">
-                    <label>Username</label>
-                    <input type="text" id="usernameLogin"
-                        placeholder="Masukkan username" required>
+                    <label for="usernameLogin">Username</label>
+                    <input id="usernameLogin" type="text" placeholder="Masukkan username" required>
 
-                    <label>Password</label>
-                    <input type="password" id="passwordLogin"
-                        placeholder="Masukkan password" required>
+                    <label for="passwordLogin">Password</label>
+                    <input id="passwordLogin" type="password" placeholder="Masukkan password" required>
 
-                    <button type="submit" class="primary-button">
-                        Masuk
-                    </button>
+                    <button class="primary-button" type="submit">Masuk ke KinerjaKu</button>
                 </form>
 
                 <p id="pesanLogin" class="message"></p>
 
                 <div id="tautanDaftar" class="register-link">
-                    Belum memiliki akun?
-                    <a href="#" id="linkDaftar">Daftar sekarang</a>
+                    Belum memiliki akun? <a href="#" id="linkDaftar">Daftar sekarang</a>
                 </div>
             </div>
 
-            <!-- FORM REGISTRASI -->
             <div id="bagianRegistrasi" class="hidden">
                 <h2>Buat Akun Karyawan</h2>
-                <p class="form-description">Daftarkan akun untuk mengakses hasil penilaian</p>
+                <p class="form-description">Daftarkan akun untuk melihat hasil penilaian</p>
 
                 <form id="formRegistrasi">
-                    <label>Nama Lengkap</label>
-                    <input type="text" id="namaRegistrasi"
-                        placeholder="Masukkan nama lengkap" required>
+                    <label for="namaRegistrasi">Nama Lengkap</label>
+                    <input id="namaRegistrasi" type="text" placeholder="Masukkan nama lengkap" required>
 
-                    <label>Username</label>
-                    <input type="text" id="usernameRegistrasi"
-                        placeholder="Buat username" required>
+                    <label for="usernameRegistrasi">Username</label>
+                    <input id="usernameRegistrasi" type="text" placeholder="Buat username" required>
 
-                    <label>Password</label>
-                    <input type="password" id="passwordRegistrasi"
-                        placeholder="Buat password" required>
+                    <label for="passwordRegistrasi">Password</label>
+                    <input id="passwordRegistrasi" type="password" placeholder="Buat password" required>
 
-                    <button type="submit" class="primary-button">
-                        Daftar Akun
-                    </button>
+                    <button class="primary-button" type="submit">Daftar Akun</button>
                 </form>
 
                 <p id="pesanRegistrasi" class="message"></p>
-
                 <div class="register-link">
-                    Sudah memiliki akun?
-                    <a href="#" id="linkLogin">Login</a>
+                    Sudah memiliki akun? <a href="#" id="linkLogin">Login</a>
                 </div>
             </div>
 
@@ -90,10 +72,9 @@
     </div>
 
 
-    <!-- HALAMAN DASHBOARD -->
+    <!-- DASHBOARD -->
     <div id="halamanDashboard" class="dashboard hidden">
 
-        <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="small-logo">KK</div>
@@ -113,48 +94,30 @@
 
             <nav class="sidebar-menu">
                 <p class="menu-label">MENU UTAMA</p>
-
-                <button class="menu-item active" data-page="beranda">
-                    <span>⌂</span> Beranda
-                </button>
-
-                <button class="menu-item admin-only" data-page="penilaian">
-                    <span>＋</span> Input Penilaian
-                </button>
-
-                <button class="menu-item" data-page="hasil">
-                    <span>▤</span> Hasil Penilaian
-                </button>
-
-                <button class="menu-item admin-only" data-page="tentang">
-                    <span>ⓘ</span> Tentang Sistem
-                </button>
+                <button class="menu-item active" data-page="beranda">⌂ &nbsp; Beranda</button>
+                <button class="menu-item admin-only" data-page="penilaian">＋ &nbsp; Input Penilaian</button>
+                <button class="menu-item" data-page="hasil">▤ &nbsp; Hasil Penilaian</button>
+                <button class="menu-item admin-only" data-page="tentang">ⓘ &nbsp; Tentang Sistem</button>
             </nav>
 
             <div class="sidebar-bottom">
-                <button id="tombolLogout" class="logout-button">
-                    <span>↪</span> Keluar
-                </button>
+                <button id="tombolLogout" class="logout-button">↪ &nbsp; Keluar</button>
             </div>
         </aside>
 
 
-        <!-- KONTEN UTAMA -->
         <main class="main-content">
-
             <header class="topbar">
                 <div>
                     <h2 id="judulHalaman">Beranda</h2>
                     <p>Selamat datang di sistem KinerjaKu</p>
                 </div>
-
-                <div class="topbar-role" id="roleTopbar">ADMIN</div>
+                <div id="roleTopbar" class="topbar-role">ADMIN</div>
             </header>
 
 
             <!-- BERANDA -->
             <section id="beranda" class="content-section active-section">
-
                 <div class="welcome-card">
                     <div>
                         <span class="welcome-label">DASHBOARD KINERJAKU</span>
@@ -170,99 +133,65 @@
                 </div>
 
                 <div class="summary-grid">
-
                     <div class="summary-card">
                         <div class="summary-icon purple">♙</div>
-                        <div>
-                            <span>Total Karyawan</span>
-                            <h2 id="totalKaryawan">0</h2>
-                        </div>
+                        <div><span>Total Karyawan</span><h2 id="totalKaryawan">0</h2></div>
                     </div>
-
                     <div class="summary-card">
                         <div class="summary-icon blue">▤</div>
-                        <div>
-                            <span>Total Penilaian</span>
-                            <h2 id="totalPenilaian">0</h2>
-                        </div>
+                        <div><span>Total Penilaian</span><h2 id="totalPenilaian">0</h2></div>
                     </div>
-
                     <div class="summary-card">
                         <div class="summary-icon green">✓</div>
-                        <div>
-                            <span>Kinerja Baik</span>
-                            <h2 id="totalBaik">0</h2>
-                        </div>
+                        <div><span>Kinerja Baik</span><h2 id="totalBaik">0</h2></div>
                     </div>
-
                 </div>
 
-                <!-- KATEGORI PENILAIAN -->
                 <div class="section-heading category-heading">
                     <h3>Kategori Penilaian Kinerja</h3>
-                    <p>Pengelompokan hasil penilaian berdasarkan nilai akhir</p>
+                    <p>Pengelompokan hasil berdasarkan nilai akhir</p>
                 </div>
 
                 <div class="category-grid">
-
                     <div class="category-card category-buruk">
-                        <div class="category-top">
-                            <span class="category-dot"></span>
-                            <span>Buruk</span>
-                        </div>
-                        <h2>0 – 39</h2>
+                        <div class="category-top"><span class="category-dot"></span> Buruk</div>
+                        <h2>0–39</h2>
                         <p>Kinerja masih perlu ditingkatkan.</p>
                         <strong id="jumlahBuruk">0 Karyawan</strong>
                     </div>
-
                     <div class="category-card category-cukup">
-                        <div class="category-top">
-                            <span class="category-dot"></span>
-                            <span>Cukup</span>
-                        </div>
-                        <h2>40 – 69</h2>
+                        <div class="category-top"><span class="category-dot"></span> Cukup</div>
+                        <h2>40–69</h2>
                         <p>Kinerja cukup baik, tetapi masih perlu dikembangkan.</p>
                         <strong id="jumlahCukup">0 Karyawan</strong>
                     </div>
-
                     <div class="category-card category-baik">
-                        <div class="category-top">
-                            <span class="category-dot"></span>
-                            <span>Baik</span>
-                        </div>
-                        <h2>70 – 100</h2>
+                        <div class="category-top"><span class="category-dot"></span> Baik</div>
+                        <h2>70–100</h2>
                         <p>Kinerja sudah menunjukkan hasil yang baik.</p>
                         <strong id="jumlahBaik">0 Karyawan</strong>
                     </div>
-
                 </div>
 
                 <div class="information-card">
                     <div class="information-icon">✦</div>
                     <div>
                         <h3>Sistem Penilaian Kinerja</h3>
-                        <p>
-                            KinerjaKu menggunakan metode Fuzzy Mamdani untuk
-                            mengolah nilai kedisiplinan, produktivitas, dan
-                            tanggung jawab menjadi kategori penilaian kinerja.
-                        </p>
+                        <p>KinerjaKu menggunakan metode Fuzzy Mamdani untuk mengolah nilai kedisiplinan, produktivitas, dan tanggung jawab menjadi hasil penilaian kinerja karyawan.</p>
                     </div>
                 </div>
-
             </section>
 
 
-            <!-- INPUT PENILAIAN ADMIN -->
+            <!-- INPUT PENILAIAN -->
             <section id="penilaian" class="content-section admin-only">
-
                 <div class="section-heading">
                     <h3>Input Penilaian Karyawan</h3>
-                    <p>Masukkan nilai indikator untuk melakukan penilaian kinerja.</p>
+                    <p>Masukkan nilai karyawan untuk memproses penilaian kinerja.</p>
                 </div>
 
                 <div class="form-card">
                     <form id="formPenilaian">
-
                         <div class="form-group">
                             <label for="akunKaryawan">Pilih Karyawan</label>
                             <select id="akunKaryawan" required>
@@ -271,46 +200,35 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="disiplin">Nilai Kedisiplinan</label>
-                            <input type="number" id="disiplin"
-                                min="0" max="100" placeholder="0 - 100" required>
-                            <small>Masukkan nilai antara 0 sampai 100.</small>
+                            <label for="disiplin">Kedisiplinan</label>
+                            <input id="disiplin" type="number" min="0" max="100" placeholder="Masukkan nilai 0–100" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="produktivitas">Nilai Produktivitas</label>
-                            <input type="number" id="produktivitas"
-                                min="0" max="100" placeholder="0 - 100" required>
-                            <small>Masukkan nilai antara 0 sampai 100.</small>
+                            <label for="produktivitas">Produktivitas</label>
+                            <input id="produktivitas" type="number" min="0" max="100" placeholder="Masukkan nilai 0–100" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="tanggungJawab">Nilai Tanggung Jawab</label>
-                            <input type="number" id="tanggungJawab"
-                                min="0" max="100" placeholder="0 - 100" required>
-                            <small>Masukkan nilai antara 0 sampai 100.</small>
+                            <label for="tanggungJawab">Tanggung Jawab</label>
+                            <input id="tanggungJawab" type="number" min="0" max="100" placeholder="Masukkan nilai 0–100" required>
                         </div>
 
-                        <button type="submit" class="primary-button">
-                            Proses Penilaian
+                        <button type="submit" class="primary-button process-button">
+                            Proses Penilaian <span>→</span>
                         </button>
-
                     </form>
 
-                    <p id="pesanPenilaian" class="message"></p>
+                    <div id="pesanPenilaian" class="toast-message" role="status"></div>
                 </div>
-
             </section>
 
 
             <!-- HASIL PENILAIAN -->
             <section id="hasil" class="content-section">
-
                 <div class="section-heading">
                     <h3>Hasil Penilaian Kinerja</h3>
-                    <p id="deskripsiHasil">
-                        Berikut merupakan hasil penilaian kinerja karyawan.
-                    </p>
+                    <p id="deskripsiHasil">Berikut merupakan hasil penilaian kinerja karyawan.</p>
                 </div>
 
                 <div id="hasilPenilaian" class="results-container">
@@ -320,28 +238,21 @@
                         <p>Hasil penilaian akan ditampilkan di sini.</p>
                     </div>
                 </div>
-
             </section>
 
 
             <!-- TENTANG SISTEM -->
             <section id="tentang" class="content-section admin-only">
-
                 <div class="section-heading">
                     <h3>Tentang Sistem</h3>
                     <p>Informasi mengenai sistem penilaian KinerjaKu.</p>
                 </div>
 
-                <div class="information-card about-card">
+                <div class="information-card">
                     <div class="information-icon">✦</div>
                     <div>
                         <h3>KinerjaKu</h3>
-                        <p>
-                            KinerjaKu merupakan sistem penilaian kinerja
-                            karyawan yang menggunakan metode Fuzzy Mamdani.
-                            Sistem ini membantu proses pengelompokan kinerja
-                            berdasarkan beberapa indikator penilaian.
-                        </p>
+                        <p>KinerjaKu merupakan sistem penilaian kinerja karyawan yang menggunakan metode Fuzzy Mamdani untuk membantu proses penilaian berdasarkan tiga indikator utama.</p>
                     </div>
                 </div>
 
@@ -351,57 +262,37 @@
                         <h4>Kedisiplinan</h4>
                         <p>Menilai kedisiplinan karyawan dalam menjalankan tugas dan aturan kerja.</p>
                     </div>
-
                     <div class="about-item">
                         <h3>02</h3>
                         <h4>Produktivitas</h4>
                         <p>Menilai kemampuan karyawan dalam menyelesaikan pekerjaan.</p>
                     </div>
-
                     <div class="about-item">
                         <h3>03</h3>
                         <h4>Tanggung Jawab</h4>
                         <p>Menilai kesadaran karyawan dalam menjalankan tanggung jawab pekerjaan.</p>
                     </div>
                 </div>
-
-                <div class="information-card">
-                    <div>
-                        <h3>Metode Fuzzy Mamdani</h3>
-                        <p>
-                            Proses penilaian menggunakan tahapan fuzzifikasi,
-                            penerapan aturan fuzzy, komposisi aturan, dan
-                            defuzzifikasi untuk memperoleh nilai akhir.
-                            Hasilnya dikelompokkan menjadi kategori Buruk,
-                            Cukup, dan Baik.
-                        </p>
-                    </div>
-                </div>
-
             </section>
-
         </main>
     </div>
 
 
-    <!-- MODAL KONFIRMASI LOGOUT -->
+    <!-- MODAL LOGOUT -->
     <div id="modalLogout" class="logout-modal hidden">
         <div class="logout-dialog">
             <div class="logout-icon">↪</div>
             <h2>Keluar dari Akun?</h2>
             <p>Apakah Anda yakin ingin mengakhiri sesi dan keluar dari KinerjaKu?</p>
-
             <div class="logout-actions">
-                <button type="button" id="batalLogout" class="cancel-logout">
-                    Batal
-                </button>
-                <button type="button" id="konfirmasiLogout" class="confirm-logout">
-                    Ya, Keluar
-                </button>
+                <button type="button" id="batalLogout" class="cancel-logout">Batal</button>
+                <button type="button" id="konfirmasiLogout" class="confirm-logout">Ya, Keluar</button>
             </div>
         </div>
     </div>
 
+    <!-- NOTIFIKASI -->
+    <div id="notifikasi" class="notification" role="status"></div>
 
     <script src="script.js"></script>
 </body>
