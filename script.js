@@ -37,6 +37,8 @@ function tampilkanPesan(id, pesan, warna = "#d14c5b") {
 
 function tampilkanToast(pesan) {
     const toast = document.getElementById("notifikasi");
+    if (!toast) return;
+
     toast.textContent = pesan;
     toast.classList.add("show");
 
@@ -117,7 +119,12 @@ document.getElementById("formRegistrasi").addEventListener("submit", event => {
 
     simpanAkun(akun);
     document.getElementById("formRegistrasi").reset();
-    tampilkanPesan("pesanRegistrasi", "Pendaftaran berhasil. Silakan masuk.", "#26966b");
+
+    tampilkanPesan(
+        "pesanRegistrasi",
+        "Pendaftaran berhasil. Silakan masuk.",
+        "#26966b"
+    );
 });
 
 document.getElementById("formLogin").addEventListener("submit", event => {
@@ -144,6 +151,7 @@ document.getElementById("formLogin").addEventListener("submit", event => {
     }
 
     const akun = ambilAkun();
+
     const karyawan = akun.find(item =>
         item.username === username &&
         item.password === password &&
@@ -177,8 +185,9 @@ function masukDashboard(user) {
 
     document.getElementById("namaPengguna").textContent = namaTampilan;
 
-    document.getElementById("namaSapaan").textContent =
-        user.role === "admin" ? "Admin!" : user.nama;
+    // Nama sapaan tanpa tanda seru.
+    // Tanda seru sudah tersedia di HTML setelah elemen span.
+    document.getElementById("namaSapaan").textContent = namaTampilan;
 
     document.getElementById("rolePengguna").textContent =
         user.role === "admin" ? "Admin" : "Karyawan";
@@ -187,6 +196,7 @@ function masukDashboard(user) {
         user.role === "admin" ? "Admin" : "Karyawan";
 
     const huruf = namaTampilan.charAt(0).toUpperCase();
+
     document.getElementById("avatarPengguna").textContent = huruf;
     document.getElementById("avatarTopbar").textContent = huruf;
 
@@ -229,9 +239,11 @@ function bukaHalaman(namaHalaman) {
     const user = ambilSession();
     if (!user) return;
 
-    if (user.role === "karyawan" &&
+    if (
+        user.role === "karyawan" &&
         namaHalaman !== "beranda" &&
-        namaHalaman !== "hasil") {
+        namaHalaman !== "hasil"
+    ) {
         namaHalaman = "beranda";
     }
 
@@ -253,14 +265,18 @@ function bukaHalaman(namaHalaman) {
         tentang: "Tentang Sistem"
     };
 
-    document.getElementById("judulHalaman").textContent = judul[namaHalaman] || "Beranda";
+    document.getElementById("judulHalaman").textContent =
+        judul[namaHalaman] || "Beranda";
 
     if (namaHalaman === "penilaian") renderDaftarKaryawan();
     if (namaHalaman === "hasil") renderHasilPenilaian();
 
     if (namaHalaman === "beranda") {
-        if (user.role === "admin") perbaruiStatistik();
-        else renderRingkasanKaryawan();
+        if (user.role === "admin") {
+            perbaruiStatistik();
+        } else {
+            renderRingkasanKaryawan();
+        }
     }
 }
 
@@ -276,12 +292,14 @@ function renderDaftarKaryawan() {
     document.getElementById("akunKaryawan").value = "";
 
     if (akun.length === 0) {
-        tempat.innerHTML = '<div class="empty-state">Belum ada akun karyawan yang terdaftar.</div>';
+        tempat.innerHTML =
+            '<div class="empty-state">Belum ada akun karyawan yang terdaftar.</div>';
         return;
     }
 
     akun.forEach(item => {
         const bubble = document.createElement("div");
+
         bubble.className = "employee-bubble" +
             (akunTerpilih === item.username ? " selected" : "");
 
@@ -316,6 +334,7 @@ function renderDaftarKaryawan() {
 
 function bukaModalHapus(username, nama) {
     akunAkanDihapus = username;
+
     document.getElementById("pesanHapusKaryawan").textContent =
         `Akun ${nama} beserta hasil penilaiannya akan dihapus.`;
 
@@ -346,10 +365,12 @@ document.getElementById("konfirmasiHapusKaryawan").addEventListener("click", () 
     }
 
     akunAkanDihapus = "";
+
     document.getElementById("modalHapusKaryawan").classList.add("hidden");
 
     renderDaftarKaryawan();
     perbaruiStatistik();
+
     tampilkanToast("Akun karyawan berhasil dihapus.");
 });
 
@@ -414,13 +435,18 @@ function hitungMamdani(disiplin, produktivitas, tanggungJawab) {
         for (let a = 0; a < 3; a++) {
             for (let b = 0; b < 3; b++) {
                 for (let c = 0; c < 3; c++) {
-                    const alpha = Math.min(input1[a], input2[b], input3[c]);
+                    const alpha = Math.min(
+                        input1[a],
+                        input2[b],
+                        input3[c]
+                    );
 
                     if (alpha === 0) continue;
 
                     const jumlah = a + b + c;
 
                     let kategoriAturan;
+
                     if (jumlah <= 2) {
                         kategoriAturan = "buruk";
                     } else if (jumlah <= 4) {
@@ -476,22 +502,34 @@ document.getElementById("formPenilaian").addEventListener("submit", event => {
     const tanggungJawab = Number(document.getElementById("tanggungJawab").value);
 
     if (!username) {
-        tampilkanPesan("pesanPenilaian", "Silakan pilih karyawan terlebih dahulu.");
+        tampilkanPesan(
+            "pesanPenilaian",
+            "Silakan pilih karyawan terlebih dahulu."
+        );
         return;
     }
 
-    const semuaNilai = [disiplin, produktivitas, tanggungJawab];
+    const semuaNilai = [
+        disiplin,
+        produktivitas,
+        tanggungJawab
+    ];
 
     if (semuaNilai.some(nilai =>
         !Number.isFinite(nilai) || nilai < 0 || nilai > 100
     )) {
-        tampilkanPesan("pesanPenilaian", "Semua nilai harus berada pada rentang 0 sampai 100.");
+        tampilkanPesan(
+            "pesanPenilaian",
+            "Semua nilai harus berada pada rentang 0 sampai 100."
+        );
         return;
     }
 
     const akun = ambilAkun();
+
     const karyawan = akun.find(item =>
-        item.username === username && item.role === "karyawan"
+        item.username === username &&
+        item.role === "karyawan"
     );
 
     if (!karyawan) {
@@ -499,7 +537,12 @@ document.getElementById("formPenilaian").addEventListener("submit", event => {
         return;
     }
 
-    const nilaiAkhir = hitungMamdani(disiplin, produktivitas, tanggungJawab);
+    const nilaiAkhir = hitungMamdani(
+        disiplin,
+        produktivitas,
+        tanggungJawab
+    );
+
     const kategori = tentukanKategori(nilaiAkhir);
 
     const hasilBaru = {
@@ -524,12 +567,19 @@ document.getElementById("formPenilaian").addEventListener("submit", event => {
     simpanHasil(hasil);
 
     document.getElementById("formPenilaian").reset();
+
     akunTerpilih = "";
     document.getElementById("akunKaryawan").value = "";
 
-    tampilkanPesan("pesanPenilaian", "Penilaian berhasil disimpan.", "#26966b");
+    tampilkanPesan(
+        "pesanPenilaian",
+        "Penilaian berhasil disimpan.",
+        "#26966b"
+    );
+
     renderDaftarKaryawan();
     perbaruiStatistik();
+
     tampilkanToast("Hasil penilaian berhasil disimpan.");
 });
 
@@ -564,6 +614,7 @@ function buatKartuHasil(item) {
 
         bagian.appendChild(namaNilai);
         bagian.appendChild(angkaNilai);
+
         nilai.appendChild(bagian);
     });
 
@@ -614,7 +665,8 @@ function renderHasilPenilaian() {
     }
 
     if (hasilTampil.length === 0) {
-        tempat.innerHTML = '<div class="empty-state">Belum ada hasil penilaian yang tersedia.</div>';
+        tempat.innerHTML =
+            '<div class="empty-state">Belum ada hasil penilaian yang tersedia.</div>';
         return;
     }
 
@@ -634,7 +686,8 @@ function renderRingkasanKaryawan() {
     tempat.innerHTML = "";
 
     if (!hasil) {
-        tempat.innerHTML = '<div class="empty-state">Penilaian Anda belum tersedia. Silakan hubungi admin.</div>';
+        tempat.innerHTML =
+            '<div class="empty-state">Penilaian Anda belum tersedia. Silakan hubungi admin.</div>';
         return;
     }
 
@@ -681,6 +734,7 @@ document.getElementById("konfirmasiLogout").addEventListener("click", () => {
     document.getElementById("pesanLogin").textContent = "";
 
     roleLogin = "admin";
+
     document.querySelectorAll(".role-option").forEach(tombol => {
         tombol.classList.toggle("active", tombol.dataset.role === "admin");
     });
