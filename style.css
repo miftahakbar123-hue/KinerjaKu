@@ -773,6 +773,7 @@ body {
         grid-template-columns: 1fr;
     }
    
+
 /* =========================================
    PENYESUAIAN UKURAN FONT
 ========================================= */
@@ -912,10 +913,4 @@ body {
 
 .category-item span {
     font-size: 11px;
-}
-
-
-    .login-card {
-        padding: 30px 20px;
-    }
 }
