@@ -18,11 +18,21 @@
 
             <div id="bagianLogin">
                 <form id="formLogin">
-                    <label for="jenisLogin">Login sebagai</label>
-                    <select id="jenisLogin" required>
-                        <option value="admin">Admin</option>
-                        <option value="karyawan">Karyawan</option>
-                    </select>
+                    
+<label for="jenisLogin">Login sebagai</label>
+
+<div class="role-select-wrap">
+    <span class="bubble bubble-one"></span>
+    <span class="bubble bubble-two"></span>
+    <span class="bubble bubble-three"></span>
+    <span class="bubble bubble-four"></span>
+
+    <select id="jenisLogin" required>
+        <option value="admin">Admin</option>
+        <option value="karyawan">Karyawan</option>
+    </select>
+</div>
+
 
                     <label for="usernameLogin">Username</label>
                     <input type="text" id="usernameLogin"
