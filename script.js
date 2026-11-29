@@ -129,7 +129,7 @@ document.getElementById("formLogin").addEventListener("submit", event => {
     if (roleLogin === "admin") {
         if (username === "admin" && password === "12345") {
             const admin = {
-                nama: "Admin!",
+                nama: "Admin",
                 username: "admin",
                 role: "admin"
             };
@@ -173,16 +173,20 @@ function masukDashboard(user) {
     document.getElementById("halamanLogin").classList.add("hidden");
     document.getElementById("halamanDashboard").classList.remove("hidden");
 
-    document.getElementById("namaPengguna").textContent = user.nama;
-    document.getElementById("namaSapaan").textContent = user.nama;
+    const namaTampilan = user.role === "admin" ? "Admin" : user.nama;
+
+    document.getElementById("namaPengguna").textContent = namaTampilan;
+
+    document.getElementById("namaSapaan").textContent =
+        user.role === "admin" ? "Admin!" : user.nama;
 
     document.getElementById("rolePengguna").textContent =
-        user.role === "admin" ? "Admin!" : "Karyawan";
+        user.role === "admin" ? "Admin" : "Karyawan";
 
     document.getElementById("roleTopbar").textContent =
-        user.role === "admin" ? "Admin!" : "Karyawan";
+        user.role === "admin" ? "Admin" : "Karyawan";
 
-    const huruf = user.nama.charAt(0).toUpperCase();
+    const huruf = namaTampilan.charAt(0).toUpperCase();
     document.getElementById("avatarPengguna").textContent = huruf;
     document.getElementById("avatarTopbar").textContent = huruf;
 
