@@ -1109,3 +1109,96 @@ footer {
         font-size: 24px;
     }
 }
+
+/* =========================================
+   INFORMASI KATEGORI KINERJA
+========================================= */
+
+.informasi-kategori {
+    margin-top: 18px;
+    padding: 16px;
+
+    background: #f7f9fc;
+    border: 1px solid #e2eaf2;
+    border-radius: 14px;
+
+    animation: loginMasuk 0.35s ease;
+}
+
+.kategori-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.kategori-header strong {
+    color: #193653;
+    font-size: 14px;
+}
+
+.kategori-header p {
+    color: #8493a5;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.kategori-icon {
+    font-size: 23px;
+}
+
+.kategori-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.kategori-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+
+    background: white;
+    border-radius: 9px;
+    border: 1px solid #e8edf3;
+}
+
+.kategori-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.kategori-buruk .kategori-dot {
+    background: #e05252;
+}
+
+.kategori-cukup .kategori-dot {
+    background: #e5a12c;
+}
+
+.kategori-baik .kategori-dot {
+    background: #159b91;
+}
+
+.kategori-item strong {
+    display: block;
+    color: #193653;
+    font-size: 12px;
+}
+
+.kategori-item small {
+    display: block;
+    margin-top: 3px;
+    color: #8493a5;
+    font-size: 11px;
+}
+
+.kategori-note {
+    margin-top: 12px;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.6;
+}
