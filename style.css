@@ -774,143 +774,165 @@ body {
     }
    
 
+
 /* =========================================
-   PENYESUAIAN UKURAN FONT
+   UKURAN FONT LEBIH KECIL
 ========================================= */
 
-/* Font utama */
 body {
-    font-size: 13px;
+    font-size: 11px !important;
 }
 
-/* Halaman login */
+/* LOGIN */
 .login-card h1 {
-    font-size: 30px;
+    font-size: 25px !important;
 }
 
 .login-subtitle {
-    font-size: 13px;
+    font-size: 11px !important;
 }
 
 .login-card form label {
-    font-size: 13px;
+    font-size: 11px !important;
 }
 
 .login-card input,
 .login-card select {
-    font-size: 14px;
-    height: 48px;
+    font-size: 12px !important;
+    height: 42px !important;
 }
 
 .btn-primary {
-    font-size: 14px;
-    min-height: 48px;
+    font-size: 12px !important;
+    min-height: 42px !important;
 }
 
 .switch-text {
-    font-size: 12px;
+    font-size: 11px !important;
 }
 
-/* Dashboard */
+/* DASHBOARD */
 .sidebar-brand h2 {
-    font-size: 17px;
+    font-size: 15px !important;
 }
 
 .sidebar-brand small {
-    font-size: 10px;
+    font-size: 9px !important;
 }
 
 .nav-link {
-    font-size: 12px;
+    font-size: 10px !important;
+}
+
+.sidebar-footer small {
+    font-size: 9px !important;
+}
+
+.sidebar-footer strong {
+    font-size: 11px !important;
 }
 
 .topbar h2 {
-    font-size: 18px;
+    font-size: 16px !important;
 }
 
 .topbar p {
-    font-size: 12px;
+    font-size: 10px !important;
 }
 
 .profile strong {
-    font-size: 13px;
+    font-size: 11px !important;
 }
 
 .profile small {
-    font-size: 11px;
+    font-size: 9px !important;
 }
 
-/* Konten */
+.btn-logout {
+    font-size: 10px !important;
+}
+
+/* KONTEN */
 .welcome-card h1 {
-    font-size: 23px;
+    font-size: 20px !important;
 }
 
 .welcome-card p {
-    font-size: 12px;
-}
-
-.panel h2 {
-    font-size: 18px;
-}
-
-.panel h3 {
-    font-size: 15px;
-}
-
-.panel p {
-    font-size: 12px;
+    font-size: 11px !important;
 }
 
 .eyebrow {
-    font-size: 10px;
+    font-size: 9px !important;
 }
 
-/* Form penilaian */
+.panel h2 {
+    font-size: 16px !important;
+}
+
+.panel h3 {
+    font-size: 13px !important;
+}
+
+.panel p {
+    font-size: 11px !important;
+}
+
+/* FORM */
 .form-group label {
-    font-size: 12px;
+    font-size: 10px !important;
 }
 
 .form-group input,
 .form-group select {
-    font-size: 13px;
-    height: 43px;
+    font-size: 11px !important;
+    height: 38px !important;
 }
 
-.btn-secondary,
-.btn-logout {
-    font-size: 12px;
+.btn-secondary {
+    font-size: 10px !important;
+    min-height: 38px !important;
 }
 
-/* Hasil penilaian */
-.result-header h3 {
-    font-size: 15px;
-}
-
-.result-date {
-    font-size: 11px;
-}
-
-.badge-kategori {
-    font-size: 11px;
-}
-
-.value-box span {
-    font-size: 11px;
-}
-
-.value-box strong {
-    font-size: 16px;
-}
-
-.empty-result {
-    font-size: 12px;
-}
-
-/* Kategori */
+/* KATEGORI */
 .category-item strong {
-    font-size: 14px;
+    font-size: 12px !important;
 }
 
 .category-item span {
-    font-size: 11px;
+    font-size: 10px !important;
 }
+
+/* HASIL */
+.result-header h3 {
+    font-size: 13px !important;
+}
+
+.result-date {
+    font-size: 9px !important;
+}
+
+.badge-kategori {
+    font-size: 9px !important;
+}
+
+.value-box span {
+    font-size: 9px !important;
+}
+
+.value-box strong {
+    font-size: 13px !important;
+}
+
+.empty-result {
+    font-size: 10px !important;
+}
+
+/* INFORMASI TAMBAHAN */
+.informasi-kategori {
+    font-size: 10px !important;
+}
+
+.pesan {
+    font-size: 10px !important;
+}
+
