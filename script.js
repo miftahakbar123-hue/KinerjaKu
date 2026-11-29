@@ -1,76 +1,121 @@
 
-/* =========================================
-   KINERJAKU - FUZZY MAMDANI
-   LOGIN ADMIN DAN KARYAWAN
-========================================= */
+// ==========================================
+// KONFIGURASI AKUN ADMIN
+// ==========================================
 
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "12345";
 
-/* =========================================
-   BAGIAN A: PERHITUNGAN FUZZY MAMDANI
-========================================= */
+const KEY_AKUN = "akunKinerjaKu";
+const KEY_PENILAIAN = "dataPenilaianKinerjaKu";
+const KEY_SESSION = "penggunaAktif";
 
-function keanggotaanRendah(nilai) {
-    if (nilai <= 30) return 1;
-    if (nilai >= 50) return 0;
-    return (50 - nilai) / 20;
+// ==========================================
+// PENYIMPANAN DATA
+// ==========================================
+
+function ambilData(key) {
+    return JSON.parse(localStorage.getItem(key)) || [];
 }
 
-function keanggotaanSedang(nilai) {
-    if (nilai <= 30 || nilai >= 70) return 0;
-    if (nilai <= 50) return (nilai - 30) / 20;
-    return (70 - nilai) / 20;
+function simpanData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
 }
 
-function keanggotaanTinggi(nilai) {
-    if (nilai <= 50) return 0;
-    if (nilai >= 70) return 1;
-    return (nilai - 50) / 20;
+function ambilAkun() {
+    return ambilData(KEY_AKUN);
 }
 
+function ambilPenilaian() {
+    return ambilData(KEY_PENILAIAN);
+}
+
+function penggunaSekarang() {
+    return JSON.parse(sessionStorage.getItem(KEY_SESSION));
+}
+
+// ==========================================
+// FUNGSI FUZZY MAMDANI
+// ==========================================
+
+// Fungsi keanggotaan RENDAH
+function rendah(x) {
+    if (x <= 30) return 1;
+    if (x >= 50) return 0;
+    return (50 - x) / 20;
+}
+
+// Fungsi keanggotaan SEDANG
+function sedang(x) {
+    if (x <= 30 || x >= 70) return 0;
+    if (x <= 50) return (x - 30) / 20;
+    return (70 - x) / 20;
+}
+
+// Fungsi keanggotaan TINGGI
+function tinggi(x) {
+    if (x <= 50) return 0;
+    if (x >= 70) return 1;
+    return (x - 50) / 20;
+}
+
+// Mendapatkan derajat keanggotaan
 function fuzzifikasi(nilai) {
     return {
-        rendah: keanggotaanRendah(nilai),
-        sedang: keanggotaanSedang(nilai),
-        tinggi: keanggotaanTinggi(nilai)
+        rendah: rendah(nilai),
+        sedang: sedang(nilai),
+        tinggi: tinggi(nilai)
     };
 }
 
-const himpunan = ["rendah", "sedang", "tinggi"];
-const aturanFuzzy = [];
-
-for (let disiplin of himpunan) {
-    for (let produktivitas of himpunan) {
-        for (let tanggungJawab of himpunan) {
-            const jumlah =
-                himpunan.indexOf(disiplin) +
-                himpunan.indexOf(produktivitas) +
-                himpunan.indexOf(tanggungJawab);
-
-            let output;
-
-            if (jumlah <= 2) {
-                output = "buruk";
-            } else if (jumlah <= 4) {
-                output = "cukup";
-            } else {
-                output = "baik";
-            }
-
-            aturanFuzzy.push({
-                disiplin,
-                produktivitas,
-                tanggungJawab,
-                output
-            });
-        }
-    }
+// Fungsi keanggotaan output Buruk
+function outputBuruk(x) {
+    if (x <= 30) return 1;
+    if (x >= 50) return 0;
+    return (50 - x) / 20;
 }
 
-function inferensiMamdani(
-    fuzzyDisiplin,
-    fuzzyProduktivitas,
-    fuzzyTanggungJawab
-) {
+// Fungsi keanggotaan output Cukup
+function outputCukup(x) {
+    if (x <= 30 || x >= 70) return 0;
+    if (x <= 50) return (x - 30) / 20;
+    return (70 - x) / 20;
+}
+
+// Fungsi keanggotaan output Baik
+function outputBaik(x) {
+    if (x <= 50) return 0;
+    if (x >= 70) return 1;
+    return (x - 50) / 20;
+}
+
+// ==========================================
+// ATURAN FUZZY (27 RULE)
+// ==========================================
+
+const labelFuzzy = ["rendah", "sedang", "tinggi"];
+
+function tentukanOutput(a, b, c) {
+    const jumlah =
+        labelFuzzy.indexOf(a) +
+        labelFuzzy.indexOf(b) +
+        labelFuzzy.indexOf(c);
+
+    if (jumlah <= 2) return "buruk";
+    if (jumlah <= 4) return "cukup";
+    return "baik";
+}
+
+// ==========================================
+// PERHITUNGAN MAMDANI
+// ==========================================
+
+function hitungKinerja(disiplin, produktivitas, tanggungJawab) {
+
+    const fDisiplin = fuzzifikasi(disiplin);
+    const fProduktivitas = fuzzifikasi(produktivitas);
+    const fTanggungJawab = fuzzifikasi(tanggungJawab);
+
     const hasilAgregasi = {
         buruk: 0,
         cukup: 0,
@@ -79,138 +124,89 @@ function inferensiMamdani(
 
     let aturanAktif = 0;
 
-    for (let aturan of aturanFuzzy) {
-        const nilaiDisiplin = fuzzyDisiplin[aturan.disiplin];
+    // Membuat 27 aturan secara otomatis
+    for (const a of labelFuzzy) {
+        for (const b of labelFuzzy) {
+            for (const c of labelFuzzy) {
 
-        const nilaiProduktivitas =
-            fuzzyProduktivitas[aturan.produktivitas];
+                // Operator AND menggunakan MIN
+                const alpha = Math.min(
+                    fDisiplin[a],
+                    fProduktivitas[b],
+                    fTanggungJawab[c]
+                );
 
-        const nilaiTanggungJawab =
-            fuzzyTanggungJawab[aturan.tanggungJawab];
+                if (alpha > 0) {
+                    aturanAktif++;
 
-        const alpha = Math.min(
-            nilaiDisiplin,
-            nilaiProduktivitas,
-            nilaiTanggungJawab
-        );
+                    const output = tentukanOutput(a, b, c);
 
-        if (alpha > 0) aturanAktif++;
-
-        hasilAgregasi[aturan.output] = Math.max(
-            hasilAgregasi[aturan.output],
-            alpha
-        );
+                    // Agregasi menggunakan MAX
+                    hasilAgregasi[output] = Math.max(
+                        hasilAgregasi[output],
+                        alpha
+                    );
+                }
+            }
+        }
     }
 
-    return { hasilAgregasi, aturanAktif };
-}
-
-function keanggotaanOutput(kategori, nilai) {
-    if (kategori === "buruk") {
-        return keanggotaanRendah(nilai);
-    }
-
-    if (kategori === "cukup") {
-        return keanggotaanSedang(nilai);
-    }
-
-    if (kategori === "baik") {
-        return keanggotaanTinggi(nilai);
-    }
-
-    return 0;
-}
-
-function defuzzifikasi(hasilAgregasi) {
+    // Defuzzifikasi menggunakan metode Centroid
     let pembilang = 0;
     let penyebut = 0;
 
     for (let x = 0; x <= 100; x += 0.5) {
-        const buruk = Math.min(
+
+        // Implikasi MIN dan agregasi MAX
+        const muBuruk = Math.min(
             hasilAgregasi.buruk,
-            keanggotaanOutput("buruk", x)
+            outputBuruk(x)
         );
 
-        const cukup = Math.min(
+        const muCukup = Math.min(
             hasilAgregasi.cukup,
-            keanggotaanOutput("cukup", x)
+            outputCukup(x)
         );
 
-        const baik = Math.min(
+        const muBaik = Math.min(
             hasilAgregasi.baik,
-            keanggotaanOutput("baik", x)
+            outputBaik(x)
         );
 
-        const nilaiFuzzy = Math.max(buruk, cukup, baik);
+        const muGabungan = Math.max(
+            muBuruk,
+            muCukup,
+            muBaik
+        );
 
-        pembilang += x * nilaiFuzzy;
-        penyebut += nilaiFuzzy;
+        pembilang += x * muGabungan;
+        penyebut += muGabungan;
     }
 
-    return penyebut === 0 ? 0 : pembilang / penyebut;
-}
+    const nilaiAkhir = penyebut === 0
+        ? 0
+        : pembilang / penyebut;
 
-function kategoriKinerja(nilai) {
-    if (nilai < 40) return "Buruk";
-    if (nilai < 70) return "Cukup";
-    return "Baik";
-}
+    let kategori;
 
-function hitungKinerja(disiplin, produktivitas, tanggungJawab) {
-    const fuzzyDisiplin = fuzzifikasi(disiplin);
-    const fuzzyProduktivitas = fuzzifikasi(produktivitas);
-    const fuzzyTanggungJawab = fuzzifikasi(tanggungJawab);
-
-    const hasilInferensi = inferensiMamdani(
-        fuzzyDisiplin,
-        fuzzyProduktivitas,
-        fuzzyTanggungJawab
-    );
-
-    const nilaiAkhir = defuzzifikasi(
-        hasilInferensi.hasilAgregasi
-    );
+    if (nilaiAkhir < 40) {
+        kategori = "Buruk";
+    } else if (nilaiAkhir < 70) {
+        kategori = "Cukup";
+    } else {
+        kategori = "Baik";
+    }
 
     return {
-        nilaiAkhir,
-        kategori: kategoriKinerja(nilaiAkhir),
-        aturanAktif: hasilInferensi.aturanAktif
+        nilaiAkhir: Number(nilaiAkhir.toFixed(2)),
+        kategori: kategori,
+        aturanAktif: aturanAktif
     };
 }
 
-
-/* =========================================
-   BAGIAN B: PENYIMPANAN DATA LOKAL
-========================================= */
-
-function ambilData(kunci) {
-    try {
-        return JSON.parse(localStorage.getItem(kunci)) || [];
-    } catch (error) {
-        return [];
-    }
-}
-
-function simpanData(kunci, data) {
-    localStorage.setItem(kunci, JSON.stringify(data));
-}
-
-function usernameNormal(username) {
-    return username.trim().toLowerCase();
-}
-
-function ambilAkun() {
-    return ambilData("akunKinerjaKu");
-}
-
-function ambilPenilaian() {
-    return ambilData("dataPenilaianKinerjaKu");
-}
-
-
-/* =========================================
-   BAGIAN C: ELEMEN WEBSITE
-========================================= */
+// ==========================================
+// ELEMEN HTML
+// ==========================================
 
 const halamanLogin = document.getElementById("halamanLogin");
 const halamanDashboard = document.getElementById("halamanDashboard");
@@ -225,123 +221,91 @@ const bagianRegistrasi = document.getElementById("bagianRegistrasi");
 const pesanLogin = document.getElementById("pesanLogin");
 const pesanRegistrasi = document.getElementById("pesanRegistrasi");
 
-const hasilPenilaian = document.getElementById("hasilPenilaian");
-const namaPengguna = document.getElementById("namaPengguna");
-const rolePengguna = document.getElementById("rolePengguna");
-
-const akunKaryawan = document.getElementById("akunKaryawan");
-const menuPenilaian = document.getElementById("menuPenilaian");
-
-// Elemen pilihan jenis login dan informasi kategori
 const jenisLogin = document.getElementById("jenisLogin");
 const informasiKategori = document.getElementById("informasiKategori");
 
+const menuPenilaian = document.getElementById("menuPenilaian");
+const menuPenilaianAdmin = document.getElementById("menuPenilaianAdmin");
 
-/* =========================================
-   BAGIAN D: INFORMASI KATEGORI LOGIN
-========================================= */
+const hasilPenilaian = document.getElementById("hasilPenilaian");
 
-function tampilkanKategori() {
+// ==========================================
+// PINDAH LOGIN DAN REGISTRASI
+// ==========================================
 
-    if (jenisLogin.value === "admin") {
-        informasiKategori.style.display = "block";
-    } else {
-        informasiKategori.style.display = "none";
-    }
+document.getElementById("linkDaftar").addEventListener("click", function(e) {
+    e.preventDefault();
 
-}
+    bagianLogin.classList.add("hidden");
+    bagianRegistrasi.classList.remove("hidden");
 
-// Ketika pilihan Admin/Karyawan diubah
-jenisLogin.addEventListener("change", tampilkanKategori);
-
-// Tampilkan kategori sesuai pilihan awal
-tampilkanKategori();
-
-
-/* =========================================
-   BAGIAN E: AKUN ADMIN
-========================================= */
-
-// Ganti username dan password ini sebelum digunakan.
-// Ini hanya untuk demonstrasi, bukan autentikasi aman.
-
-const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "12345";
-
-
-/* =========================================
-   BAGIAN F: REGISTRASI KARYAWAN
-========================================= */
-
-document.getElementById("linkDaftar").addEventListener("click", function(event) {
-    event.preventDefault();
-
-    bagianLogin.style.display = "none";
-    bagianRegistrasi.style.display = "block";
-
+    pesanLogin.textContent = "";
     pesanRegistrasi.textContent = "";
 });
 
-document.getElementById("linkLogin").addEventListener("click", function(event) {
-    event.preventDefault();
+document.getElementById("linkLogin").addEventListener("click", function(e) {
+    e.preventDefault();
 
-    bagianRegistrasi.style.display = "none";
-    bagianLogin.style.display = "block";
+    bagianRegistrasi.classList.add("hidden");
+    bagianLogin.classList.remove("hidden");
 
     pesanLogin.textContent = "";
-
-    tampilkanKategori();
+    pesanRegistrasi.textContent = "";
 });
 
-formRegistrasi.addEventListener("submit", function(event) {
-    event.preventDefault();
+// ==========================================
+// REGISTRASI KARYAWAN
+// ==========================================
+
+formRegistrasi.addEventListener("submit", function(e) {
+    e.preventDefault();
 
     const nama = document.getElementById("namaDaftar").value.trim();
-
-    const username = usernameNormal(
-        document.getElementById("usernameDaftar").value
-    );
-
+    const username = document.getElementById("usernameDaftar").value.trim().toLowerCase();
     const password = document.getElementById("passwordDaftar").value;
     const konfirmasi = document.getElementById("konfirmasiPassword").value;
 
-    if (!nama || !username || !password) {
+    const akun = ambilAkun();
+
+    if (!nama || !username || !password || !konfirmasi) {
         pesanRegistrasi.textContent = "Semua kolom wajib diisi.";
+        pesanRegistrasi.style.color = "red";
         return;
     }
 
     if (!/^[a-z0-9_.-]{4,20}$/.test(username)) {
         pesanRegistrasi.textContent =
-            "Username 4-20 karakter, gunakan huruf kecil, angka, titik, garis bawah, atau tanda hubung.";
+            "Username harus 4–20 karakter dan hanya boleh berisi huruf kecil, angka, titik, garis bawah, atau tanda hubung.";
+        pesanRegistrasi.style.color = "red";
         return;
     }
 
     if (username === ADMIN_USERNAME) {
-        pesanRegistrasi.textContent = "Username tidak tersedia.";
+        pesanRegistrasi.textContent = "Username tersebut tidak dapat digunakan.";
+        pesanRegistrasi.style.color = "red";
         return;
     }
 
     if (password.length < 6) {
         pesanRegistrasi.textContent =
-            "Password minimal terdiri dari 6 karakter.";
+            "Password minimal harus 6 karakter.";
+        pesanRegistrasi.style.color = "red";
         return;
     }
 
     if (password !== konfirmasi) {
         pesanRegistrasi.textContent =
-            "Konfirmasi password tidak sama.";
+            "Konfirmasi password tidak sesuai.";
+        pesanRegistrasi.style.color = "red";
         return;
     }
 
-    const akun = ambilAkun();
-
-    const sudahAda = akun.some(
-        user => user.username === username
-    );
+    const sudahAda = akun.some(user => user.username === username);
 
     if (sudahAda) {
         pesanRegistrasi.textContent =
             "Username sudah digunakan. Silakan gunakan username lain.";
+        pesanRegistrasi.style.color = "red";
         return;
     }
 
@@ -352,41 +316,39 @@ formRegistrasi.addEventListener("submit", function(event) {
         role: "karyawan"
     });
 
-    simpanData("akunKinerjaKu", akun);
+    simpanData(KEY_AKUN, akun);
+
+    pesanRegistrasi.textContent =
+        "Registrasi berhasil! Silakan login.";
+    pesanRegistrasi.style.color = "green";
 
     formRegistrasi.reset();
 
-    bagianRegistrasi.style.display = "none";
-    bagianLogin.style.display = "block";
+    setTimeout(function() {
+        bagianRegistrasi.classList.add("hidden");
+        bagianLogin.classList.remove("hidden");
 
-    jenisLogin.value = "karyawan";
-    document.getElementById("username").value = username;
+        document.getElementById("usernameLogin").value = username;
+        jenisLogin.value = "karyawan";
 
-    tampilkanKategori();
-
-    pesanLogin.textContent =
-        "Registrasi berhasil. Silakan login menggunakan akun baru Anda.";
+        pesanRegistrasi.textContent = "";
+    }, 1200);
 });
 
+// ==========================================
+// LOGIN
+// ==========================================
 
-/* =========================================
-   BAGIAN G: LOGIN
-========================================= */
+formLogin.addEventListener("submit", function(e) {
+    e.preventDefault();
 
-formLogin.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const jenis = jenisLogin.value;
-
-    const username = usernameNormal(
-        document.getElementById("username").value
-    );
-
-    const password = document.getElementById("password").value;
+    const role = jenisLogin.value;
+    const username = document.getElementById("usernameLogin").value.trim().toLowerCase();
+    const password = document.getElementById("passwordLogin").value;
 
     let pengguna = null;
 
-    if (jenis === "admin") {
+    if (role === "admin") {
 
         if (
             username === ADMIN_USERNAME &&
@@ -407,132 +369,167 @@ formLogin.addEventListener("submit", function(event) {
             user.username === username &&
             user.password === password &&
             user.role === "karyawan"
-        ) || null;
+        );
     }
 
     if (!pengguna) {
         pesanLogin.textContent =
-            "Username, password, atau jenis akun tidak sesuai.";
-
-        document.getElementById("password").value = "";
+            "Username atau password salah.";
+        pesanLogin.style.color = "red";
         return;
     }
 
-    sessionStorage.setItem("penggunaAktif", JSON.stringify({
+    sessionStorage.setItem(KEY_SESSION, JSON.stringify({
         nama: pengguna.nama,
         username: pengguna.username,
         role: pengguna.role
     }));
 
-    formLogin.reset();
     pesanLogin.textContent = "";
+    formLogin.reset();
 
     tampilkanDashboard();
 });
 
+// ==========================================
+// MENAMPILKAN KATEGORI KHUSUS ADMIN
+// ==========================================
 
-/* =========================================
-   BAGIAN H: PENGATURAN DASHBOARD
-========================================= */
+function tampilkanKategori() {
 
-function ambilPenggunaAktif() {
-    try {
-        return JSON.parse(sessionStorage.getItem("penggunaAktif"));
-    } catch (error) {
-        return null;
+    const pengguna = penggunaSekarang();
+
+    if (
+        pengguna &&
+        pengguna.role === "admin" &&
+        !halamanDashboard.classList.contains("hidden")
+    ) {
+        informasiKategori.classList.remove("hidden");
+    } else {
+        informasiKategori.classList.add("hidden");
     }
 }
 
+// ==========================================
+// DASHBOARD BERDASARKAN ROLE
+// ==========================================
+
 function tampilkanDashboard() {
-    const pengguna = ambilPenggunaAktif();
+
+    const pengguna = penggunaSekarang();
 
     if (!pengguna) {
-        halamanLogin.style.display = "flex";
-        halamanDashboard.style.display = "none";
+        kembaliKeLogin();
         return;
     }
 
-    halamanLogin.style.display = "none";
-    halamanDashboard.style.display = "flex";
+    halamanLogin.classList.add("hidden");
+    halamanDashboard.classList.remove("hidden");
 
-    namaPengguna.textContent = pengguna.nama;
+    document.getElementById("namaPengguna").textContent = pengguna.nama;
+    document.getElementById("rolePengguna").textContent =
+        pengguna.role === "admin" ? "Administrator" : "Karyawan";
 
-    rolePengguna.textContent =
-        pengguna.role === "admin" ? "ADMIN" : "KARYAWAN";
+    if (pengguna.role === "admin") {
 
-    const admin = pengguna.role === "admin";
+        menuPenilaian.classList.remove("hidden");
+        menuPenilaianAdmin.classList.remove("hidden");
 
-    // Menu input hanya untuk Admin
-    document.getElementById("penilaian").style.display =
-        admin ? "block" : "none";
+        document.getElementById("judulSelamatDatang").textContent =
+            "Selamat Datang, Admin!";
 
-    menuPenilaian.style.display =
-        admin ? "block" : "none";
+        document.getElementById("deskripsiSelamatDatang").textContent =
+            "Kelola penilaian kinerja karyawan dan pantau hasil perhitungan menggunakan metode Fuzzy Mamdani.";
 
-    document.getElementById("judulSelamatDatang").textContent =
-        admin
-            ? "Selamat Datang, Admin!"
-            : "Selamat Datang, " + pengguna.nama + "!";
+        document.getElementById("judulHasil").textContent =
+            "Seluruh Hasil Penilaian";
 
-    document.getElementById("deskripsiSelamatDatang").textContent =
-        admin
-            ? "Silakan kelola data dan lakukan penilaian kinerja karyawan."
-            : "Berikut adalah hasil penilaian kinerja Anda.";
+        document.getElementById("deskripsiHasil").textContent =
+            "Admin dapat melihat seluruh hasil penilaian karyawan.";
 
-    document.getElementById("judulHasil").textContent =
-        admin ? "Seluruh Hasil Penilaian" : "Hasil Penilaian Saya";
+        perbaruiDaftarKaryawan();
 
-    document.getElementById("deskripsiHasil").textContent =
-        admin
-            ? "Daftar hasil penilaian seluruh karyawan."
-            : "Berikut hasil penilaian berdasarkan akun Anda.";
+    } else {
 
-    if (admin) {
-        perbaruiPilihanKaryawan();
+        menuPenilaian.classList.add("hidden");
+        menuPenilaianAdmin.classList.add("hidden");
+
+        document.getElementById("judulSelamatDatang").textContent =
+            "Selamat Datang, " + pengguna.nama + "!";
+
+        document.getElementById("deskripsiSelamatDatang").textContent =
+            "Anda dapat melihat hasil penilaian kinerja milik Anda sendiri.";
+
+        document.getElementById("judulHasil").textContent =
+            "Hasil Penilaian Saya";
+
+        document.getElementById("deskripsiHasil").textContent =
+            "Berikut adalah hasil penilaian kinerja Anda.";
+
     }
 
-    tampilkanHasil();
+    // Kategori baru ditampilkan setelah dashboard Admin terbuka
+    tampilkanKategori();
+
+    tampilkanHasilPenilaian();
 }
 
+// ==========================================
+// DAFTAR KARYAWAN UNTUK ADMIN
+// ==========================================
 
-/* =========================================
-   BAGIAN I: PILIH AKUN KARYAWAN
-========================================= */
+function perbaruiDaftarKaryawan() {
 
-function perbaruiPilihanKaryawan() {
+    const pilihan = document.getElementById("akunKaryawan");
     const akun = ambilAkun();
 
-    akunKaryawan.innerHTML =
-        '<option value="">Pilih username karyawan</option>';
+    pilihan.innerHTML =
+        '<option value="">Pilih akun karyawan</option>';
 
     akun.forEach(user => {
+
         const option = document.createElement("option");
 
         option.value = user.username;
+        option.textContent = user.nama + " (" + user.username + ")";
 
-        option.textContent =
-            user.nama + " (" + user.username + ")";
-
-        akunKaryawan.appendChild(option);
+        pilihan.appendChild(option);
     });
 }
 
+// ==========================================
+// FORM PENILAIAN KARYAWAN
+// ==========================================
 
-/* =========================================
-   BAGIAN J: INPUT DAN HITUNG PENILAIAN
-========================================= */
+formPenilaian.addEventListener("submit", function(e) {
+    e.preventDefault();
 
-formPenilaian.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const pengguna = ambilPenggunaAktif();
+    const pengguna = penggunaSekarang();
 
     if (!pengguna || pengguna.role !== "admin") {
-        alert("Hanya Admin yang dapat menginput penilaian.");
+        alert("Hanya Admin yang dapat melakukan penilaian.");
         return;
     }
 
-    const username = akunKaryawan.value;
+    const username = document.getElementById("akunKaryawan").value;
+
+    const disiplin = Number(document.getElementById("disiplin").value);
+    const produktivitas = Number(document.getElementById("produktivitas").value);
+    const tanggungJawab = Number(document.getElementById("tanggungJawab").value);
+
+    if (!username) {
+        alert("Silakan pilih karyawan terlebih dahulu.");
+        return;
+    }
+
+    const semuaNilai = [disiplin, produktivitas, tanggungJawab];
+
+    if (semuaNilai.some(nilai =>
+        !Number.isFinite(nilai) || nilai < 0 || nilai > 100
+    )) {
+        alert("Semua nilai harus berada di antara 0 sampai 100.");
+        return;
+    }
 
     const akun = ambilAkun();
 
@@ -541,31 +538,7 @@ formPenilaian.addEventListener("submit", function(event) {
     );
 
     if (!karyawan) {
-        alert("Pilih akun karyawan yang terdaftar.");
-        return;
-    }
-
-    const disiplin = Number(
-        document.getElementById("disiplin").value
-    );
-
-    const produktivitas = Number(
-        document.getElementById("produktivitas").value
-    );
-
-    const tanggungJawab = Number(
-        document.getElementById("tanggungJawab").value
-    );
-
-    if (
-        !Number.isFinite(disiplin) ||
-        !Number.isFinite(produktivitas) ||
-        !Number.isFinite(tanggungJawab) ||
-        disiplin < 0 || disiplin > 100 ||
-        produktivitas < 0 || produktivitas > 100 ||
-        tanggungJawab < 0 || tanggungJawab > 100
-    ) {
-        alert("Nilai harus berada di antara 0 sampai 100.");
+        alert("Data karyawan tidak ditemukan.");
         return;
     }
 
@@ -590,152 +563,177 @@ formPenilaian.addEventListener("submit", function(event) {
         tanggal: new Date().toLocaleString("id-ID")
     });
 
-    simpanData("dataPenilaianKinerjaKu", dataPenilaian);
+    simpanData(KEY_PENILAIAN, dataPenilaian);
+
+    alert(
+        "Penilaian berhasil!\n\n" +
+        "Nama: " + karyawan.nama + "\n" +
+        "Nilai Akhir: " + hasil.nilaiAkhir + "\n" +
+        "Kategori: " + hasil.kategori
+    );
 
     formPenilaian.reset();
 
-    alert("Penilaian berhasil disimpan.");
-
-    tampilkanHasil();
+    tampilkanHasilPenilaian();
 });
 
+// ==========================================
+// MENAMPILKAN HASIL PENILAIAN
+// ==========================================
 
-/* =========================================
-   BAGIAN K: MENAMPILKAN HASIL PENILAIAN
-========================================= */
+function tampilkanHasilPenilaian() {
 
-function tampilkanHasil() {
-    const pengguna = ambilPenggunaAktif();
+    const pengguna = penggunaSekarang();
 
     if (!pengguna) return;
 
-    const semuaPenilaian = ambilPenilaian();
+    const semuaData = ambilPenilaian();
 
     let dataTampil;
 
     if (pengguna.role === "admin") {
-        dataTampil = semuaPenilaian;
+
+        dataTampil = semuaData;
+
     } else {
-        dataTampil = semuaPenilaian.filter(data =>
+
+        dataTampil = semuaData.filter(data =>
             data.username === pengguna.username
         );
     }
 
+    hasilPenilaian.innerHTML = "";
+
     if (dataTampil.length === 0) {
-        hasilPenilaian.innerHTML = `
-            <div class="result-placeholder">
-                <div class="result-icon">📊</div>
-                <h3>Belum Ada Penilaian</h3>
-                <p>
-                    ${
-                        pengguna.role === "admin"
-                        ? "Belum ada data penilaian yang dimasukkan."
-                        : "Belum ada hasil penilaian untuk akun Anda."
-                    }
-                </p>
-            </div>
-        `;
+
+        hasilPenilaian.innerHTML =
+            '<div class="empty-state">Belum ada data penilaian.</div>';
+
         return;
     }
 
-    hasilPenilaian.innerHTML = "";
+    // Data terbaru ditampilkan lebih dahulu
+    dataTampil.reverse().forEach(data => {
 
-    dataTampil.slice().reverse().forEach(data => {
         const kartu = document.createElement("div");
-        kartu.className = "result-data";
+        kartu.className = "result-card";
 
-        const judul = document.createElement("h3");
-        judul.textContent = "Hasil Penilaian Karyawan";
-        kartu.appendChild(judul);
+        const kategoriClass =
+            data.kategori === "Buruk"
+                ? "badge-buruk"
+                : data.kategori === "Cukup"
+                    ? "badge-cukup"
+                    : "badge-baik";
 
-        function tambahBaris(label, nilai) {
-            const p = document.createElement("p");
+        const bagianAtas = document.createElement("div");
+        bagianAtas.className = "result-top";
 
-            const strong = document.createElement("strong");
-            strong.textContent = label + ": ";
+        const identitas = document.createElement("div");
 
-            p.appendChild(strong);
-            p.appendChild(document.createTextNode(String(nilai)));
+        const nama = document.createElement("h3");
+        nama.textContent = data.nama;
 
-            kartu.appendChild(p);
-        }
+        const tanggal = document.createElement("p");
+        tanggal.className = "result-date";
+        tanggal.textContent = data.tanggal;
 
-        tambahBaris("Nama Karyawan", data.nama);
-
-        if (pengguna.role === "admin") {
-            tambahBaris("Username", data.username);
-        }
-
-        tambahBaris("Kedisiplinan", data.disiplin);
-        tambahBaris("Produktivitas", data.produktivitas);
-        tambahBaris("Tanggung Jawab", data.tanggungJawab);
-        tambahBaris("Tanggal Penilaian", data.tanggal);
-
-        const garis = document.createElement("hr");
-        garis.style.margin = "15px 0";
-        kartu.appendChild(garis);
-
-        const labelNilai = document.createElement("p");
-        labelNilai.textContent = "Nilai Akhir Kinerja:";
-        kartu.appendChild(labelNilai);
-
-        const nilai = document.createElement("div");
-        nilai.className = "result-score";
-        nilai.textContent = Number(data.nilaiAkhir).toFixed(2);
-        kartu.appendChild(nilai);
+        identitas.appendChild(nama);
+        identitas.appendChild(tanggal);
 
         const kategori = document.createElement("span");
-        kategori.className = "result-category";
-        kategori.textContent = "Kategori: " + data.kategori;
-        kartu.appendChild(kategori);
+        kategori.className = "result-category " + kategoriClass;
+        kategori.textContent = data.kategori;
 
-        tambahBaris(
-            "Aturan fuzzy yang aktif",
-            data.aturanAktif + " dari 27 aturan"
-        );
+        bagianAtas.appendChild(identitas);
+        bagianAtas.appendChild(kategori);
 
-        tambahBaris("Metode", "Fuzzy Mamdani - Centroid");
+        const nilai = document.createElement("div");
+        nilai.className = "result-values";
+
+        const daftarNilai = [
+            ["Kedisiplinan", data.disiplin],
+            ["Produktivitas", data.produktivitas],
+            ["Tanggung Jawab", data.tanggungJawab],
+            ["Nilai Akhir", data.nilaiAkhir]
+        ];
+
+        daftarNilai.forEach(item => {
+
+            const kotak = document.createElement("div");
+            kotak.className = "result-value";
+
+            const label = document.createElement("span");
+            label.textContent = item[0];
+
+            const angka = document.createElement("strong");
+            angka.textContent = item[1];
+
+            kotak.appendChild(label);
+            kotak.appendChild(angka);
+
+            nilai.appendChild(kotak);
+        });
+
+        kartu.appendChild(bagianAtas);
+        kartu.appendChild(nilai);
 
         hasilPenilaian.appendChild(kartu);
     });
 }
 
-
-/* =========================================
-   BAGIAN L: LOGOUT
-========================================= */
+// ==========================================
+// LOGOUT
+// ==========================================
 
 document.getElementById("tombolLogout").addEventListener("click", function() {
-    sessionStorage.removeItem("penggunaAktif");
+
+    sessionStorage.removeItem(KEY_SESSION);
 
     formLogin.reset();
     formRegistrasi.reset();
+    formPenilaian.reset();
 
-    bagianRegistrasi.style.display = "none";
-    bagianLogin.style.display = "block";
+    informasiKategori.classList.add("hidden");
 
-    tampilkanHalamanLogin();
-});
+    halamanDashboard.classList.add("hidden");
+    halamanLogin.classList.remove("hidden");
 
-function tampilkanHalamanLogin() {
-    halamanLogin.style.display = "flex";
-    halamanDashboard.style.display = "none";
+    bagianRegistrasi.classList.add("hidden");
+    bagianLogin.classList.remove("hidden");
 
     pesanLogin.textContent = "";
     pesanRegistrasi.textContent = "";
 
-    tampilkanKategori();
+    window.scrollTo(0, 0);
+});
+
+// ==========================================
+// KEMBALI KE LOGIN
+// ==========================================
+
+function kembaliKeLogin() {
+
+    sessionStorage.removeItem(KEY_SESSION);
+
+    halamanDashboard.classList.add("hidden");
+    halamanLogin.classList.remove("hidden");
+
+    informasiKategori.classList.add("hidden");
 }
 
+// ==========================================
+// CEK LOGIN SAAT HALAMAN DIBUKA
+// ==========================================
 
-/* =========================================
-   BAGIAN M: SAAT WEBSITE DIBUKA
-========================================= */
+document.addEventListener("DOMContentLoaded", function() {
 
-const penggunaAwal = ambilPenggunaAktif();
+    const pengguna = penggunaSekarang();
 
-if (penggunaAwal) {
-    tampilkanDashboard();
-} else {
-    tampilkanHalamanLogin();
-}
+    if (pengguna) {
+        tampilkanDashboard();
+    } else {
+        halamanDashboard.classList.add("hidden");
+        halamanLogin.classList.remove("hidden");
+        informasiKategori.classList.add("hidden");
+    }
+});
