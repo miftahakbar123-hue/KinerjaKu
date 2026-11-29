@@ -69,10 +69,8 @@
         </div>
     </div>
 
-
     <!-- DASHBOARD -->
     <div id="halamanDashboard" class="dashboard hidden">
-
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="small-logo">KK</div>
@@ -103,15 +101,11 @@
             </div>
         </aside>
 
-
         <main class="main-content">
             <header class="topbar">
-                <div>
-                    <h2 id="judulHalaman">Beranda</h2>
-                </div>
+                <div><h2 id="judulHalaman">Beranda</h2></div>
                 <div id="roleTopbar" class="topbar-role">ADMIN</div>
             </header>
-
 
             <!-- BERANDA -->
             <section id="beranda" class="content-section active-section">
@@ -124,7 +118,6 @@
                     <div class="welcome-icon">✦</div>
                 </div>
 
-                <!-- HANYA ADMIN -->
                 <div class="admin-only">
                     <div class="section-heading">
                         <h3>Ringkasan Penilaian</h3>
@@ -134,26 +127,15 @@
                     <div class="summary-grid">
                         <div class="summary-card">
                             <div class="summary-icon purple">♙</div>
-                            <div>
-                                <span>Total Karyawan</span>
-                                <h2 id="totalKaryawan">0</h2>
-                            </div>
+                            <div><span>Total Karyawan</span><h2 id="totalKaryawan">0</h2></div>
                         </div>
-
                         <div class="summary-card">
                             <div class="summary-icon blue">▤</div>
-                            <div>
-                                <span>Total Penilaian</span>
-                                <h2 id="totalPenilaian">0</h2>
-                            </div>
+                            <div><span>Total Penilaian</span><h2 id="totalPenilaian">0</h2></div>
                         </div>
-
                         <div class="summary-card">
                             <div class="summary-icon green">✓</div>
-                            <div>
-                                <span>Kinerja Baik</span>
-                                <h2 id="totalBaik">0</h2>
-                            </div>
+                            <div><span>Kinerja Baik</span><h2 id="totalBaik">0</h2></div>
                         </div>
                     </div>
 
@@ -169,14 +151,12 @@
                             <p>Kinerja masih perlu ditingkatkan.</p>
                             <strong id="jumlahBuruk">0 Karyawan</strong>
                         </div>
-
                         <div class="category-card category-cukup">
                             <div class="category-top"><span class="category-dot"></span> Cukup</div>
                             <h2>40–69</h2>
                             <p>Kinerja cukup baik, tetapi masih perlu dikembangkan.</p>
                             <strong id="jumlahCukup">0 Karyawan</strong>
                         </div>
-
                         <div class="category-card category-baik">
                             <div class="category-top"><span class="category-dot"></span> Baik</div>
                             <h2>70–100</h2>
@@ -193,53 +173,44 @@
                         </div>
                     </div>
                 </div>
-            </section>
 
+                <!-- Hasil pribadi karyawan akan dibuat otomatis oleh JavaScript -->
+            </section>
 
             <!-- INPUT PENILAIAN -->
             <section id="penilaian" class="content-section admin-only">
-
                 <div class="form-card">
                     <form id="formPenilaian">
-
                         <div class="form-group">
                             <label>Pilih Karyawan</label>
-
-                            <!-- BUBBLE PILIHAN KARYAWAN -->
                             <div id="daftarKaryawan" class="employee-bubbles">
                                 <p class="empty-employee">Belum ada karyawan yang terdaftar.</p>
                             </div>
-
                             <input type="hidden" id="akunKaryawan" required>
                         </div>
 
                         <div class="form-group">
                             <label for="disiplin">Kedisiplinan</label>
-                            <input id="disiplin" type="number" min="0" max="100"
-                                placeholder="Masukkan nilai 0–100" required>
+                            <input id="disiplin" type="number" min="0" max="100" placeholder="Masukkan nilai 0–100" required>
                         </div>
 
                         <div class="form-group">
                             <label for="produktivitas">Produktivitas</label>
-                            <input id="produktivitas" type="number" min="0" max="100"
-                                placeholder="Masukkan nilai 0–100" required>
+                            <input id="produktivitas" type="number" min="0" max="100" placeholder="Masukkan nilai 0–100" required>
                         </div>
 
                         <div class="form-group">
                             <label for="tanggungJawab">Tanggung Jawab</label>
-                            <input id="tanggungJawab" type="number" min="0" max="100"
-                                placeholder="Masukkan nilai 0–100" required>
+                            <input id="tanggungJawab" type="number" min="0" max="100" placeholder="Masukkan nilai 0–100" required>
                         </div>
 
                         <button type="submit" class="primary-button process-button">
                             Proses Penilaian <span>→</span>
                         </button>
                     </form>
-
                     <div id="pesanPenilaian" class="toast-message" role="status"></div>
                 </div>
             </section>
-
 
             <!-- HASIL PENILAIAN -->
             <section id="hasil" class="content-section">
@@ -251,7 +222,6 @@
                     </div>
                 </div>
             </section>
-
 
             <!-- TENTANG SISTEM -->
             <section id="tentang" class="content-section admin-only">
@@ -270,20 +240,15 @@
 
                 <div class="about-grid">
                     <div class="about-item">
-                        <h3>01</h3>
-                        <h4>Kedisiplinan</h4>
+                        <h3>01</h3><h4>Kedisiplinan</h4>
                         <p>Menilai kedisiplinan karyawan dalam menjalankan tugas dan aturan kerja.</p>
                     </div>
-
                     <div class="about-item">
-                        <h3>02</h3>
-                        <h4>Produktivitas</h4>
+                        <h3>02</h3><h4>Produktivitas</h4>
                         <p>Menilai kemampuan karyawan dalam menyelesaikan pekerjaan.</p>
                     </div>
-
                     <div class="about-item">
-                        <h3>03</h3>
-                        <h4>Tanggung Jawab</h4>
+                        <h3>03</h3><h4>Tanggung Jawab</h4>
                         <p>Menilai kesadaran karyawan dalam menjalankan tanggung jawab pekerjaan.</p>
                     </div>
                 </div>
@@ -291,6 +256,18 @@
         </main>
     </div>
 
+    <!-- MODAL HAPUS KARYAWAN -->
+    <div id="modalHapusKaryawan" class="hapus-modal" aria-hidden="true">
+        <div class="hapus-modal-box">
+            <div class="hapus-modal-icon">×</div>
+            <h3>Hapus Karyawan?</h3>
+            <p id="pesanHapusKaryawan">Akun dan hasil penilaian karyawan akan dihapus.</p>
+            <div class="hapus-modal-actions">
+                <button type="button" id="batalHapusKaryawan">Batal</button>
+                <button type="button" id="konfirmasiHapusKaryawan">Hapus</button>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL LOGOUT -->
     <div id="modalLogout" class="logout-modal hidden">
@@ -298,7 +275,6 @@
             <div class="logout-icon">↪</div>
             <h2>Keluar dari Akun?</h2>
             <p>Apakah Anda yakin ingin mengakhiri sesi dan keluar dari KinerjaKu?</p>
-
             <div class="logout-actions">
                 <button type="button" id="batalLogout" class="cancel-logout">Batal</button>
                 <button type="button" id="konfirmasiLogout" class="confirm-logout">Ya, Keluar</button>
@@ -306,7 +282,6 @@
         </div>
     </div>
 
-    <!-- NOTIFIKASI -->
     <div id="notifikasi" class="notification" role="status"></div>
 
     <script src="script.js"></script>
