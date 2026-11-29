@@ -845,6 +845,54 @@ body {
     .result-values {
         grid-template-columns: 1fr;
     }
+   /* LOGO DAN IDENTITAS KINERJAKU */
+
+.logo-kinerjaku {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-kinerjaku svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 5px 10px rgba(20, 75, 130, 0.15));
+}
+
+.judul-kinerjaku {
+    text-align: center;
+    font-size: 34px !important;
+    font-weight: 700;
+    color: #193b61;
+    letter-spacing: -1px;
+    margin-bottom: 7px;
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 15px !important;
+    color: #8290a5;
+    margin-bottom: 30px;
+    letter-spacing: 0.2px;
+}
+
+@media (max-width: 650px) {
+    .logo-kinerjaku {
+        width: 90px;
+        height: 90px;
+    }
+
+    .judul-kinerjaku {
+        font-size: 28px !important;
+    }
+
+    .login-subtitle {
+        font-size: 13px !important;
+    }
+}
 
     .login-card {
         padding: 25px 18px;
