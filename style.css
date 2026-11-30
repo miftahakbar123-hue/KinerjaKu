@@ -1716,6 +1716,115 @@ textarea:focus {
     }
 
     .fuzzy-step-number {
+       
+/* TENTANG SISTEM - VERSI SEDERHANA */
+
+.about-intro {
+    text-align: center;
+    padding: 15px 10px 25px;
+}
+
+.about-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+}
+
+.about-intro h3,
+.about-indicators h3,
+.about-categories-section h3,
+.about-closing h3 {
+    color: #6d28d9;
+    margin-bottom: 12px;
+}
+
+.about-intro p,
+.about-indicators p,
+.about-categories-section p,
+.about-closing p {
+    color: #71677f;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.about-indicators,
+.about-categories-section,
+.about-closing {
+    padding: 22px 0;
+    border-top: 1px solid #eee7ff;
+}
+
+.about-variable-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.about-panel .fuzzy-variable-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.about-panel .fuzzy-variable {
+    background: linear-gradient(145deg, #faf5ff, #f3e8ff);
+    border: 1px solid #e9d5ff;
+    border-radius: 15px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.about-panel .fuzzy-variable strong {
+    color: #5b21b6;
+    font-size: 14px;
+}
+
+.about-panel .fuzzy-variable small {
+    color: #796b91;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.about-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.about-closing {
+    background: linear-gradient(120deg, #faf5ff, #f5f3ff);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #eee7ff;
+}
+
+.about-closing p {
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    .about-panel .fuzzy-variable-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-categories {
+        flex-direction: column;
+    }
+}
+
         min-width: 35px;
         height: 35px;
     }
