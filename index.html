@@ -18,6 +18,7 @@
                 <p>Sistem Penilaian Kinerja Karyawan</p>
             </div>
 
+            <!-- LOGIN -->
             <div id="bagianLogin">
                 <h2>Selamat Datang</h2>
                 <p class="subtext">Silakan masuk ke akun Anda</p>
@@ -89,6 +90,7 @@
                 </div>
             </div>
 
+            <!-- MENU SIDEBAR -->
             <nav class="sidebar-menu">
                 <button class="menu-item active" data-page="beranda">
                     <span>⌂</span> Beranda
@@ -262,442 +264,76 @@
                     <div class="section-heading">
                         <div>
                             <h2>Tentang Sistem</h2>
-                            <p>Penjelasan metode dan proses perhitungan Fuzzy Logic Mamdani.</p>
+                            <p>Informasi mengenai sistem penilaian KinerjaKu.</p>
                         </div>
                     </div>
 
-                    <div class="about-fuzzy">
+                    <div class="panel about-panel">
 
-                        <!-- HEADER -->
-                        <div class="about-fuzzy-header">
-                            <span class="about-fuzzy-label">PENJELASAN METODE</span>
-                            <h2>Metode Fuzzy Logic Mamdani</h2>
+                        <div class="about-intro">
+                            <div class="about-icon">K</div>
+                            <h3>Sistem Penilaian Kinerja Karyawan</h3>
                             <p>
-                                Sistem KinerjaKu menggunakan metode Fuzzy Mamdani
-                                untuk menentukan nilai akhir kinerja karyawan berdasarkan
-                                kedisiplinan, produktivitas, dan tanggung jawab.
+                                KinerjaKu merupakan aplikasi berbasis web yang digunakan
+                                untuk membantu proses penilaian kinerja karyawan dengan
+                                menerapkan metode Fuzzy Logic Mamdani.
+                            </p>
+                            <p>
+                                Sistem ini dirancang untuk mempermudah admin dalam
+                                memberikan penilaian serta membantu karyawan melihat
+                                hasil penilaian kinerjanya secara praktis.
                             </p>
                         </div>
 
-                        <!-- VARIABEL -->
-                        <div class="fuzzy-card">
-                            <h3>1. Variabel Penilaian</h3>
+                        <div class="about-indicators">
+                            <h3>Indikator Penilaian</h3>
                             <p>
-                                Terdapat tiga variabel input dengan rentang nilai 0 sampai 100
-                                dan satu variabel output berupa nilai kinerja karyawan.
+                                Penilaian kinerja karyawan dilakukan berdasarkan tiga
+                                indikator utama berikut:
                             </p>
 
                             <div class="fuzzy-variable-grid">
                                 <div class="fuzzy-variable">
                                     <span class="fuzzy-variable-icon">📋</span>
                                     <strong>Kedisiplinan</strong>
-                                    <small>Nilai input 0–100</small>
+                                    <small>Menilai kedisiplinan karyawan dalam menjalankan tugas dan aturan kerja.</small>
                                 </div>
 
                                 <div class="fuzzy-variable">
                                     <span class="fuzzy-variable-icon">📈</span>
                                     <strong>Produktivitas</strong>
-                                    <small>Nilai input 0–100</small>
+                                    <small>Menilai kemampuan karyawan dalam menyelesaikan pekerjaan.</small>
                                 </div>
 
                                 <div class="fuzzy-variable">
                                     <span class="fuzzy-variable-icon">🎯</span>
                                     <strong>Tanggung Jawab</strong>
-                                    <small>Nilai input 0–100</small>
-                                </div>
-                            </div>
-
-                            <div class="fuzzy-output">
-                                <strong>Variabel Output:</strong>
-                                <span>Nilai Akhir Kinerja Karyawan (0–100)</span>
-                            </div>
-                        </div>
-
-                        <!-- HIMPUNAN FUZZY -->
-                        <div class="fuzzy-card">
-                            <h3>2. Himpunan Fuzzy</h3>
-                            <p>
-                                Setiap variabel input dibagi menjadi tiga himpunan fuzzy,
-                                yaitu Rendah, Sedang, dan Tinggi. Ketiga himpunan ini
-                                digunakan untuk mengetahui tingkat keanggotaan suatu nilai.
-                            </p>
-
-                            <div class="fuzzy-category-grid">
-                                <div class="fuzzy-category rendah">
-                                    <strong>Rendah</strong>
-                                    <span>Nilai cenderung kurang</span>
-                                </div>
-
-                                <div class="fuzzy-category sedang">
-                                    <strong>Sedang</strong>
-                                    <span>Nilai tingkat menengah</span>
-                                </div>
-
-                                <div class="fuzzy-category tinggi">
-                                    <strong>Tinggi</strong>
-                                    <span>Nilai cenderung baik</span>
-                                </div>
-                            </div>
-
-                            <p class="fuzzy-note">
-                                Fungsi keanggotaan menggunakan bentuk bahu kiri,
-                                segitiga, dan bahu kanan.
-                            </p>
-                        </div>
-
-                        <!-- TAHAPAN PERHITUNGAN -->
-                        <div class="fuzzy-card">
-                            <h3>3. Tahapan Perhitungan Fuzzy Mamdani</h3>
-                            <p>
-                                Proses perhitungan dilakukan melalui lima tahapan berikut.
-                            </p>
-
-                            <!-- TAHAP 1 -->
-                            <div class="fuzzy-step">
-                                <div class="fuzzy-step-number">01</div>
-
-                                <div class="fuzzy-step-content">
-                                    <h4>Fuzzifikasi</h4>
-                                    <p>
-                                        Mengubah nilai input menjadi derajat keanggotaan
-                                        Rendah, Sedang, dan Tinggi. Nilai keanggotaan
-                                        berada pada rentang 0 sampai 1.
-                                    </p>
-
-                                    <div class="fuzzy-formula">
-                                        <strong>Rendah:</strong>
-                                        <code>
-                                            μ(x) = 1, jika x ≤ 30<br>
-                                            μ(x) = (50 - x) / 20, jika 30 &lt; x &lt; 50<br>
-                                            μ(x) = 0, jika x ≥ 50
-                                        </code>
-
-                                        <strong>Sedang:</strong>
-                                        <code>
-                                            μ(x) = 0, jika x ≤ 30 atau x ≥ 70<br>
-                                            μ(x) = (x - 30) / 20, jika 30 &lt; x ≤ 50<br>
-                                            μ(x) = (70 - x) / 20, jika 50 &lt; x &lt; 70
-                                        </code>
-
-                                        <strong>Tinggi:</strong>
-                                        <code>
-                                            μ(x) = 0, jika x ≤ 50<br>
-                                            μ(x) = (x - 50) / 20, jika 50 &lt; x &lt; 70<br>
-                                            μ(x) = 1, jika x ≥ 70
-                                        </code>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- TAHAP 2 -->
-                            <div class="fuzzy-step">
-                                <div class="fuzzy-step-number">02</div>
-
-                                <div class="fuzzy-step-content">
-                                    <h4>Pembentukan Aturan (Rule Base)</h4>
-                                    <p>
-                                        Sistem menggunakan aturan IF–THEN untuk menentukan
-                                        kategori kinerja berdasarkan kombinasi ketiga input.
-                                    </p>
-
-                                    <div class="fuzzy-example">
-                                        <strong>Contoh aturan:</strong>
-                                        <p>
-                                            IF Kedisiplinan Tinggi AND Produktivitas Tinggi
-                                            AND Tanggung Jawab Tinggi THEN Kinerja Baik.
-                                        </p>
-                                    </div>
-
-                                    <p>
-                                        Karena terdapat 3 variabel input dan masing-masing
-                                        memiliki 3 himpunan, jumlah kombinasi aturan adalah:
-                                    </p>
-
-                                    <div class="fuzzy-equation">
-                                        3 × 3 × 3 = <strong>27 aturan</strong>
-                                    </div>
-
-                                    <p class="fuzzy-note">
-                                        Aturan dalam KinerjaKu dirancang berdasarkan jumlah
-                                        indeks kategori: Rendah = 0, Sedang = 1, dan Tinggi = 2.
-                                        Jumlah 0–2 menghasilkan Buruk, 3–4 menghasilkan Cukup,
-                                        dan 5–6 menghasilkan Baik.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- TAHAP 3 -->
-                            <div class="fuzzy-step">
-                                <div class="fuzzy-step-number">03</div>
-
-                                <div class="fuzzy-step-content">
-                                    <h4>Implikasi (MIN)</h4>
-                                    <p>
-                                        Menentukan kekuatan setiap aturan dengan mengambil
-                                        nilai keanggotaan terkecil dari seluruh kondisi
-                                        dalam aturan tersebut.
-                                    </p>
-
-                                    <div class="fuzzy-equation">
-                                        α = MIN (μ1, μ2, μ3)
-                                    </div>
-
-                                    <p>
-                                        Contohnya, jika nilai keanggotaan suatu aturan adalah
-                                        0,5; 1; dan 1, maka kekuatan aturan yang digunakan
-                                        adalah 0,5.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- TAHAP 4 -->
-                            <div class="fuzzy-step">
-                                <div class="fuzzy-step-number">04</div>
-
-                                <div class="fuzzy-step-content">
-                                    <h4>Agregasi (MAX)</h4>
-                                    <p>
-                                        Menggabungkan seluruh hasil aturan yang aktif.
-                                        Sistem mengambil nilai keanggotaan terbesar
-                                        pada setiap titik output.
-                                    </p>
-
-                                    <div class="fuzzy-equation">
-                                        μhasil(z) = MAX (μ1, μ2, ..., μ27)
-                                    </div>
-
-                                    <p>
-                                        Contohnya, jika beberapa aturan menghasilkan
-                                        nilai 0,5; 0,7; dan 0,4, maka nilai yang digunakan
-                                        pada penggabungan tersebut adalah 0,7.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- TAHAP 5 -->
-                            <div class="fuzzy-step">
-                                <div class="fuzzy-step-number">05</div>
-
-                                <div class="fuzzy-step-content">
-                                    <h4>Defuzzifikasi (Centroid)</h4>
-                                    <p>
-                                        Mengubah hasil fuzzy menjadi satu nilai angka
-                                        pasti sebagai nilai akhir kinerja karyawan.
-                                        Metode yang digunakan adalah Centroid atau
-                                        titik pusat daerah fuzzy.
-                                    </p>
-
-                                    <div class="fuzzy-equation">
-                                        Z = Σ(z × μ(z)) / Σμ(z)
-                                    </div>
-
-                                    <p>
-                                        Perhitungan dilakukan pada titik output 0 sampai 100
-                                        dengan interval 0,5. Seluruh hasil agregasi digunakan
-                                        untuk mendapatkan titik keseimbangan.
-                                    </p>
+                                    <small>Menilai tanggung jawab karyawan terhadap tugas yang diberikan.</small>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- CONTOH PERHITUNGAN -->
-                        <div class="fuzzy-card fuzzy-calculation">
-                            <h3>4. Contoh Perhitungan Fuzzy Mamdani</h3>
+                        <div class="about-categories-section">
+                            <h3>Kategori Hasil Penilaian</h3>
                             <p>
-                                Berikut contoh proses perhitungan menggunakan data penilaian
-                                seorang karyawan.
+                                Berdasarkan nilai akhir yang diperoleh, hasil penilaian
+                                karyawan dikelompokkan menjadi tiga kategori:
                             </p>
 
-                            <div class="fuzzy-input-example">
-                                <div>
-                                    <span>Kedisiplinan</span>
-                                    <strong>60</strong>
-                                </div>
-
-                                <div>
-                                    <span>Produktivitas</span>
-                                    <strong>80</strong>
-                                </div>
-
-                                <div>
-                                    <span>Tanggung Jawab</span>
-                                    <strong>70</strong>
-                                </div>
-                            </div>
-
-                            <h4>A. Fuzzifikasi</h4>
-                            <p>
-                                Menghitung derajat keanggotaan dari setiap nilai input.
-                            </p>
-
-                            <div class="fuzzy-formula">
-                                <strong>Kedisiplinan = 60</strong>
-                                <code>
-                                    μ Sedang = (70 - 60) / 20 = 0,5<br>
-                                    μ Tinggi = (60 - 50) / 20 = 0,5
-                                </code>
-
-                                <strong>Produktivitas = 80</strong>
-                                <code>
-                                    μ Tinggi = 1
-                                </code>
-
-                                <strong>Tanggung Jawab = 70</strong>
-                                <code>
-                                    μ Tinggi = 1
-                                </code>
-                            </div>
-
-                            <p><strong>Hasil fuzzifikasi:</strong></p>
-
-                            <div class="fuzzy-table-wrap">
-                                <table class="fuzzy-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Variabel</th>
-                                            <th>Rendah</th>
-                                            <th>Sedang</th>
-                                            <th>Tinggi</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        <tr>
-                                            <td>Kedisiplinan</td>
-                                            <td>0</td>
-                                            <td>0,5</td>
-                                            <td>0,5</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td>Produktivitas</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>1</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td>Tanggung Jawab</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>1</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <h4>B. Rule Base dan Implikasi</h4>
-                            <p>
-                                Dari hasil fuzzifikasi terdapat dua kombinasi aturan
-                                yang aktif:
-                            </p>
-
-                            <div class="fuzzy-example">
-                                <strong>Aturan 1:</strong>
-                                <p>
-                                    IF Kedisiplinan Sedang AND Produktivitas Tinggi
-                                    AND Tanggung Jawab Tinggi THEN Baik.
-                                </p>
-                                <code>MIN (0,5; 1; 1) = 0,5</code>
-                            </div>
-
-                            <div class="fuzzy-example">
-                                <strong>Aturan 2:</strong>
-                                <p>
-                                    IF Kedisiplinan Tinggi AND Produktivitas Tinggi
-                                    AND Tanggung Jawab Tinggi THEN Baik.
-                                </p>
-                                <code>MIN (0,5; 1; 1) = 0,5</code>
-                            </div>
-
-                            <h4>C. Agregasi</h4>
-                            <p>
-                                Kedua aturan menghasilkan kategori Baik dengan kekuatan
-                                0,5. Hasilnya digabungkan menggunakan MAX.
-                            </p>
-
-                            <div class="fuzzy-equation">
-                                MAX (0,5; 0,5) = <strong>0,5</strong>
-                            </div>
-
-                            <p>
-                                Hasil tersebut digunakan untuk memotong fungsi keanggotaan
-                                output Baik pada derajat 0,5.
-                            </p>
-
-                            <h4>D. Defuzzifikasi Centroid</h4>
-                            <p>
-                                Setelah agregasi, sistem menghitung titik pusat daerah fuzzy
-                                menggunakan rumus Centroid.
-                            </p>
-
-                            <div class="fuzzy-equation">
-                                Z = Σ(z × μ(z)) / Σμ(z)
-                            </div>
-
-                            <p>
-                                Dengan perhitungan pada rentang 0–100 dan interval 0,5,
-                                diperoleh:
-                            </p>
-
-                            <div class="fuzzy-final-calculation">
-                                <span>Nilai akhir hasil Centroid</span>
-                                <strong>77,53</strong>
-                            </div>
-
-                            <p class="fuzzy-note">
-                                Angka 77,53 merupakan hasil contoh perhitungan untuk
-                                tiga nilai input di atas menggunakan fungsi keanggotaan,
-                                aturan, dan interval Centroid KinerjaKu.
-                            </p>
-                        </div>
-
-                        <!-- KATEGORI HASIL -->
-                        <div class="fuzzy-card">
-                            <h3>5. Kategori Hasil Penilaian</h3>
-                            <p>
-                                Setelah nilai akhir diperoleh, sistem menentukan kategori
-                                kinerja berdasarkan rentang nilai berikut.
-                            </p>
-
-                            <div class="fuzzy-result-grid">
-                                <div class="fuzzy-result buruk">
-                                    <strong>Buruk</strong>
-                                    <span>0–39,99</span>
-                                </div>
-
-                                <div class="fuzzy-result cukup">
-                                    <strong>Cukup</strong>
-                                    <span>40–69,99</span>
-                                </div>
-
-                                <div class="fuzzy-result baik">
-                                    <strong>Baik</strong>
-                                    <span>70–100</span>
-                                </div>
-                            </div>
-
-                            <div class="fuzzy-conclusion">
-                                <span>Hasil contoh perhitungan</span>
-                                <strong>77,53 — Baik</strong>
-                                <p>
-                                    Berdasarkan contoh perhitungan, karyawan memperoleh
-                                    nilai akhir 77,53 sehingga termasuk dalam kategori Baik.
-                                </p>
+                            <div class="about-categories">
+                                <span class="pill buruk">Buruk: 0–39</span>
+                                <span class="pill cukup">Cukup: 40–69</span>
+                                <span class="pill baik">Baik: 70–100</span>
                             </div>
                         </div>
 
-                        <!-- KESIMPULAN -->
-                        <div class="fuzzy-card fuzzy-closing">
-                            <h3>Kesimpulan</h3>
+                        <div class="about-closing">
+                            <h3>Tujuan KinerjaKu</h3>
                             <p>
-                                Metode Fuzzy Mamdani pada KinerjaKu membantu menentukan
-                                penilaian kinerja karyawan dengan mempertimbangkan tiga
-                                aspek, yaitu kedisiplinan, produktivitas, dan tanggung jawab.
-                                Melalui proses fuzzifikasi, rule base, implikasi MIN,
-                                agregasi MAX, dan defuzzifikasi Centroid, sistem menghasilkan
-                                nilai akhir yang kemudian dikelompokkan menjadi kategori
-                                Buruk, Cukup, atau Baik.
+                                Dengan adanya KinerjaKu, proses penilaian karyawan
+                                diharapkan menjadi lebih terstruktur, mudah digunakan,
+                                dan membantu perusahaan dalam mengetahui hasil kinerja
+                                setiap karyawan berdasarkan indikator yang telah ditentukan.
                             </p>
                         </div>
 
