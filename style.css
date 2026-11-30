@@ -1306,3 +1306,418 @@ textarea:focus {
         text-align: center;
     }
 }
+
+/* ==================================
+   PENJELASAN FUZZY MAMDANI
+================================== */
+
+.about-fuzzy {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+.about-fuzzy-header {
+    background: linear-gradient(120deg, #6d28d9, #9333ea, #c084fc);
+    color: white;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 10px 25px rgba(109, 40, 217, 0.15);
+}
+
+.about-fuzzy-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    background: rgba(255,255,255,0.18);
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.about-fuzzy-header h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.about-fuzzy-header p {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 750px;
+}
+
+.fuzzy-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #eee7ff;
+    box-shadow: 0 5px 18px rgba(70, 35, 120, 0.06);
+}
+
+.fuzzy-card h3 {
+    color: #6d28d9;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.fuzzy-card h4 {
+    color: #6d28d9;
+    font-size: 15px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.fuzzy-card p {
+    color: #6b6478;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.fuzzy-variable-grid,
+.fuzzy-category-grid,
+.fuzzy-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.fuzzy-variable {
+    background: linear-gradient(145deg, #faf5ff, #f3e8ff);
+    border: 1px solid #e9d5ff;
+    border-radius: 15px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fuzzy-variable-icon {
+    font-size: 23px;
+}
+
+.fuzzy-variable strong {
+    color: #5b21b6;
+    font-size: 13px;
+}
+
+.fuzzy-variable small {
+    color: #8b7ca5;
+    font-size: 11px;
+}
+
+.fuzzy-output {
+    background: linear-gradient(100deg, #ede9fe, #f5f3ff);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #6d28d9;
+    font-size: 13px;
+}
+
+.fuzzy-category {
+    border-radius: 14px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fuzzy-category strong {
+    font-size: 14px;
+}
+
+.fuzzy-category span {
+    font-size: 11px;
+}
+
+.fuzzy-category.rendah,
+.fuzzy-result.buruk {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.fuzzy-category.sedang,
+.fuzzy-result.cukup {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.fuzzy-category.tinggi,
+.fuzzy-result.baik {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.fuzzy-note {
+    background: #f8f5ff;
+    border-left: 3px solid #a78bfa;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-top: 15px !important;
+    font-size: 12px !important;
+}
+
+.fuzzy-step {
+    display: flex;
+    gap: 17px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0eafa;
+}
+
+.fuzzy-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.fuzzy-step-number {
+    min-width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.fuzzy-step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.fuzzy-step-content h4 {
+    margin-top: 2px;
+    font-size: 16px;
+}
+
+.fuzzy-formula {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background: #faf8ff;
+    border: 1px solid #eee7ff;
+    padding: 16px;
+    border-radius: 13px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.fuzzy-formula strong {
+    color: #6d28d9;
+    font-size: 12px;
+}
+
+.fuzzy-formula code,
+.fuzzy-example code {
+    color: #51416e;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.9;
+    white-space: normal;
+}
+
+.fuzzy-example {
+    background: linear-gradient(120deg, #faf5ff, #f5f3ff);
+    border: 1px solid #e9d5ff;
+    padding: 16px;
+    border-radius: 13px;
+    margin: 12px 0;
+}
+
+.fuzzy-example strong {
+    color: #6d28d9;
+    font-size: 13px;
+}
+
+.fuzzy-example p {
+    margin: 8px 0;
+}
+
+.fuzzy-equation {
+    background: linear-gradient(100deg, #ede9fe, #f5f3ff);
+    color: #5b21b6;
+    font-weight: 700;
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 12px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.fuzzy-table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.fuzzy-table {
+    width: 100%;
+    min-width: 450px;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: center;
+}
+
+.fuzzy-table th {
+    background: #ede9fe;
+    color: #5b21b6;
+    padding: 13px 10px;
+}
+
+.fuzzy-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #eee7ff;
+    color: #625a70;
+}
+
+.fuzzy-table th:first-child,
+.fuzzy-table td:first-child {
+    text-align: left;
+}
+
+.fuzzy-input-example {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.fuzzy-input-example div {
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: linear-gradient(140deg, #f5f3ff, #ede9fe);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.fuzzy-input-example span {
+    color: #796b91;
+    font-size: 11px;
+}
+
+.fuzzy-input-example strong {
+    color: #6d28d9;
+    font-size: 25px;
+}
+
+.fuzzy-final-calculation {
+    background: linear-gradient(120deg, #6d28d9, #9333ea);
+    padding: 22px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    margin: 15px 0;
+}
+
+.fuzzy-final-calculation span {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.fuzzy-final-calculation strong {
+    font-size: 35px;
+}
+
+.fuzzy-result {
+    padding: 18px 10px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
+}
+
+.fuzzy-result strong {
+    font-size: 14px;
+}
+
+.fuzzy-result span {
+    font-size: 12px;
+}
+
+.fuzzy-conclusion {
+    background: linear-gradient(120deg, #f5f3ff, #ede9fe);
+    border: 1px solid #ddd6fe;
+    padding: 19px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.fuzzy-conclusion span {
+    display: block;
+    color: #7c3aed;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.fuzzy-conclusion strong {
+    display: block;
+    font-size: 23px;
+    color: #5b21b6;
+    margin-bottom: 7px;
+}
+
+.fuzzy-conclusion p {
+    margin: 0;
+}
+
+.fuzzy-closing {
+    background: linear-gradient(120deg, #faf5ff, #f5f3ff);
+    border: 1px solid #ddd6fe;
+}
+
+.fuzzy-closing p {
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .about-fuzzy-header {
+        padding: 22px;
+    }
+
+    .about-fuzzy-header h2 {
+        font-size: 21px;
+    }
+
+    .fuzzy-card {
+        padding: 18px;
+    }
+
+    .fuzzy-variable-grid,
+    .fuzzy-category-grid,
+    .fuzzy-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fuzzy-input-example {
+        grid-template-columns: 1fr;
+    }
+
+    .fuzzy-step {
+        gap: 11px;
+    }
+
+    .fuzzy-step-number {
+        min-width: 35px;
+        height: 35px;
+    }
+}
+
