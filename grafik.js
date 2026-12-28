@@ -45,19 +45,3 @@ function gambarGrafik(id, judul, himpunan, idInput) {
         g.lineTo(x(b), y(1));
         g.lineTo(x(c), y(1));
         g.lineTo(x(d), y(c === d ? 1 : 0));
-        g.stroke();
-        g.fillText(h.nama, x((b + c) / 2), 40);
-    });
-
-    // Garis putus-putus pada nilai yang diketik di form
-    const input = idInput && document.getElementById(idInput);
-    if (input && input.value !== "") {
-        const v = Math.min(100, Math.max(0, Number(input.value)));
-        g.strokeStyle = g.fillStyle = "#1f2937";
-        g.setLineDash([5, 4]);
-        g.beginPath();
-        g.moveTo(x(v), 45);
-        g.lineTo(x(v), 180);
-        g.stroke();
-        g.setLineDash([]);
-        const teks =
