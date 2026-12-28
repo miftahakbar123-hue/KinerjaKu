@@ -233,6 +233,7 @@ function bukaHalaman(namaHalaman) {
         beranda: "Beranda",
         penilaian: "Input Penilaian",
         hasil: "Hasil Penilaian",
+        analisis: "Analisis Fuzzy",
         tentang: "Tentang Sistem"
     };
 
@@ -372,46 +373,54 @@ function outputBaik(z) {
     return 1;
 }
 
-function hitungMamdani(disiplin, produktivitas, tanggungJawab) {
-    const input1 = derajatKeanggotaan(disiplin);
-    const input2 = derajatKeanggotaan(produktivitas);
-    const input3 = derajatKeanggotaan(tanggungJawab);
+// 27 aturan: semua kombinasi Rendah/Sedang/Tinggi dari tiga input
+function susunAturan(disiplin, produktivitas, tanggungJawab) {
+    const nama = ["Rendah", "Sedang", "Tinggi"];
+    const [m1, m2, m3] = [disiplin, produktivitas, tanggungJawab].map(derajatKeanggotaan);
+    const aturan = [];
 
+    for (let a = 0; a < 3; a++) {
+        for (let b = 0; b < 3; b++) {
+            for (let c = 0; c < 3; c++) {
+                const derajat = [m1[a], m2[b], m3[c]];
+                const jumlah = a + b + c;
+                aturan.push({
+                    himpunan: [nama[a], nama[b], nama[c]],
+                    derajat,
+                    alpha: Math.min(...derajat),
+                    hasil: jumlah <= 2 ? "Buruk" : jumlah <= 4 ? "Cukup" : "Baik"
+                });
+            }
+        }
+    }
+    return aturan;
+}
+
+// Implikasi MIN, agregasi MAX pada satu titik z
+function agregasiPada(z, aturan) {
+    const output = { Buruk: outputBuruk(z), Cukup: outputCukup(z), Baik: outputBaik(z) };
+    return Math.max(...aturan.map(r => Math.min(r.alpha, output[r.hasil])));
+}
+
+// Defuzzifikasi centroid pada z = 0, 10, 20, ..., 100
+function prosesMamdani(disiplin, produktivitas, tanggungJawab) {
+    const aturan = susunAturan(disiplin, produktivitas, tanggungJawab);
+    const titik = [];
     let pembilang = 0;
     let penyebut = 0;
 
-    for (let z = 0; z <= 100; z += 0.5) {
-        let nilaiAgregasi = 0;
-
-        for (let a = 0; a < 3; a++) {
-            for (let b = 0; b < 3; b++) {
-                for (let c = 0; c < 3; c++) {
-                    const alpha = Math.min(input1[a], input2[b], input3[c]);
-                    if (alpha === 0) continue;
-
-                    const jumlah = a + b + c;
-                    let nilaiOutput;
-
-                    if (jumlah <= 2) {
-                        nilaiOutput = outputBuruk(z);
-                    } else if (jumlah <= 4) {
-                        nilaiOutput = outputCukup(z);
-                    } else {
-                        nilaiOutput = outputBaik(z);
-                    }
-
-                    nilaiAgregasi = Math.max(nilaiAgregasi, Math.min(alpha, nilaiOutput));
-                }
-            }
-        }
-
-        pembilang += z * nilaiAgregasi;
-        penyebut += nilaiAgregasi;
+    for (let z = 0; z <= 100; z += 10) {
+        const mu = agregasiPada(z, aturan);
+        titik.push({ z, mu });
+        pembilang += z * mu;
+        penyebut += mu;
     }
 
-    if (penyebut === 0) return 0;
+    return { aturan, titik, pembilang, penyebut, skor: penyebut ? pembilang / penyebut : 0 };
+}
 
-    return pembilang / penyebut;
+function hitungMamdani(disiplin, produktivitas, tanggungJawab) {
+    return prosesMamdani(disiplin, produktivitas, tanggungJawab).skor;
 }
 
 /* =========================

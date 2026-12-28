@@ -103,6 +103,10 @@
                     <span>▤</span> Hasil Penilaian
                 </button>
 
+                <button class="menu-item admin-only" data-page="analisis">
+                    <span>∿</span> Analisis Fuzzy
+                </button>
+
                 <button class="menu-item admin-only" data-page="tentang">
                     <span>ⓘ</span> Tentang Sistem
                 </button>
@@ -241,13 +245,6 @@
 
                         </form>
                     </div>
-                    <!-- GRAFIK FUNGSI KEANGGOTAAN -->
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:24px">
-                        <canvas id="grafikDisiplin" width="720" height="330" role="img" aria-label="Grafik fungsi keanggotaan Kedisiplinan" style="width:100%;background:#fff;border-radius:16px"></canvas>
-                        <canvas id="grafikProduktivitas" width="720" height="330" role="img" aria-label="Grafik fungsi keanggotaan Produktivitas" style="width:100%;background:#fff;border-radius:16px"></canvas>
-                        <canvas id="grafikTanggungJawab" width="720" height="330" role="img" aria-label="Grafik fungsi keanggotaan Tanggung Jawab" style="width:100%;background:#fff;border-radius:16px"></canvas>
-                        <canvas id="grafikKinerja" width="720" height="330" role="img" aria-label="Grafik fungsi keanggotaan Kinerja" style="width:100%;background:#fff;border-radius:16px"></canvas>
-                    </div>
                 </section>
 
                 <!-- HASIL PENILAIAN -->
@@ -262,6 +259,35 @@
 
                     <div id="hasilPenilaian" class="results-grid"></div>
 
+                </section>
+
+                <!-- ANALISIS FUZZY -->
+                <section id="analisis" class="content-section">
+                    <div class="panel fz">
+                        <div class="fz-controls">
+                            <label>Kedisiplinan: <strong id="fz-disiplin-label">60</strong>
+                                <input type="range" id="fz-disiplin" min="0" max="100" value="60">
+                            </label>
+                            <label>Produktivitas: <strong id="fz-produktivitas-label">75</strong>
+                                <input type="range" id="fz-produktivitas" min="0" max="100" value="75">
+                            </label>
+                            <label>Tanggung Jawab: <strong id="fz-tanggungJawab-label">80</strong>
+                                <input type="range" id="fz-tanggungJawab" min="0" max="100" value="80">
+                            </label>
+                            <button type="button" id="fz-dari-form" class="secondary-button">Pakai nilai dari form</button>
+                        </div>
+                        <h3>1. Fuzzifikasi</h3>
+                        <div class="fz-grid" id="fz-input"></div>
+                        <h3>2. Inferensi (operator AND = min)</h3>
+                        <div id="fz-aktif"></div>
+                        <details><summary>Lihat semua 27 rule</summary><div id="fz-semua"></div></details>
+                        <h3>3. Agregasi (operator max)</h3>
+                        <div id="fz-agregasi"></div>
+                        <h3>4. Defuzzifikasi (centroid, jarak z = 10)</h3>
+                        <div id="fz-centroid"></div>
+                        <p id="fz-rumus"></p>
+                        <p class="fz-hasil" id="fz-hasil" aria-live="polite"></p>
+                    </div>
                 </section>
 
                 <!-- TENTANG SISTEM -->

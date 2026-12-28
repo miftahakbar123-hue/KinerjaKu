@@ -1830,3 +1830,23 @@ textarea:focus {
     }
 }
 
+
+/* Analisis Fuzzy */
+.fz h3 { margin: 28px 0 12px; }
+.fz-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; }
+.fz-controls input[type="range"] { width: 100%; }
+.fz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.fz-grid > * { min-width: 0; }
+.fz figure { margin: 0 0 8px; }
+.fz figcaption { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+.fz figcaption i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; }
+.fz svg { display: block; width: 100%; max-width: 760px; background: #fff; border: 1px solid #e3e6ef; border-radius: 12px; }
+.fz svg text { font-size: 11px; fill: #667; }
+.fz-garis { stroke: #e9ebf2; }
+.fz-scroll { overflow-x: auto; margin-bottom: 12px; }
+.fz table { width: 100%; border-collapse: collapse; }
+.fz th, .fz td { padding: 9px; text-align: left; border-bottom: 1px solid #e3e6ef; }
+.fz tr.aktif td { background: #f1efff; }
+.fz tr.mati td { color: #99a; }
+.fz-hasil { padding: 16px; border: 1px solid #6c5ce7; border-radius: 12px; }
+.fz-hasil b { font-size: 28px; }
